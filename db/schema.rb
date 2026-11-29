@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_201726) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_202414) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -262,6 +262,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_201726) do
     t.bigint "origin_person_id"
     t.timestamptz "created_at"
     t.timestamptz "updated_at"
+    t.date "fecha_boleta_excarcelacion"
+    t.string "boleta_excarcelacion"
+    t.date "fecha_salida"
+    t.string "motivo_salida"
     t.index ["origin_person_id"], name: "idx_16518_index_origin_person_legal_processes_on_origin_person_"
     t.index ["proceso_num"], name: "idx_16518_index_origin_person_legal_processes_on_proceso_num"
   end

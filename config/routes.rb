@@ -28,6 +28,7 @@ Rails.application.routes.draw do
       get :by_percentage
     end
   end
+  resources :bateria_indicadores, only: [:new, :create]
   resources :person_ejes_resumenes, only: [
       :index,
       :new,
@@ -78,8 +79,12 @@ Rails.application.routes.draw do
       get :export
     end
   end
-  resources :presentes_pabellones, only: [ :index ]
-  resources :person_pabellon_updates, only: [ :index, :new, :create, :update ]
+  resources :presentes_pabellones, only: [ :index, :new, :create ]
+  resources :person_pabellon_updates, only: [ :index, :new, :create, :update ] do
+    collection do
+      post :process_updates
+    end
+  end
   resource :dashboard, only: [] do
     collection do
       get :people

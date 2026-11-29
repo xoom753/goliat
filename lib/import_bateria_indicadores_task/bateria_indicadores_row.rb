@@ -63,7 +63,11 @@ class ImportBateriaIndicadoresTask::BateriaIndicadoresRow
             subgrupo_infraccion: legal_process_attributes[:subgrupo_de_infraccion],
             parte_policial_num: legal_process_attributes[:numero_de_parte_policial],
             observaciones: legal_process_attributes[:observaciones],
-            observaciones_2: legal_process_attributes[:observaciones_2]
+            observaciones_2: legal_process_attributes[:observaciones_2],
+            fecha_boleta_excarcelacion: legal_process_attributes[:fecha_de_emision_de_boleta_de_excar],
+            boleta_excarcelacion: legal_process_attributes[:no_boleta_de_excarcelacion_u_oficio],
+            fecha_salida: legal_process_attributes[:fecha_de_salida_del_sistema_peniten],
+            motivo_salida: legal_process_attributes[:motivo_de_salida_del_sistema_penite]
         )
 
         legal_penalty_attributes = get_attrs_values_for(:legal_penalty_attributes)

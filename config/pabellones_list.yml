@@ -2,8 +2,11 @@ shared:
   pabellones_list:
     TRANSITORIA_1: Transitoria 1
     TRANSITORIA_2: Transitoria 2
-    AISLAMIENTO_G3: Aislamiento
-    "TRANSITORIA SAN JOSE 1 (TERCERA EDAD)": "San José"
+    AISLAMIENTO_G3: Aislamiento G3
+    AISLAMIENTO_3: Aislamiento 3
+    AISLAMIENTO_2: Aislamiento 2
+    AISLAMIENTO_1: Aislamiento 1
+    "HABITACION (TERCERA EDAD)": "San José"
     "TRANSITORIA SAN JOSE 2": "San José"
     GRADAS_SAN JOSE: "San José"
     CUARENTENA_G1: Cuarentena
@@ -11,6 +14,9 @@ shared:
   prefixes:
     Choferes: CHOF_
     Cuarentena: CUAR_
-    Aislamiento: AISLA_
+    # Aislamiento: AISLA_
+    "Aislamiento 3": AISLAM3
+    "Aislamiento 2": AISLAM2
+    "Aislamiento 1": AISLAM1
   specific_celdas:
     CELDA_SAN_JOSE_TRANS_001: San José Transitoria

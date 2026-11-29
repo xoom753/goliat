@@ -73,8 +73,6 @@ table.table.is-striped.is-hoverable
                 th Fecha delito
                 th Fecha ingreso
                 th Estado
-                th Boleta encarcelamiento
-                th Fecha boleta encarcelamiento
 
         tbody
             tr
@@ -86,8 +84,6 @@ table.table.is-striped.is-hoverable
                 td = origin_person_legal_process.fecha_ingreso
                 td.has-text-weight-bold
                     = origin_person_legal_process.estado.titleize
-                td = origin_person_legal_process.boleta_encarcelamiento
-                td = origin_person_legal_process.fecha_boleta_encarcelamiento
 
     table.table.is-striped.is-hoverable
         thead
@@ -97,7 +93,6 @@ table.table.is-striped.is-hoverable
                 th Incisos
                 th Grupo infracción
                 th Subgrupo infracción
-                th Parte policial núm
 
         tbody
             tr
@@ -106,7 +101,34 @@ table.table.is-striped.is-hoverable
                 td = origin_person_legal_process.incisos
                 td = origin_person_legal_process.grupo_infraccion
                 td = origin_person_legal_process.subgrupo_infraccion
+
+
+    table.table.is-striped.is-hoverable
+        thead
+            tr
+                th Boleta encarcelamiento
+                th Fecha boleta encarcelamiento
+                th Parte policial núm
+        tbody
+            tr
+                td = origin_person_legal_process.boleta_encarcelamiento
+                td = origin_person_legal_process.fecha_boleta_encarcelamiento
                 td = origin_person_legal_process.parte_policial_num
+
+    table.table.is-striped.is-hoverable
+        thead
+            tr
+                th Fecha boleta excarcelación
+                th Boleta excarcelación
+                th Fecha salida
+                th Motivo salida
+
+        tbody
+            tr
+                td = origin_person_legal_process.fecha_boleta_excarcelacion
+                td = origin_person_legal_process.boleta_excarcelacion
+                td = origin_person_legal_process.fecha_salida
+                td = origin_person_legal_process.motivo_salida
 
     - if origin_person_legal_process.observaciones.present? || origin_person_legal_process.observaciones_2.present?
         table.table.is-striped.is-hoverable

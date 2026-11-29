@@ -1,0 +1,14 @@
+.has-text-centered
+    h2 Actualizar pabellones
+
+= simple_form_for :presentes_pabellones,
+                  url: presentes_pabellones_path do |f|
+
+    .field
+        = f.label :listado
+        = f.input :listado,
+                  as: :file,
+                  label: false,
+                  wrapper_html: { class: "control" }
+
+    = f.submit "Actualizar", class: "button"

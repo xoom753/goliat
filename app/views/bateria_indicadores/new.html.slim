@@ -1,0 +1,16 @@
+.has-text-centered
+    h2 Información jurídica
+
+    h3 Subir batería de indicadores
+
+= simple_form_for :bateria_indicadores,
+                  url: bateria_indicadores_path do |f|
+
+    .field
+        = f.label :bateria, "Batería"
+        = f.input :bateria,
+                  as: :file,
+                  label: false,
+                  wrapper_html: { class: "control" }
+
+    = f.submit "Subir batería", class: "button"

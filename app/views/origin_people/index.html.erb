@@ -47,6 +47,12 @@
 <% end %>
 
 <div class="has-text-right mt-2">
+    <%= link_to "Subir batería de indicadores",
+                new_bateria_indicadore_path,
+                class: "button is-text" %>
+    <div class="is-inline-block mt-2 ml-4 mr-2">
+        ·
+    </div>
     <div class="is-inline-block mt-2">
         <%= pluralize @origin_people.total_count, "registro", "registros" %>
         en total

@@ -13,6 +13,9 @@
                           presentes_pabellones_path(pabellon: pabellon),
                           class: "is-active"
 
+.has-text-right
+    = link_to "Subir listado de pabellones", new_presentes_pabellone_path, class: "button is-ghost"
+
 - @people_by_pabellon.each do |pabellon, people|
     .has-text-centered
         h3

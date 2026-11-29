@@ -14,11 +14,12 @@ class ApiController < ApplicationController
     end
 
     def legacy_people
-        results = LegacyPerson.where(
-            "nombres ILIKE :query OR id = :id",
-            query: "%#{params[:q]}%",
-            id: params[:q]
-        ).limit(20)
+        query = params[:q].to_s
+        results = LegacyPerson.where("nombres ILIKE ?", "%#{query}%")
+        if query.match?(/\A\d+\z/)
+            results = results.or(LegacyPerson.where(id: query.to_i))
+        end
+        results = results.limit(20)
         json_results = results.map do |result|
             {
                 text: "#{result.nombres} - (uuid #{result.id})",

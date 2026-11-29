@@ -1,4 +1,6 @@
 class ImportBateriaIndicadoresTask
+    attr_reader :import_count
+
     def initialize(xlsx)
         @xlsx = xlsx
         @sheet = @xlsx.sheet(0)
@@ -8,7 +10,7 @@ class ImportBateriaIndicadoresTask
         assert_pre_headers!
         assert_headers!
 
-        import_count = 0
+        @import_count = 0
         skip_headers = 6
         current_row_n = 0
         @sheet.each do |row|
@@ -18,13 +20,13 @@ class ImportBateriaIndicadoresTask
                 indicadores_row = BateriaIndicadoresRow.new(
                     row
                 )
-                import_count += 1 if indicadores_row.import!
+                @import_count += 1 if indicadores_row.import!
                 puts "#{current_row_n}: #{indicadores_row.fullname}"
             end
             current_row_n += 1
         end
 
-        puts "imported #{import_count} records"
+        puts "imported #{@import_count} records"
     end
 
     private

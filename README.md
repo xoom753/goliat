@@ -20,7 +20,7 @@ RAILS_ENV=production bin/rails server
 - [] associate person#pabellon
 - [x] associate LegacyPersonActivity to parseable to track what file is it imported from
 - [x] LegacyPersonActivity.where(start_date is invalid)
-- [] some LegacyPersonActivity used to be Cultural but they need to be updated to be Educucativo
+- [x] some LegacyPersonActivity used to be Cultural but they need to be updated to be Educativo
 
 ## ERD
 
@@ -113,3 +113,11 @@ graphviz
 git
 nano
 ```
+
+### how to update pabellones
+
+tasks:
+
+    people:import_listado_pabellones
+    people:mark_all_presentes_as_indefinido
+    people:update_pabellones

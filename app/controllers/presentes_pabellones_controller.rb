@@ -22,4 +22,14 @@ class PresentesPabellonesController < ApplicationController
             memo
         end
     end
+
+    def new
+    end
+
+    def create
+        listado_params = params.expect(presentes_pabellones: :listado)
+        xlsx = Roo::Spreadsheet.open(listado_params[:listado].path, extension: :xlsx)
+        ImportListadoPabellonesTask.new(xlsx).import!
+        redirect_to person_pabellon_updates_path, notice: "Importado"
+    end
 end

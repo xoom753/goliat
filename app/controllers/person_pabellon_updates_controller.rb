@@ -19,4 +19,10 @@ class PersonPabellonUpdatesController < ApplicationController
         person_pabellon_update.update!(nombres: params.require(:nombres))
         head :ok
     end
+
+    def process_updates
+        updated_count = UpdatePeoplePabellonesTask.new.call
+
+        redirect_to person_pabellon_updates_path, notice: "#{updated_count} registros actualizados"
+    end
 end
