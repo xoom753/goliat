@@ -28,7 +28,7 @@ Rails.application.routes.draw do
       get :by_percentage
     end
   end
-  resources :bateria_indicadores, only: [:new, :create]
+  resources :bateria_indicadores, only: [ :new, :create ]
   resources :person_ejes_resumenes, only: [
       :index,
       :new,
