@@ -931,6 +931,300 @@ body {
     }
 }
 
+.courses-month-page {
+    font-size: 1.05rem;
+}
+
+.courses-month-heading .title {
+    font-size: 2rem;
+}
+
+.courses-month-heading .subtitle {
+    font-size: 1.125rem;
+}
+
+.courses-month-tabs {
+    overflow-x: auto;
+}
+
+.courses-month-tabs ul {
+    flex-wrap: nowrap;
+}
+
+.courses-month-tabs a {
+    min-height: 3rem;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.courses-month-filters__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(12rem, 1fr)) minmax(11rem, 0.8fr);
+    align-items: end;
+    gap: 1rem;
+}
+
+.courses-month-filters .label {
+    font-size: 1rem;
+}
+
+.courses-month-filters .select,
+.courses-month-filters .select select,
+.courses-month-filters .button {
+    width: 100%;
+    min-height: 3rem;
+    font-size: 1rem;
+}
+
+.courses-month-group__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--bulma-border-weak);
+}
+
+.courses-month-group__heading .title {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.courses-month-group__heading .tag {
+    min-height: 2.5rem;
+    font-size: 1rem;
+}
+
+.courses-month-card {
+    overflow: hidden;
+    border: 1px solid var(--bulma-border-weak);
+    border-radius: 0.75rem;
+    box-shadow: 0 3px 12px hsla(221, 14%, 20%, 0.06);
+}
+
+.courses-month-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bulma-scheme-main-bis);
+}
+
+.courses-month-card__header .title {
+    font-size: 1.3rem;
+}
+
+.courses-month-card__summary {
+    color: var(--bulma-text-weak);
+    font-size: 1rem;
+}
+
+.courses-month-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.courses-month-card__actions .button {
+    min-height: 2.75rem;
+    font-size: 1rem;
+}
+
+.courses-month-table-container {
+    overflow-x: auto;
+}
+
+.courses-month-table {
+    min-width: 48rem;
+    margin-bottom: 0;
+}
+
+.courses-month-table th {
+    color: var(--bulma-text-strong);
+    background: var(--bulma-scheme-main-ter);
+    white-space: nowrap;
+    font-size: 0.95rem;
+}
+
+.courses-month-table td {
+    vertical-align: middle;
+    font-size: 1rem;
+}
+
+.courses-month-table__person {
+    font-weight: 650;
+}
+
+.courses-month-table .tag {
+    min-height: 2.25rem;
+    font-size: 0.95rem;
+}
+
+.courses-month-card__empty {
+    padding: 1.25rem;
+    color: var(--bulma-text-weak);
+    font-size: 1rem;
+}
+
+@media screen and (max-width: 900px) {
+    .courses-month-filters__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .courses-month-filters__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .courses-month-card__header,
+    .courses-month-group__heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .courses-month-card__actions {
+        width: 100%;
+    }
+
+    .courses-month-card__actions .button {
+        flex: 1;
+    }
+}
+
+.extra-activities-page,
+.extra-activity-edit-page {
+    font-size: 1.05rem;
+}
+
+.extra-activities-heading .title,
+.extra-activity-edit-page .dashboard-heading .title {
+    font-size: 2rem;
+}
+
+.extra-activities-heading .subtitle,
+.extra-activity-edit-page .dashboard-heading .subtitle {
+    font-size: 1.125rem;
+}
+
+.extra-activities-heading > .button {
+    min-height: 3rem;
+    font-size: 1rem;
+}
+
+.extra-activity-card {
+    border: 1px solid var(--bulma-border-weak);
+    border-radius: 0.75rem;
+    box-shadow: 0 3px 12px hsla(221, 14%, 20%, 0.06);
+}
+
+.extra-activity-card__main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.extra-activity-card__main .title {
+    font-size: 1.4rem;
+}
+
+.extra-activity-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: var(--bulma-text-weak);
+    font-size: 1rem;
+}
+
+.extra-activity-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.extra-activity-card__actions .button,
+.extra-activity-panel .button,
+.extra-activity-participants-table .button {
+    min-height: 2.75rem;
+    font-size: 1rem;
+}
+
+.extra-activity-panel {
+    padding: 1.25rem;
+}
+
+.extra-activity-panel__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.extra-activity-panel__heading .title {
+    font-size: 1.3rem;
+}
+
+.extra-activity-name-form .input,
+.extra-activity-person-select select {
+    min-height: 3rem;
+    font-size: 1rem;
+}
+
+.extra-activity-person-select select {
+    width: 100%;
+}
+
+.extra-activity-participants-table {
+    min-width: 48rem;
+    margin-bottom: 0;
+}
+
+.extra-activity-participants-table th {
+    background: var(--bulma-scheme-main-ter);
+    color: var(--bulma-text-strong);
+    white-space: nowrap;
+    font-size: 0.95rem;
+}
+
+.extra-activity-participants-table td {
+    vertical-align: middle;
+    font-size: 1rem;
+}
+
+.extra-activity-participant-name {
+    font-weight: 650;
+}
+
+.extra-activity-participants-table .tag {
+    min-height: 2.4rem;
+    font-size: 0.95rem;
+}
+
+@media screen and (max-width: 768px) {
+    .extra-activity-card__main {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .extra-activity-card__actions,
+    .extra-activity-card__actions .button {
+        width: 100%;
+    }
+
+    .extra-activity-card__actions .button {
+        flex: 1;
+    }
+
+    .extra-activity-panel__heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
 .legacy-people-page {
     font-size: 1.05rem;
 }

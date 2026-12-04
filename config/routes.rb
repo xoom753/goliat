@@ -68,7 +68,7 @@ Rails.application.routes.draw do
   resources :legacy_activity_details, only: :index
   resources :legacy_activity_groups, only: [ :index, :update ]
   resources :legacy_person_activities, only: :index
-  resources :extra_activities, only: [ :index, :new, :edit, :update, :destroy ] do
+  resources :extra_activities, only: [ :index, :create, :edit, :update, :destroy ] do
     member do
       put :update_name
       get :export

@@ -1,34 +1,45 @@
-<div class="has-text-centered">
-    <h2>Actividades extra</h2>
-</div>
+<main class="extra-activities-page">
+    <section class="dashboard-heading extra-activities-heading mb-5">
+        <div>
+            <p class="heading">Programación complementaria</p>
+            <h1 class="title is-3 mb-2">Actividades extra</h1>
+            <p class="subtitle is-6 mb-0">Administra talleres y consulta su participación.</p>
+        </div>
+        <%= button_to "Nueva actividad extra", extra_activities_path, method: :post, class: "button is-link is-medium" %>
+    </section>
 
-<div class="has-text-right">
-    <%= link_to "Nueva actividad extra",
-                new_extra_activity_path,
-                class: "button is-ghost" %>
-</div>
-
-<table class="table is-striped is-hoverable">
-    <tbody>
-        <% @extra_activities.each do |activity| %>
-            <tr>
-                <td>
-                    <%= activity.nombre %>
-                </td>
-                <td>
-                    <%= activity.created_at %>
-                </td>
-                <td>
-                    <%= link_to "Editar",
-                                edit_extra_activity_path(activity) %>
-                    ·
-                    <%= link_to "Exportar CSV",
-                                export_extra_activity_path(activity, format: :csv) %>
-                    ·
-                    <%= link_to "Exportar Excel",
-                                export_extra_activity_path(activity, format: :xls) %>
-                </td>
-            </tr>
-        <% end %>
-    </tbody>
-</table>
+    <% if @extra_activities.any? %>
+        <div class="extra-activity-list">
+            <% @extra_activities.each do |activity| %>
+                <% participants_count = activity.person_activities.count %>
+                <article class="card extra-activity-card mb-4">
+                    <div class="card-content">
+                        <div class="extra-activity-card__main">
+                            <div>
+                                <p class="heading">Actividad extra</p>
+                                <h2 class="title is-4 mb-2"><%= activity.nombre %></h2>
+                                <p class="extra-activity-card__meta">
+                                    <span><strong><%= participants_count %></strong> <%= "participante".pluralize(participants_count) %></span>
+                                    <% if activity.created_at.present? %>
+                                        <span>Creada <%= l(activity.created_at.to_date, format: :long) %></span>
+                                    <% end %>
+                                </p>
+                            </div>
+                            <div class="extra-activity-card__actions">
+                                <%= link_to "Administrar", edit_extra_activity_path(activity), class: "button is-link is-light" %>
+                                <%= link_to "CSV", export_extra_activity_path(activity, format: :csv), class: "button is-light" %>
+                                <%= link_to "Excel", export_extra_activity_path(activity, format: :xls), class: "button is-light" %>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            <% end %>
+        </div>
+    <% else %>
+        <div class="box has-text-centered dashboard-empty-state">
+            <p class="title is-5">Todavía no hay actividades extra</p>
+            <p class="has-text-grey mb-4">Crea una actividad para empezar a registrar participantes.</p>
+            <%= button_to "Crear primera actividad", extra_activities_path, method: :post, class: "button is-link" %>
+        </div>
+    <% end %>
+</main>

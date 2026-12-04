@@ -31,7 +31,8 @@ RSpec.describe "Courses by month", type: :feature do
       expect(page).to have_content("1234567890")
       expect(page).to have_content("Instructor")
       expect(page).to have_content("A-1")
-      expect(page).to have_content("Football sin participantes")
+      expect(page).to have_content("Football")
+      expect(page).to have_content("Sin participantes en March 2024")
     end
 
     it "filters the displayed groups by activity_group_id" do
@@ -55,7 +56,8 @@ RSpec.describe "Courses by month", type: :feature do
 
       visit courses_by_month_path(date: { month: 3, year: 2024 })
 
-      expect(page).to have_content("Painting sin participantes")
+      expect(page).to have_content("Painting")
+      expect(page).to have_content("Sin participantes en March 2024")
       expect(page).not_to have_content("Jane Example")
     end
 
@@ -64,7 +66,7 @@ RSpec.describe "Courses by month", type: :feature do
       visit courses_by_month_path(date: { month: 3, year: 2024 })
 
       expect(page).to have_link("Editar", href: edit_course_path(cultural_activity, date: { month: "3", year: "2024" }))
-      expect(page).to have_link("Exportar CSV", href: export_courses_by_month_path(activity_id: cultural_activity.id, month: "3", year: "2024", format: :csv))
+      expect(page).to have_link("CSV", href: export_courses_by_month_path(activity_id: cultural_activity.id, month: "3", year: "2024", format: :csv))
     end
   end
 end

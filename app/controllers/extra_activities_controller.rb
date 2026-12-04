@@ -3,7 +3,7 @@ class ExtraActivitiesController < ApplicationController
         @extra_activities = ExtraActivity.all
     end
 
-    def new
+    def create
         next_id = ExtraActivity.count + 1
         extra_activity = ExtraActivity.create!(
             nombre: "Nueva Actividad extra #{next_id}"

@@ -31,14 +31,14 @@ RSpec.describe "Lista PPL (histórica)", type: :feature do
 
       visit legacy_people_path
 
-      expect(page).to have_content("Lista PPL (archivo)")
+      expect(page).to have_content("Archivo")
       expect(page).to have_content("Jane Example")
       expect(page).to have_content("111")
       expect(page).to have_content("Weaving")
-      expect(page).to have_content("Workshops")
+      expect(page).to have_content("Cultural")
       expect(page).to have_content("Attendance")
-      expect(page).to have_content("2024-03-31")
-      expect(page).to have_content("12 horas")
+      expect(page).to have_content("2024 Mar 31")
+      expect(page).to have_content("12 Horas")
       expect(page).to have_link("Nueva Ficha Ejes", href: new_person_ejes_resumen_path(legacy_person_id: person.id))
     end
 
@@ -68,7 +68,7 @@ RSpec.describe "Lista PPL (histórica)", type: :feature do
 
       visit legacy_people_path(q: "Missing")
 
-      expect(page).to have_content("Lista PPL (archivo)")
+      expect(page).to have_content("Archivo")
       expect(page).not_to have_content("Jane Example")
     end
   end

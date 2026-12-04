@@ -21,17 +21,23 @@ RSpec.describe "Extra activities", type: :request do
     end
   end
 
-  describe "GET /extra_activities/new" do
+  describe "POST /extra_activities" do
     it "creates a new extra activity and redirects to its edit page" do
       ExtraActivity.create!(nombre: "Existing")
 
       expect do
-        get new_extra_activity_path
+        post extra_activities_path
       end.to change(ExtraActivity, :count).by(1)
 
       activity = ExtraActivity.order(:id).last
       expect(activity.nombre).to eq("Nueva Actividad extra 2")
       expect(response).to redirect_to(edit_extra_activity_path(activity))
+    end
+
+    it "does not create an extra activity when the index page is opened or refreshed" do
+      expect do
+        2.times { get extra_activities_path }
+      end.not_to change(ExtraActivity, :count)
     end
   end
 

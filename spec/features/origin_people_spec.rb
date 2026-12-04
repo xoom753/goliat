@@ -177,7 +177,8 @@ RSpec.describe "Origin people", type: :feature do
       visit origin_person_path(person)
 
       expect(page).to have_content("CASE-IN-PROGRESS")
-      expect(page).to have_content("Proceso 1 sin sentencia")
+      expect(page).to have_content("Proceso en trámite")
+      expect(page).to have_content("Todavía no hay sentencia registrada.")
       expect(page).not_to have_content("Sentencia 1 ·")
     end
   end

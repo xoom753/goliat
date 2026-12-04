@@ -1,72 +1,92 @@
-<div class="has-text-centered">
-    <h2>Extra activity</h2>
-</div>
+<main class="extra-activity-edit-page">
+    <section class="dashboard-heading extra-activities-heading mb-5">
+        <div>
+            <p class="heading">Actividad extra</p>
+            <h1 class="title is-3 mb-2"><%= @extra_activity.nombre %></h1>
+            <p class="subtitle is-6 mb-0">Actualiza los datos y gestiona las personas participantes.</p>
+        </div>
+        <%= link_to "Volver a actividades", extra_activities_path, class: "button is-light" %>
+    </section>
 
-<%= form_tag update_name_extra_activity_path, method: :put do %>
-    <div class="field">
-        <%= text_field_tag :nombre, @extra_activity.nombre, class: "input" %>
-    </div>
-    <%= submit_tag "Actualizar nombre", class: "button" %>
-<% end %>
-
-<hr />
-
-<div data-controller="add-person-to-course">
-    <%= form_tag extra_activity_path,
-                 method: :put,
-                 data: {"add-person-to-course-target" => "form"} do %>
-        <%= hidden_field_tag :month, @month %>
-        <%= hidden_field_tag :year, @year %>
-        <%= hidden_field_tag :person_id, nil, data: {"add-person-to-course-target" => "personInput"} %>
-
-        <select data-add-person-to-course-target="select">
-        </select>
-    <% end %>
-</div>
-
-<table class="table is-striped is-hoverable">
-    <thead>
-        <tr>
-            <th>
-            </th>
-            <th>
-                Nombres
-            </th>
-            <th>
-                DNI
-            </th>
-            <th>
-                Pabellón
-            </th>
-            <th>
-                Estado
-            </th>
-            <th>
-            </th>
-        </tr>
-    </thead>
-    <tbody>
-        <% @person_activities.each_with_index do |person_activity, index| %>
-            <tr>
-                <td>
-                    <%= index + 1 %>
-                </td>
-                <td>
-                    <%= person_activity.person.nombres %>
-                </td>
-                <td>
-                    <%= person_activity.person.dni %>
-                </td>
-                <td>
-                    <%= person_activity.person.pabellon %>
-                </td>
-                <td class="<%= 'has-text-warning' if person_activity.person.estado != 'presente' %>">
-                    <%= person_activity.person.estado.titleize %>
-                </td>
-                <td>
-                    <%= link_to "Remove", extra_activity_path(person_activity_id: person_activity.id, month: @month, year: @year), data: { turbo_method: :delete } %>
-                </td>
-            </tr>
+    <section class="box extra-activity-panel mb-5">
+        <div class="extra-activity-panel__heading">
+            <div>
+                <p class="heading">Configuración</p>
+                <h2 class="title is-5">Nombre de la actividad</h2>
+            </div>
+        </div>
+        <%= form_tag update_name_extra_activity_path, method: :put do %>
+            <div class="field has-addons extra-activity-name-form">
+                <div class="control is-expanded">
+                    <%= text_field_tag :nombre, @extra_activity.nombre, class: "input", aria: { label: "Nombre de la actividad" } %>
+                </div>
+                <div class="control">
+                    <%= submit_tag "Guardar nombre", class: "button is-link" %>
+                </div>
+            </div>
         <% end %>
-    </tbody>
-</table>
+    </section>
+
+    <section class="box extra-activity-panel mb-5" data-controller="add-person-to-course">
+        <div class="extra-activity-panel__heading">
+            <div>
+                <p class="heading">Participación</p>
+                <h2 class="title is-5">Añadir persona</h2>
+                <p class="has-text-grey">Busca y selecciona una persona para incorporarla a esta actividad.</p>
+            </div>
+        </div>
+        <%= form_tag extra_activity_path, method: :put, data: { "add-person-to-course-target" => "form" } do %>
+            <%= hidden_field_tag :month, @month %>
+            <%= hidden_field_tag :year, @year %>
+            <%= hidden_field_tag :person_id, nil, data: { "add-person-to-course-target" => "personInput" } %>
+            <div class="control select is-fullwidth extra-activity-person-select">
+                <select data-add-person-to-course-target="select"></select>
+            </div>
+        <% end %>
+    </section>
+
+    <section class="extra-activity-participants">
+        <div class="extra-activity-panel__heading">
+            <div>
+                <p class="heading">Registro</p>
+                <h2 class="title is-5">Participantes</h2>
+            </div>
+            <span class="tag is-medium is-light"><%= @person_activities.size %> <%= "persona".pluralize(@person_activities.size) %></span>
+        </div>
+
+        <% if @person_activities.any? %>
+            <div class="table-container extra-activity-table-container">
+                <table class="table is-fullwidth is-hoverable extra-activity-participants-table">
+                    <thead>
+                        <tr>
+                            <th>N°</th>
+                            <th>Nombre</th>
+                            <th>DNI</th>
+                            <th>Pabellón</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% @person_activities.each_with_index do |person_activity, index| %>
+                            <% person = person_activity.person %>
+                            <tr>
+                                <td><%= index + 1 %></td>
+                                <td class="extra-activity-participant-name"><%= person.nombres.titleize %></td>
+                                <td><%= person.dni.presence || "—" %></td>
+                                <td><%= [person.pabellon, person.celda].compact_blank.join(" · ").presence || "—" %></td>
+                                <td><span class="tag is-medium <%= person.estado == "presente" ? "is-success is-light" : "is-warning is-light" %>"><%= person.estado.titleize %></span></td>
+                                <td><%= link_to "Quitar", extra_activity_path(person_activity_id: person_activity.id, month: @month, year: @year), class: "button is-danger is-light", data: { turbo_method: :delete, turbo_confirm: "¿Quitar a #{person.nombres.titleize} de esta actividad?" } %></td>
+                            </tr>
+                        <% end %>
+                    </tbody>
+                </table>
+            </div>
+        <% else %>
+            <div class="box has-text-centered dashboard-empty-state">
+                <p class="title is-5">Todavía no hay participantes</p>
+                <p class="has-text-grey">Usa el buscador para añadir la primera persona.</p>
+            </div>
+        <% end %>
+    </section>
+</main>

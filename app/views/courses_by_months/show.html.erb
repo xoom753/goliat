@@ -1,168 +1,144 @@
 <%
-    filter_params = {
-        date: {
-            month: params.dig(:date, :month),
-            year: params.dig(:date, :year),
-        },
-        pabellon: params[:pabellon]
-    }
+  filter_params = {
+    date: { month: @month, year: @year },
+    pabellon: @pabellon
+  }
 %>
 
-<div class="has-text-centered">
-    <h2>Cursos (presentes)</h2>
-</div>
-
-<div class="tabs is-centered is-toggle">
-    <ul class="ml-0">
-        <li class="<%= "is-active" if params[:activity_group_id].blank? %>">
-            <%=
-                link_to "Todos",
-                        courses_by_month_path(filter_params),
-                        class: "is-active"
-            %>
-        </li>
-        <% ActivityGroup.all.each do |activity_group| %>
-            <li class="<%= "is-active" if params[:activity_group_id] == activity_group.id.to_s %>">
-                <%=
-                    link_to activity_group.nombre,
-                            courses_by_month_path(filter_params.merge(activity_group_id: activity_group.id)),
-                            class: "is-active"
-                %>
-            </li>
-        <% end %>
-    </ul>
-</div>
-
-<%=
-    form_tag courses_by_month_path,
-             method: :get,
-             data: { controller: "auto-submit-form" } do
-%>
-    <%= hidden_field_tag :activity_group_id, params[:activity_group_id] %>
-    <div class="field is-horizontal">
-        <div class="field-label is-normal">
-            <label for="date_month" class="label">Filtrar:</label>
-        </div>
-        <div class="field-body">
-            <div class="field">
-                <div class="control">
-                    <div class="select">
-                        <%= select_month @month.to_i, {}, {data: {"auto-submit-form-target" => "selectTag"} } %>
-                    </div>
-                    <div class="select">
-                        <%= select_year @year.to_i, {}, {data: {"auto-submit-form-target" => "selectTag"} } %>
-                    </div>
-                    <div class="select">
-                        <%= select_tag :pabellon,
-                                       options_from_collection_for_select([
-                                            ["San_Jose", "Prioritario San José"],
-                                            ["others", "Otros"],
-                                        ], :first, :last, @pabellon),
-                                       include_blank: "Todos los pabellones",
-                                       data: {"auto-submit-form-target" => "selectTag"} %>
-                    </div>
-                    <%= submit_tag "Filter", data: {"auto-submit-form-target" => "submitBtn"} %>
-                </div>
-            </div>
-        </div>
+<main class="courses-month-page">
+  <section class="dashboard-heading courses-month-heading mb-5">
+    <div>
+      <p class="heading">Asistencia y actividades</p>
+      <h1 class="title is-3 mb-2">Cursos del mes</h1>
+      <p class="subtitle is-6 mb-0">Consulta participantes y exporta los registros del período seleccionado.</p>
     </div>
-<% end %>
+  </section>
 
-<% @activity_groups.each do |activity_group| %>
-    <h3>
-        <%= activity_group.nombre %>
-    </h3>
-    <% activity_group.activities.each do |activity| %>
-        <table class="table is-striped is-hoverable">
-            <thead>
-                <tr>
-                    <th colspan="6" align=center>
-                        <h4>
-                            <%= activity.nombre %>
-                        </h4>
-                        <%= link_to "Editar",
-                                        edit_course_path(activity, date: { month: @month, year: @year }) %>
-                        <% if activity.person_activities.where(mes: @month, anio: @year).any? %>
-                            ·
-                            <%= link_to "Exportar CSV",
-                                        export_courses_by_month_path(activity_id: activity.id, month: @month, year: @year, format: :csv) %>
-                            ·
-                            <%= link_to "Exportar Excel",
-                                        export_courses_by_month_path(activity_id: activity.id, month: @month, year: @year, format: :xls) %>
-                        <% end %>
-                    </th>
-                </tr>
-                <tr>
-                    <th>
-                        N
-                    </th>
-                    <th>
-                        Nombres
-                    </th>
-                    <th>
-                        DNI
-                    </th>
-                    <th>
-                        Cargo
-                    </th>
-                    <th>
-                        Pabellón
-                    </th>
-                    <th>
-                        uuid
-                    </th>
-                </tr>
+  <nav class="tabs is-boxed courses-month-tabs" aria-label="Filtrar por eje">
+    <ul>
+      <li class="<%= "is-active" if params[:activity_group_id].blank? %>">
+        <%= link_to "Todos", courses_by_month_path(filter_params) %>
+      </li>
+      <% ActivityGroup.all.each do |activity_group| %>
+        <li class="<%= "is-active" if params[:activity_group_id] == activity_group.id.to_s %>">
+          <%= link_to activity_group.nombre,
+                      courses_by_month_path(filter_params.merge(activity_group_id: activity_group.id)) %>
+        </li>
+      <% end %>
+    </ul>
+  </nav>
 
-                <% unless activity.person_activities.where(mes: @month, anio: @year).any? %>
-                    <tr>
-                        <td colspan="6" class="has-text-centered">
-                            (<%= activity.nombre %> sin participantes)
-                        </td>
-                    </tr>
-                <% end %>
-            </thead>
-            <tbody>
-                <%
-                    activities = activity.person_activities
-                                         .where(mes: @month, anio: @year)
-                                         .sorted
-
-                    if @pabellon == "San_Jose"
-                        activities = activities.where(
-                            person: Person.from_san_jose
-                        )
-                    elsif @pabellon == "others"
-                        activities = activities.where(
-                            person: Person.not_from_san_jose
-                        )
-                    end
-
-                    activities.each_with_index do |person_activity, index|
-                %>
-                    <tr>
-                        <td>
-                            <%= index + 1 %>
-                        </td>
-                        <td>
-                            <%= person_activity.person.nombres %>
-                        </td>
-                        <td>
-                            <%= person_activity.person.dni %>
-                        </td>
-                        <td>
-                            <%= t("person_activity.cargos.#{person_activity.cargo}") %>
-                        </td>
-                        <td>
-                            <%= person_activity.person.pabellon %> -
-                            <%= person_activity.person.celda %>
-                        </td>
-                        <td>
-                            <%= person_activity.id %>
-                        </td>
-                    </tr>
-                <% end %>
-            </tbody>
-        </table>
-        <hr />
+  <section class="box courses-month-filters mb-5">
+    <%= form_tag courses_by_month_path, method: :get, data: { controller: "auto-submit-form" } do %>
+      <%= hidden_field_tag :activity_group_id, params[:activity_group_id] %>
+      <div class="courses-month-filters__grid">
+        <div class="field mb-0">
+          <label class="label" for="date_month">Mes</label>
+          <div class="control select is-fullwidth">
+            <%= select_month @month.to_i, {}, { data: { "auto-submit-form-target" => "selectTag" } } %>
+          </div>
+        </div>
+        <div class="field mb-0">
+          <label class="label" for="date_year">Año</label>
+          <div class="control select is-fullwidth">
+            <%= select_year @year.to_i, {}, { data: { "auto-submit-form-target" => "selectTag" } } %>
+          </div>
+        </div>
+        <div class="field mb-0">
+          <label class="label" for="pabellon">Pabellón</label>
+          <div class="control select is-fullwidth">
+            <%= select_tag :pabellon,
+                           options_for_select([["Prioritario San José", "San_Jose"], ["Otros", "others"]], @pabellon),
+                           include_blank: "Todos los pabellones",
+                           data: { "auto-submit-form-target" => "selectTag" } %>
+          </div>
+        </div>
+        <div class="field courses-month-filters__submit mb-0">
+          <label class="label is-hidden-mobile">&nbsp;</label>
+          <%= submit_tag "Aplicar filtros", class: "button is-link is-fullwidth", data: { "auto-submit-form-target" => "submitBtn" } %>
+        </div>
+      </div>
     <% end %>
-<% end %>
+  </section>
+
+  <% if @activity_groups.any? %>
+    <% @activity_groups.each do |activity_group| %>
+      <section class="courses-month-group mb-5">
+        <div class="courses-month-group__heading">
+          <h2 class="title is-4"><%= activity_group.nombre %></h2>
+          <span class="tag is-medium is-light"><%= activity_group.activities.count %> actividades</span>
+        </div>
+
+        <% activity_group.activities.each do |activity| %>
+          <% period_records = activity.person_activities.where(mes: @month, anio: @year).includes(:person).sorted %>
+          <% filtered_records = period_records %>
+          <% if @pabellon == "San_Jose" %>
+            <% filtered_records = filtered_records.where(person: Person.from_san_jose) %>
+          <% elsif @pabellon == "others" %>
+            <% filtered_records = filtered_records.where(person: Person.not_from_san_jose) %>
+          <% end %>
+
+          <article class="card courses-month-card mb-4">
+            <header class="courses-month-card__header">
+              <div>
+                <h3 class="title is-5 mb-1"><%= activity.nombre %></h3>
+                <p class="courses-month-card__summary">
+                  <% if period_records.any? %>
+                    <strong><%= filtered_records.length %></strong> participantes
+                  <% else %>
+                    Sin participantes en <%= Date::MONTHNAMES[@month.to_i] %> <%= @year %>
+                  <% end %>
+                </p>
+              </div>
+              <div class="courses-month-card__actions">
+                <%= link_to "Editar", edit_course_path(activity, date: { month: @month, year: @year }), class: "button is-light" %>
+                <% if period_records.any? %>
+                  <%= link_to "CSV", export_courses_by_month_path(activity_id: activity.id, month: @month, year: @year, format: :csv), class: "button is-link is-light" %>
+                  <%= link_to "Excel", export_courses_by_month_path(activity_id: activity.id, month: @month, year: @year, format: :xls), class: "button is-link is-light" %>
+                <% end %>
+              </div>
+            </header>
+
+            <% if filtered_records.any? %>
+              <div class="table-container courses-month-table-container">
+                <table class="table is-fullwidth is-hoverable courses-month-table">
+                  <thead>
+                    <tr>
+                      <th>N°</th>
+                      <th>Nombre</th>
+                      <th>DNI</th>
+                      <th>Rol</th>
+                      <th>Pabellón / celda</th>
+                      <th>ID registro</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% filtered_records.each_with_index do |person_activity, index| %>
+                      <tr>
+                        <td><%= index + 1 %></td>
+                        <td class="courses-month-table__person"><%= person_activity.person.nombres.titleize %></td>
+                        <td><%= person_activity.person.dni %></td>
+                        <td><span class="tag is-light is-medium"><%= t("person_activity.cargos.#{person_activity.cargo}") %></span></td>
+                        <td><%= [person_activity.person.pabellon, person_activity.person.celda].compact_blank.join(" · ") %></td>
+                        <td class="has-text-grey"><%= person_activity.id %></td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+            <% elsif period_records.any? %>
+              <div class="courses-month-card__empty">No hay participantes que coincidan con el filtro de pabellón.</div>
+            <% else %>
+              <div class="courses-month-card__empty">Los participantes aparecerán aquí cuando se registren para este período.</div>
+            <% end %>
+          </article>
+        <% end %>
+      </section>
+    <% end %>
+  <% else %>
+    <div class="box has-text-centered dashboard-empty-state">
+      <p class="title is-5">No hay cursos para mostrar</p>
+      <p class="has-text-grey">No se encontraron actividades para este eje.</p>
+    </div>
+  <% end %>
+</main>
