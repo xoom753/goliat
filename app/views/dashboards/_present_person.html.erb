@@ -20,10 +20,10 @@
 
     <div class="card-content">
         <div class="dashboard-person-card__links mb-4">
-            Información jurídica ·
-            <%= link_to "Procesos por nombre", origin_people_path(s: person.nombres), class: "button is-light" %>
+            Buscar información jurídica:
+            <%= link_to "Procesos por nombre", origin_people_path(s: person.nombres), class: "button is-text" %>
             <% if person.dni.present? %>
-                <%= link_to "Procesos por DNI", origin_people_path(s: person.dni), class: "button is-small is-light" %>
+                <%= link_to "Procesos por DNI", origin_people_path(s: person.dni), class: "button is-text" %>
             <% end %>
         </div>
 
@@ -64,7 +64,7 @@
                             <% if activities_without_records.any? %>
                                 <li class="dashboard-axis__inactive-group">
                                     <h4 class="dashboard-axis__inactive-heading">
-                                        Sin registros <span class="tag is-light"><%= activities_without_records.length %></span>
+                                        Sin actividades <span class="tag is-light"><%= activities_without_records.length %></span>
                                     </h4>
                                     <ul class="dashboard-axis__inactive-list">
                                         <% activities_without_records.each do |activity| %>

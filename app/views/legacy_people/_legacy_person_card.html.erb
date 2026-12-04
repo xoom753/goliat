@@ -1,0 +1,62 @@
+<article class="card dashboard-person-card legacy-person-card mb-4">
+    <header class="card-header dashboard-person-card__header">
+        <div class="card-header-title dashboard-person-card__identity">
+            <div>
+                <h2 class="title is-4 mb-2 is-inline-block"><%= legacy_person.nombres.titleize %></h2>
+                <div class="has-text-grey is-inline-block is-size-7">· uuid <%= legacy_person.id %></div>
+                <p class="dashboard-person-card__metadata has-text-grey">
+                    <% if legacy_person.dni.present? %>
+                        DNI <strong><%= legacy_person.dni %></strong>
+                    <% end %>
+                </p>
+            </div>
+        </div>
+        <div class="legacy-person-card__actions">
+            <%= link_to "Nueva Ficha Ejes", new_person_ejes_resumen_path(legacy_person_id: legacy_person.id), class: "button is-link is-light", disabled: true %>
+            <%= link_to "Ver historial completo", legacy_person_path(legacy_person), class: "button is-light" %>
+        </div>
+    </header>
+
+    <div class="card-content">
+        <% activities_scope = legacy_person.legacy_person_activities.sorted_by_date %>
+        <% activities_total = activities_scope.count %>
+        <% activities = activities_scope.page(1).per(8).to_a %>
+        <% if activities.any? %>
+            <div class="legacy-activity-list">
+                <div class="has-text-right legacy-activity-list__summary">
+                    <span><strong><%= activities_total %></strong> actividades históricas</span>
+                </div>
+                <% activities.group_by { |activity| activity.legacy_activity_group&.activity_group }.each do |activity_group, group_activities| %>
+                    <section class="legacy-activity-group">
+                        <h4 class="legacy-activity-group__title"><%= activity_group&.nombre || "Sin grupo" %></h4>
+                        <ul class="legacy-activity-group__items">
+                            <% group_activities.each do |activity| %>
+                                <li class="legacy-activity-item">
+                                    <div class="legacy-activity-item__main">
+                                        <span class="legacy-activity-item__name"><%= activity.legacy_activity&.nombre || "Actividad sin nombre" %></span>
+                                        <% if activity.legacy_activity_detail.present? %>
+                                            <span class="legacy-activity-item__detail"><%= activity.legacy_activity_detail.nombre %></span>
+                                        <% end %>
+                                    </div>
+                                    <div class="legacy-activity-item__meta">
+                                        <% if activity.start_date.present? %>
+                                        <span class="tag is-light is-medium">
+                                            <%= activity.start_date.strftime("%Y %b %d") %>
+                                            </span> -
+                                        <% end %>
+                                        <span class="tag is-light is-medium">
+                                        <%= activity.end_date&.strftime("%Y %b %d") || "Fecha sin registro" %></span>
+                                        <span class="tag is-light is-medium"><%= activity.duracion.presence.titleize || "Duración sin registro" %></span>
+                                        <span class="legacy-activity-item__id">ID <%= activity.id %></span>
+                                    </div>
+                                </li>
+                            <% end %>
+                        </ul>
+                    </section>
+                <% end %>
+            </div>
+        <% else %>
+            <p class="legacy-person-card__empty">No hay actividades históricas registradas.</p>
+        <% end %>
+    </div>
+</article>

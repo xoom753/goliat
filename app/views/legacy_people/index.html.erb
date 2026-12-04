@@ -1,29 +1,47 @@
-<div class="has-text-centered">
-    <h2>Lista PPL (archivo)</h2>
-</div>
+<main class="legacy-people-page">
+    <section class="dashboard-heading legacy-people-heading mb-5">
+        <div>
+            <h1 class="title is-3 mb-2">Archivo</h1>
+        </div>
+    </section>
 
-<%= form_tag legacy_people_path, method: :get do %>
-    <div class="field has-addons">
-        <div class="control is-expanded">
-            <%= text_field_tag :q, @search_query, placeholder: "Buscar", class: "input" %>
+    <section class="box dashboard-toolbar mb-4">
+        <%= form_tag legacy_people_path, method: :get do %>
+            <div class="field has-addons mb-0">
+                <div class="control is-expanded">
+                    <%= text_field_tag :q, @search_query, placeholder: "Buscar por nombre o DNI", class: "input" %>
+                </div>
+                <% if @search_query.present? %>
+                    <div class="control">
+                        <%= link_to "×", legacy_people_path, class: "button is-light dashboard-search-clear", aria: { label: "Limpiar búsqueda", title: "Limpiar búsqueda" } %>
+                    </div>
+                <% end %>
+                <div class="control">
+                    <%= submit_tag "Buscar", class: "button is-link" %>
+                </div>
+            </div>
+        <% end %>
+        <div class="dashboard-toolbar__meta mt-4">
+            <p class="has-text-grey"><strong><%= @legacy_people.total_count %></strong> <%= "registro".pluralize(@legacy_people.total_count) %></p>
         </div>
-        <div class="control">
-            <%= submit_tag "Buscar", class: "button" %>
+    </section>
+
+    <% if @legacy_people.any? %>
+        <div class="legacy-person-list">
+            <% @legacy_people.each do |legacy_person| %>
+                <%= render "legacy_person_card", legacy_person: legacy_person %>
+            <% end %>
         </div>
+    <% else %>
+        <div class="box has-text-centered dashboard-empty-state">
+            <p class="title is-5">No se encontraron personas</p>
+            <p class="has-text-grey">Prueba con otro nombre o número de identificación.</p>
+        </div>
+    <% end %>
+
+    <p class="is-size-7 has-text-right has-text-grey mb-0"><%= @legacy_people.limit_value %> registros por página</p>
+
+    <div class="dashboard-pagination">
+        <%= paginate @legacy_people %>
     </div>
-<% end %>
-
-<div class="my-2 has-text-right">
-    <%=
-        pluralize @legacy_people.total_count, "registro", "registros"
-    %>
-</div>
-
-<%= render "legacy_people_table" %>
-
-<div class="has-text-right">
-    <%= @legacy_people.limit_value %>
-    por página
-</div>
-
-<%= paginate @legacy_people %>
+</main>

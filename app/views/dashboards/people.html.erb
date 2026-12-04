@@ -1,4 +1,12 @@
-<div class="dashboard-page <%= "dashboard-page--present" if action_name == "people_presente" %>">
+<%
+    clear_search_path = if action_name == "people_presente"
+        people_presente_dashboard_path
+    else
+        people_dashboard_path(estado: params[:estado])
+    end
+%>
+
+<div class="dashboard-page dashboard-page--cards <%= "dashboard-page--present" if action_name == "people_presente" %>">
 <%
     filter_params = {
         s: params[:s]
@@ -7,10 +15,8 @@
 
 <section class="dashboard-heading mb-5">
     <div>
-        <p class="heading">Personas privadas de libertad</p>
         <% if action_name == "people_presente" %>
             <h1 class="title is-3 mb-2">PPL presentes</h1>
-            <p class="subtitle is-6 mb-0">Consulta presencia y actividad por eje de tratamiento.</p>
         <% else %>
             <h1 class="title is-3 mb-2">Todas las PPL</h1>
         <% end %>
@@ -51,116 +57,44 @@
                             input_html: { name: :s, value: @search_query, class: "input" },
                             wrapper: false %>
             </div>
+            <% if @search_query.present? %>
+                <div class="control">
+                    <%= link_to "×", clear_search_path, class: "button is-light dashboard-search-clear", aria: { label: "Limpiar búsqueda", title: "Limpiar búsqueda" } %>
+                </div>
+            <% end %>
             <div class="control">
                 <%= f.submit "Buscar", class: "button is-link" %>
             </div>
-            <% if @search_query.present? %>
-                <div class="control">
-                    <%= link_to "Limpiar", request.path_info, class: "button is-light" %>
-                </div>
-            <% end %>
         </div>
     <% end %>
 
     <div class="dashboard-toolbar__meta mt-4">
-        <p class="has-text-grey">
+        <div class="dashboard-status-legend" aria-label="Leyenda de actividad">
+            <span><i class="dashboard-status-dot is-active"></i>Con actividad</span>
+            <span><i class="dashboard-status-dot is-inactive"></i>Sin actividad</span>
+        </div>
+        <p class="has-text-grey mb-0">
+            ·
             <strong><%= @people.total_count %></strong>
-            <%= pluralize @people.total_count, "registro", "registros" %>
+            <%= "registro".pluralize(@people.total_count) %>
         </p>
-        <% if action_name == "people_presente" %>
-            <div class="dashboard-status-legend" aria-label="Leyenda de actividad">
-                <span><i class="dashboard-status-dot is-active"></i>Con actividad</span>
-                <span><i class="dashboard-status-dot is-inactive"></i>Sin actividad</span>
-            </div>
-        <% end %>
     </div>
 </section>
 
-<%
-    max_activities_count = @activity_groups.map{|ag|
-        ag.activities.count
-    }.max
-
-    ##
-    # rows:
-    #   eje title, activities row, person_activities row
-    person_name_rowspan = 1 + (@activity_groups.count * 3)
-%>
-
-<% if action_name == "people_presente" %>
-    <div class="dashboard-person-list">
-        <% @people.each do |person| %>
-            <%= render "present_person", person: person %>
-        <% end %>
-        <% if @people.empty? %>
-            <div class="box has-text-centered dashboard-empty-state">
-                <p class="title is-5">No se encontraron personas</p>
-                <p class="has-text-grey">Prueba con otro nombre o número de identificación.</p>
-            </div>
-        <% end %>
-    </div>
-<% else %>
-<div class="table-container dashboard-table-container">
-<table class="table is-striped is-hoverable is-narrow dashboard-people-table">
-    <thead>
-        <tr class="">
-            <th>
-                Nombres
-            </th>
-            <th>
-                DNI
-            </th>
-            <th>
-                Pabellón
-            </th>
-            <th align=center colspan="<%= max_activities_count %>">
-                Ejes
-            </th>
-        </tr>
-    </thead>
-    <tbody>
-        <% @people.each do |person| %>
-            <tr>
-                <td rowspan="<%= person_name_rowspan %>" class="">
-                    <div>
-                        <%= person.nombres.titleize %>
-                    </div>
-                    <div>
-                        <%=
-                            link_to "Ver procesos",
-                            origin_people_path(s: person.nombres)
-                        %>
-                    </div>
-                    <div class="is-size-7">
-                        uid: <%= person.id %>
-                    </div>
-                </td>
-                <td rowspan="<%= person_name_rowspan %>" class="">
-                    <div>
-                        <%= person.dni %>
-                    </div>
-                    <div>
-                        <%=
-                            link_to "Ver procesos",
-                            origin_people_path(s: person.dni)
-                        %>
-                    </div>
-                </td>
-                <td rowspan="<%= person_name_rowspan %>" class="">
-                    <%= person.pabellon %> -
-                    <%= person.celda %>
-                </td>
-            </tr>
-
-            <%= render "activities", person: person, max_activities_count: max_activities_count %>
-        <% end %>
-    </tbody>
-</table>
+<div class="dashboard-person-list">
+    <% @people.each do |person| %>
+        <%= render "present_person", person: person %>
+    <% end %>
+    <% if @people.empty? %>
+        <div class="box has-text-centered dashboard-empty-state">
+            <p class="title is-5">No se encontraron personas</p>
+            <p class="has-text-grey">Prueba con otro nombre o número de identificación.</p>
+        </div>
+    <% end %>
 </div>
-<% end %>
 
-<div class="dashboard-pagination mt-4">
-    <p class="is-size-7 has-text-grey"><%= @people.limit_value %> registros por página</p>
+<p class="is-size-7 has-text-grey has-text-right mb-0"><%= @people.limit_value %> registros por página</p>
+<div class="dashboard-pagination mt-0">
     <%= paginate @people %>
 </div>
 </div>
