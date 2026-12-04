@@ -1,20 +1,27 @@
-<div class="has-text-centered">
-    <h2>Información jurídica</h2>
-</div>
+<main class="origin-people-page">
+    <section class="dashboard-heading origin-people-heading mb-5">
+        <div>
+            <p class="heading">Hitos de condena recientes</p>
+            <h1 class="title is-3 mb-2">Información jurídica</h1>
+            <p class="subtitle is-6 mb-0">Personas ordenadas por su porcentaje de cumplimiento.</p>
+        </div>
+        <div class="origin-results-toolbar__actions">
+            <%= link_to "40%", by_percentage_origin_people_path(sort_by: "cuarenta"), class: "button #{params[:sort_by] == "cuarenta" ? "is-link" : "is-light"}" %>
+            <%= link_to "60%", by_percentage_origin_people_path(sort_by: "sesenta"), class: "button #{params[:sort_by] == "sesenta" ? "is-link" : "is-light"}" %>
+        </div>
+    </section>
 
-<table class="table is-striped is-hoverable content content-custom">
-    <thead>
-        <tr>
-            <th>Persona</th>
-            <th colspan="5">Proceso</th>
-            <th colspan="1">Sentencia</th>
-        </tr>
-    </thead>
-    <tbody>
-        <% @origin_person_legal_penalties.each do |origin_person_legal_penalty| %>
-            <%= render "origin_person", origin_person: origin_person_legal_penalty.origin_person %>
-        <% end %>
-    </tbody>
-</table>
-
-<%= paginate @origin_person_legal_penalties %>
+    <% if @origin_person_legal_penalties.any? %>
+        <div class="origin-person-list">
+            <% @origin_person_legal_penalties.each do |penalty| %>
+                <%= render "origin_person_card", origin_person: penalty.origin_person %>
+            <% end %>
+        </div>
+    <% else %>
+        <div class="box has-text-centered dashboard-empty-state">
+            <p class="title is-5">No hay hitos recientes</p>
+            <p class="has-text-grey">No se encontraron personas con ese porcentaje registrado recientemente.</p>
+        </div>
+    <% end %>
+    <%= paginate @origin_person_legal_penalties %>
+</main>

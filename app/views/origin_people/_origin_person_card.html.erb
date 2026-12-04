@@ -1,0 +1,81 @@
+<article class="card origin-person-card mb-4">
+    <header class="origin-person-card__header">
+        <div class="origin-person-card__identity">
+            <h2 class="title is-4 mb-2"><%= origin_person.fullname.titleize %></h2>
+            <div class="origin-person-card__metadata">
+                <span>DNI <strong><%= origin_person.dni.presence || "No registrado" %></strong></span>
+                <% if origin_person.fecha_registro.present? %>
+                    <span>· Registro <%= origin_person.fecha_registro %></span>
+                <% end %>
+                <span>· uuid <%= origin_person.id %></span>
+            </div>
+        </div>
+        <div class="origin-person-card__actions">
+            <span class="tag is-medium is-info is-light"><%= origin_person.situacion_actual.titleize %></span>
+            <%= link_to "Ver ficha completa", origin_person_path(origin_person), class: "button is-link is-light" %>
+        </div>
+    </header>
+
+    <div class="card-content">
+        <% processes = origin_person.origin_person_legal_processes.to_a.sort_by { |process| process.fecha_detencion || Date.new(1, 1, 1) }.reverse %>
+        <% if processes.any? %>
+            <div class="origin-process-list">
+                <% processes.first(3).each_with_index do |process, index| %>
+                    <section class="origin-process-card">
+                        <div class="origin-process-card__heading">
+                            <div>
+                                <p class="heading">Proceso <%= index + 1 %></p>
+                                <h3 class="title is-5 mb-1">
+                                    <% if process.proceso_num.present? %>
+                                        <%= link_to process.proceso_num, origin_people_path(proceso_num: process.proceso_num) %>
+                                    <% else %>
+                                        Número de proceso no registrado
+                                    <% end %>
+                                </h3>
+                            </div>
+                            <span class="tag is-medium <%= process.estado == "con_sentencia" ? "is-success is-light" : "is-warning is-light" %>"><%= process.estado.titleize %></span>
+                        </div>
+
+                        <div class="origin-process-card__facts">
+                            <% if process.fecha_detencion.present? %>
+                                <div class="origin-process-fact"><span>Detención</span><strong><%= process.fecha_detencion %></strong></div>
+                            <% end %>
+                            <% if process.fecha_delito.present? %>
+                                <div class="origin-process-fact"><span>Fecha del delito</span><strong><%= process.fecha_delito %></strong></div>
+                            <% end %>
+                            <% if process.infraccion.present? %>
+                                <div class="origin-process-fact"><span>Infracción</span><strong><%= process.infraccion %></strong></div>
+                            <% end %>
+                            <% if process.estado == "con_sentencia" %>
+                                <div class="origin-process-fact"><span>Sentencia</span><strong><%= process.anios_sentencia %> Años <%= process.meses_sentencia %> Meses <%= process.dias_sentencia %> Días</strong></div>
+                                <% if process.fecha_sentencia.present? %>
+                                    <div class="origin-process-fact"><span>Fecha de sentencia</span><strong><%= process.fecha_sentencia %></strong></div>
+                                <% end %>
+                            <% end %>
+                        </div>
+
+                        <% penalty = process.origin_person_legal_penalty %>
+                        <% if penalty.present? %>
+                            <% milestones = [["20%", penalty.veinte_porciento_at], ["40%", penalty.cuarenta_porciento_at], ["60%", penalty.sesenta_porciento_at], ["80%", penalty.ochenta_porciento_at], ["Fin de condena", penalty.termina_condena_at]].select { |_, date| date.present? } %>
+                            <% if milestones.any? %>
+                                <div class="origin-milestones">
+                                    <h4 class="origin-milestones__title">Hitos de condena</h4>
+                                    <div class="origin-milestones__list">
+                                        <% milestones.each do |label, date| %>
+                                            <span class="origin-milestone"><strong><%= label %></strong><%= date %></span>
+                                        <% end %>
+                                    </div>
+                                </div>
+                            <% end %>
+                        <% end %>
+                    </section>
+                <% end %>
+            </div>
+            <% if processes.length > 3 %>
+                <p class="origin-person-card__more"><%= link_to "Ver los #{processes.length} procesos en la ficha", origin_person_path(origin_person) %></p>
+            <% end %>
+        <% else %>
+            <p class="origin-person-card__empty">No hay procesos legales registrados.</p>
+        <% end %>
+    </div>
+</article>
