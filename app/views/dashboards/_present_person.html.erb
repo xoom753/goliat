@@ -1,0 +1,84 @@
+<article class="card dashboard-person-card mb-4">
+    <header class="card-header dashboard-person-card__header">
+        <div class="card-header-title dashboard-person-card__identity">
+            <div>
+                <h2 class="title is-4 mb-2"><%= person.nombres.titleize %></h2>
+                <p class="dashboard-person-card__metadata has-text-grey">
+                    DNI <strong><%= person.dni.presence || "No registrado" %></strong>
+                    <span class="dashboard-person-card__separator">·</span>
+                    ID <%= person.id %>
+                </p>
+            </div>
+        </div>
+        <div class="dashboard-person-card__location">
+            <span class="tag is-medium is-light"><%= person.pabellon.presence || "Sin pabellón" %></span>
+            <% if person.celda.present? %>
+                <span class="tag is-medium is-light">Celda <%= person.celda %></span>
+            <% end %>
+        </div>
+    </header>
+
+    <div class="card-content">
+        <div class="dashboard-person-card__links mb-4">
+            Información jurídica ·
+            <%= link_to "Procesos por nombre", origin_people_path(s: person.nombres), class: "button is-light" %>
+            <% if person.dni.present? %>
+                <%= link_to "Procesos por DNI", origin_people_path(s: person.dni), class: "button is-small is-light" %>
+            <% end %>
+        </div>
+
+        <div class="dashboard-axis-grid">
+            <% @activity_groups.each do |activity_group| %>
+                <% activities = activity_group.activities.to_a %>
+                <% participant_activities = person.person_activities.where(coursable: activities).includes(:coursable).to_a %>
+                <% active_ids = participant_activities.map(&:coursable_id) %>
+                <% axis_active = active_ids.any? %>
+
+                <section class="dashboard-axis <%= axis_active ? "is-active" : "is-inactive" %>">
+                    <div class="dashboard-axis__heading">
+                        <h3 class="title is-5 mb-0"><%= activity_group.nombre %></h3>
+                        <span class="tag is-medium <%= axis_active ? "is-success is-light" : "is-warning is-light" %>">
+                            <%= axis_active ? "Con actividad" : "Sin actividad" %>
+                        </span>
+                    </div>
+
+                    <% if activities.any? %>
+                        <% records_by_activity = participant_activities.group_by(&:coursable_id) %>
+                        <% activities_with_records, activities_without_records = activities.partition { |activity| records_by_activity[activity.id].present? } %>
+                        <ul class="dashboard-axis__activities">
+                            <% activities_with_records.each do |activity| %>
+                                <% person_records = records_by_activity.fetch(activity.id) %>
+                                <li class="dashboard-axis__activity has-activity">
+                                    <div class="dashboard-axis__activity-name">
+                                        <span class="dashboard-activity-indicator" aria-hidden="true"></span>
+                                        <span><%= activity.nombre %></span>
+                                    </div>
+                                    <ul class="dashboard-axis__records">
+                                        <% person_records.sort_by { |record| [record.anio || 0, record.mes || 0] }.each do |record| %>
+                                            <li><%= Date::MONTHNAMES[record.mes] || "Mes desconocido" %> <%= record.anio %><span class="dashboard-record-role">· <%= record.cargo %></span></li>
+                                        <% end %>
+                                    </ul>
+                                </li>
+                            <% end %>
+
+                            <% if activities_without_records.any? %>
+                                <li class="dashboard-axis__inactive-group">
+                                    <h4 class="dashboard-axis__inactive-heading">
+                                        Sin registros <span class="tag is-light"><%= activities_without_records.length %></span>
+                                    </h4>
+                                    <ul class="dashboard-axis__inactive-list">
+                                        <% activities_without_records.each do |activity| %>
+                                            <li><span class="dashboard-activity-indicator" aria-hidden="true"></span><%= activity.nombre %></li>
+                                        <% end %>
+                                    </ul>
+                                </li>
+                            <% end %>
+                        </ul>
+                    <% else %>
+                        <p class="dashboard-axis__empty-message">No hay actividades configuradas.</p>
+                    <% end %>
+                </section>
+            <% end %>
+        </div>
+    </div>
+</article>

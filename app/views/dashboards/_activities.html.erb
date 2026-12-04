@@ -8,7 +8,7 @@
         coursed_group_status = person.person_activities.where(coursable: activity_group.activities).exists? ? "has-background-success-light" : "has-background-warning-light"
     %>
     <tr>
-        <td align=center colspan="<%= max_activities_count %>" class="has-text-weight-semibold <%= coursed_group_status %>">
+        <td align=center colspan="<%= max_activities_count %>" class="has-text-weight-semibold dashboard-group-heading <%= coursed_group_status %>">
             <%= activity_group.nombre %>
         </td>
     </tr>
@@ -18,7 +18,7 @@
             <%
                 coursed_status = activity.person_activities.where(person: person).exists? ? "has-background-success-light" : "has-background-warning-light"
             %>
-            <td align=center class="<%= coursed_status %> is-size-7">
+            <td align=center class="dashboard-activity-name <%= coursed_status %> is-size-7">
                 <%= activity.nombre %>
             </td>
         <% end %>
@@ -31,7 +31,7 @@
         <% activity_group.activities.each do |activity| %>
             <% person_activities = activity.person_activities.where(person: person) %>
             <% coursed_status = activity.person_activities.where(person: person).exists? ? "has-background-success-light" : "has-background-warning-light" %>
-            <td class="<%= coursed_status %>">
+            <td class="dashboard-activity-detail <%= coursed_status %>">
                 <% if person_activities.empty? %>
                     -
                 <% end %>

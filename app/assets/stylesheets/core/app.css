@@ -9,10 +9,409 @@ body {
     }
 }
 
+.dashboard-page--present {
+    .dashboard-heading {
+        margin-bottom: 1.25rem !important;
+    }
+
+    .dashboard-heading .title {
+        font-size: 2rem;
+    }
+
+    .dashboard-heading .subtitle {
+        font-size: 1.125rem;
+    }
+
+    .dashboard-toolbar__meta {
+        font-size: 1rem;
+    }
+
+    .dashboard-toolbar .input,
+    .dashboard-toolbar .button {
+        min-height: 3rem;
+        font-size: 1.05rem;
+    }
+
+    font-size: 1.05rem;
+
+    .dashboard-person-card {
+        border-radius: 0.75rem;
+        box-shadow: 0 3px 12px hsla(221, 14%, 20%, 0.08);
+    }
+
+    .dashboard-person-card__metadata {
+        font-size: 1rem;
+    }
+
+    .dashboard-person-card__location .tag {
+        min-height: 2.5rem;
+        padding-inline: 0.85rem;
+        font-size: 1rem;
+    }
+
+    .dashboard-axis {
+        padding: 1.25rem;
+        border-radius: 0.65rem;
+    }
+
+    .dashboard-axis__heading .title {
+        font-size: 1.2rem;
+    }
+
+    .dashboard-axis__heading .tag {
+        min-height: 2.25rem;
+        font-size: 0.95rem;
+    }
+
+    .dashboard-axis__activity {
+        padding: 0.9rem 0;
+        font-size: 1rem;
+    }
+
+    .dashboard-person-card__links .button {
+        min-height: 2.75rem;
+        font-size: 1rem;
+    }
+
+    .dashboard-axis__activity-name {
+        gap: 0.65rem;
+        font-size: 1.05rem;
+        font-weight: 650;
+    }
+
+    .dashboard-axis__records {
+        margin: 0.5rem 0 0 1.2rem;
+        color: var(--bulma-text-strong);
+        font-size: 0.95rem;
+        line-height: 1.55;
+    }
+
+    .dashboard-axis__empty,
+    .dashboard-axis__empty-message {
+        margin: 0.45rem 0 0 1.2rem;
+        color: var(--bulma-text-weak);
+        font-size: 0.95rem;
+    }
+}
+
+.dashboard-person-card {
+    overflow: hidden;
+    border: 1px solid var(--bulma-border-weak);
+    box-shadow: 0 2px 8px hsla(221, 14%, 20%, 0.06);
+}
+
+.dashboard-person-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--bulma-scheme-main-bis);
+}
+
+.dashboard-person-card__identity {
+    min-width: 0;
+    padding: 0.5rem 0;
+}
+
+.dashboard-person-card__metadata {
+    font-size: 1rem;
+}
+
+.dashboard-person-card__location .tag {
+    min-height: 2.5rem;
+    padding-inline: 0.85rem;
+    font-size: 1rem;
+}
+
+.dashboard-person-card__location,
+.dashboard-person-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dashboard-person-card__location {
+    justify-content: flex-end;
+}
+
+.dashboard-person-card__separator {
+    margin: 0 0.35rem;
+    color: var(--bulma-text-weak);
+}
+
+.dashboard-axis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.dashboard-axis {
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--bulma-border-weak);
+    border-radius: 0.65rem;
+    background: var(--bulma-scheme-main);
+}
+
+.dashboard-axis.is-active {
+    border-top: 4px solid hsl(153, 53%, 43%);
+}
+
+.dashboard-axis.is-inactive {
+    border-top: 4px solid hsl(48, 90%, 55%);
+}
+
+.dashboard-axis__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--bulma-border-weak);
+}
+
+.dashboard-axis__activities,
+.dashboard-axis__records {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.dashboard-axis__activity {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--bulma-border-weak);
+    font-size: 1rem;
+}
+
+.dashboard-axis__activity:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.dashboard-axis__inactive-group {
+    margin-top: 0.75rem;
+    padding: 1rem 0 0;
+    border-top: 2px dashed var(--bulma-border-weak);
+}
+
+.dashboard-axis__inactive-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.6rem;
+    color: var(--bulma-text-weak);
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.dashboard-axis__inactive-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard-axis__inactive-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--bulma-border-weak);
+    border-radius: var(--bulma-radius);
+    color: var(--bulma-text-weak);
+    font-size: 0.95rem;
+}
+
+.dashboard-axis__inactive-list .dashboard-activity-indicator {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-basis: 0.5rem;
+    background: hsl(48, 80%, 60%);
+}
+
+.dashboard-axis__activity-name {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.dashboard-activity-indicator {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: 0 0 0.55rem;
+    border-radius: 50%;
+    background: hsl(48, 100%, 67%);
+}
+
+.dashboard-axis__activity.has-activity .dashboard-activity-indicator {
+    background: hsl(153, 53%, 53%);
+}
+
+.dashboard-axis__records {
+    margin: 0.5rem 0 0 1.2rem;
+    color: var(--bulma-text-strong);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.dashboard-record-role {
+    margin-left: 0.35rem;
+    color: var(--bulma-text);
+}
+
+.dashboard-axis__empty,
+.dashboard-axis__empty-message {
+    display: inline-block;
+    margin: 0.45rem 0 0 1.2rem;
+    color: var(--bulma-text-weak);
+    font-size: 0.95rem;
+}
+
+.dashboard-axis__empty-message {
+    margin-left: 0;
+    line-height: 1.5;
+}
+
+.dashboard-empty-state {
+    padding: 3rem 1.5rem;
+}
+
+@media screen and (max-width: 768px) {
+    .dashboard-person-card__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-person-card__location {
+        justify-content: flex-start;
+    }
+}
+
+.dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid hsl(var(--bulma-link-h), var(--bulma-link-s), var(--bulma-link-l));
+    background: var(--bulma-scheme-main-bis);
+    border-radius: var(--bulma-radius);
+}
+
+.dashboard-toolbar {
+    padding: 1rem 1.25rem;
+}
+
+.dashboard-toolbar__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.dashboard-status-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: var(--bulma-text-weak);
+    font-size: 1rem;
+}
+
+.dashboard-status-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.dashboard-status-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dashboard-status-dot.is-active {
+    background: hsl(153, 53%, 53%);
+}
+
+.dashboard-status-dot.is-inactive {
+    background: hsl(48, 100%, 67%);
+}
+
+.dashboard-table-container {
+    border: 1px solid var(--bulma-border-weak);
+    border-radius: var(--bulma-radius);
+}
+
 .dashboard-people-table {
+    width: 100%;
+    min-width: 760px;
+    margin-bottom: 0;
+
+    th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--bulma-scheme-main-ter);
+        color: var(--bulma-text-strong);
+        white-space: nowrap;
+    }
+
     td {
+        vertical-align: middle;
+
         ul {
-            margin-left: 0.5em;
+            margin: 0.25rem 0 0 0.5rem;
         }
+    }
+
+    .dashboard-group-heading {
+        text-align: left;
+        padding-left: 1rem;
+    }
+
+    .dashboard-activity-name {
+        min-width: 7rem;
+        font-weight: 600;
+    }
+
+    .dashboard-activity-detail {
+        min-width: 9rem;
+    }
+}
+
+.dashboard-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+@media screen and (max-width: 768px) {
+    .dashboard-heading {
+        padding: 1rem;
+    }
+
+    .dashboard-toolbar__meta,
+    .dashboard-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-toolbar .field.has-addons {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-toolbar .field.has-addons .control.is-expanded {
+        flex-basis: 100%;
+    }
+
+    .dashboard-toolbar .field.has-addons .control .button {
+        width: 100%;
     }
 }

@@ -1,16 +1,21 @@
+<div class="dashboard-page <%= "dashboard-page--present" if action_name == "people_presente" %>">
 <%
     filter_params = {
         s: params[:s]
     }
 %>
 
-<div class="has-text-centered">
-    <% if action_name == "people_presente" %>
-        <h2>PPL presentes</h2>
-    <% else %>
-        <h2>Todas las PPL</h2>
-    <% end %>
-</div>
+<section class="dashboard-heading mb-5">
+    <div>
+        <p class="heading">Personas privadas de libertad</p>
+        <% if action_name == "people_presente" %>
+            <h1 class="title is-3 mb-2">PPL presentes</h1>
+            <p class="subtitle is-6 mb-0">Consulta presencia y actividad por eje de tratamiento.</p>
+        <% else %>
+            <h1 class="title is-3 mb-2">Todas las PPL</h1>
+        <% end %>
+    </div>
+</section>
 
 <% if action_name != "people_presente" %>
     <div class="tabs is-centered is-toggle">
@@ -35,33 +40,41 @@
     </div>
 <% end %>
 
-<%=
-    simple_form_for :people_dashboard_path,
-                    url: request.path_info,
-                    method: :get do |f|
-%>
-  <%= hidden_field_tag :estado, params[:estado] %>
-  <div class="field has-addons">
-    <div class="control is-expanded">
-        <%=
-            f.input :s,
-                    label: false,
-                    placeholder: "Buscar",
-                    input_html: { name: :s, value: @search_query },
-                    wrapper: false
-        %>
-    </div>
-    <div class="control">
-        <%= f.submit "Buscar", class: "button" %>
-    </div>
-  </div>
-<% end %>
+<section class="box dashboard-toolbar mb-4">
+    <%= simple_form_for :people_dashboard_path, url: request.path_info, method: :get do |f| %>
+        <%= hidden_field_tag :estado, params[:estado] %>
+        <div class="field has-addons mb-0">
+            <div class="control is-expanded">
+                <%= f.input :s,
+                            label: false,
+                            placeholder: "Buscar por nombre o DNI",
+                            input_html: { name: :s, value: @search_query, class: "input" },
+                            wrapper: false %>
+            </div>
+            <div class="control">
+                <%= f.submit "Buscar", class: "button is-link" %>
+            </div>
+            <% if @search_query.present? %>
+                <div class="control">
+                    <%= link_to "Limpiar", request.path_info, class: "button is-light" %>
+                </div>
+            <% end %>
+        </div>
+    <% end %>
 
-<div class="my-2 has-text-right">
-    <%=
-        pluralize @people.total_count, "registro", "registros"
-    %>
-</div>
+    <div class="dashboard-toolbar__meta mt-4">
+        <p class="has-text-grey">
+            <strong><%= @people.total_count %></strong>
+            <%= pluralize @people.total_count, "registro", "registros" %>
+        </p>
+        <% if action_name == "people_presente" %>
+            <div class="dashboard-status-legend" aria-label="Leyenda de actividad">
+                <span><i class="dashboard-status-dot is-active"></i>Con actividad</span>
+                <span><i class="dashboard-status-dot is-inactive"></i>Sin actividad</span>
+            </div>
+        <% end %>
+    </div>
+</section>
 
 <%
     max_activities_count = @activity_groups.map{|ag|
@@ -74,7 +87,21 @@
     person_name_rowspan = 1 + (@activity_groups.count * 3)
 %>
 
-<table class="table is-striped is-hoverable is-narrow dashboard-people-table mt-2">
+<% if action_name == "people_presente" %>
+    <div class="dashboard-person-list">
+        <% @people.each do |person| %>
+            <%= render "present_person", person: person %>
+        <% end %>
+        <% if @people.empty? %>
+            <div class="box has-text-centered dashboard-empty-state">
+                <p class="title is-5">No se encontraron personas</p>
+                <p class="has-text-grey">Prueba con otro nombre o número de identificación.</p>
+            </div>
+        <% end %>
+    </div>
+<% else %>
+<div class="table-container dashboard-table-container">
+<table class="table is-striped is-hoverable is-narrow dashboard-people-table">
     <thead>
         <tr class="">
             <th>
@@ -129,10 +156,11 @@
         <% end %>
     </tbody>
 </table>
-
-<div class="has-text-right">
-    <%= @people.limit_value %>
-    por página
 </div>
+<% end %>
 
-<%= paginate @people %>
+<div class="dashboard-pagination mt-4">
+    <p class="is-size-7 has-text-grey"><%= @people.limit_value %> registros por página</p>
+    <%= paginate @people %>
+</div>
+</div>
