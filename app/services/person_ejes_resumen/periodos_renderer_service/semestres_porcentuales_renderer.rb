@@ -1,5 +1,11 @@
 # Builds semester period wrappers from the report's semester and detail fields.
 class PersonEjesResumen::PeriodosRendererService::SemestresPorcentualesRenderer
+    class SemestrePorcentualInvalido < NoMethodError
+        def to_s
+            "Semestre porcentual inválido: #{super}"
+        end
+    end
+
     SEMESTRE_NAMES = [
         "Primer semestre",
         "Segundo semestre",
@@ -74,6 +80,7 @@ class PersonEjesResumen::PeriodosRendererService::SemestresPorcentualesRenderer
         periodos_detalles_by_semestres.each do |semestres|
             semestres.split("\n").each do |periodo|
                 _, _, _, percentage = periodo.split("\t")
+                raise(SemestrePorcentualInvalido.new(periodo)) if percentage.nil?
                 semestre_name = SEMESTRE_NAMES.fetch(semestre_name_idx)
                 @semestres_percentages[percentage] = "#{semestre_name} #{percentage_str(last_percentage)} al #{percentage}"
                 last_percentage = add_point_one_to_p(percentage)

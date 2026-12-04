@@ -11,6 +11,20 @@ RSpec.describe PersonEjesResumen::PeriodosRendererService::SemestresPorcentuales
   end
   subject(:renderer) { described_class.new(kind: :cultural, person_ejes_resumen: summary) }
 
+  it "reports a clear error when a period detail has no percentage" do
+    allow(summary).to receive(:periodos_detalle).and_return("01/01/24\t30/06/24\t180")
+
+    error = nil
+    begin
+      renderer.semestres_porcentuales
+    rescue described_class::SemestrePorcentualInvalido => exception
+      error = exception
+    end
+
+    expect(error).to be_a(described_class::SemestrePorcentualInvalido)
+    expect(error.to_s).to include("Semestre porcentual inválido:", "01/01/24")
+  end
+
   it "starts at the configured semester index and percentage" do
     period = renderer.semestres_porcentuales.first
 

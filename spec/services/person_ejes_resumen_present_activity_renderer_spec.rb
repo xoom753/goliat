@@ -32,6 +32,12 @@ RSpec.describe PersonEjesResumen::ActivityRendererService::PresentActivityRender
     expect(renderer.activity_human_name_d).to eq("painting")
   end
 
+  it "does not provide activity detail for present activities" do
+    renderer = described_class.new(current_activity: double)
+
+    expect(renderer.activity_detail_str).to be_nil
+  end
+
   it "uses the default duration when qty_h is nil" do
     activity = double(coursable: double(nombre: "Painting"), qty_h: nil, mes: 4, anio: 2024, end_date: Date.new(2024, 4, 30))
     renderer = described_class.new(current_activity: activity)

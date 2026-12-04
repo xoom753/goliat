@@ -21,4 +21,9 @@ class PersonEjesResumen::ActivityRendererService::PresentActivityRenderer < Pers
     def month
         "#{@current_activity.mes}-#{@current_activity.anio}"
     end
+
+    # possibly? detail is not required for present activities
+    def activity_detail_str
+        nil
+    end
 end

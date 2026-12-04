@@ -98,7 +98,7 @@ class ExportPersonEjesResumenesController < ApplicationController
             format.csv {
                 csv_name = "#{@person_ejes_resumen.nombres}"
                 send_data @csv_renderer.to_csv,
-                          filename: "certificados-#{csv_name}.csv",
+                          filename: "certificados-Educativo-#{csv_name}.csv",
                           disposition: :attachment
             }
         end

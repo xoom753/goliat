@@ -57,7 +57,7 @@ RSpec.describe "Person Ejes Resumen exports", type: :request do
     expect(response.media_type).to eq("text/csv")
     expect(response.headers["Content-Disposition"]).to include(
       "attachment",
-      "certificados-Casey Example.csv"
+      "certificados-Educativo-Casey Example.csv"
     )
     expect(response.body).to eq("N,Nombre\n")
   end
