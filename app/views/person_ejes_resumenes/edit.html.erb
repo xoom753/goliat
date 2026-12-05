@@ -1,5 +1,11 @@
-<div class="">
-    <h2>Editar Resumen de Ejes</h2>
-
+<main class="report-form-page">
+    <section class="dashboard-heading report-index-heading mb-5">
+        <div>
+            <p class="heading">Informes y certificados</p>
+            <h1 class="title is-3 mb-2">Editar ficha de ejes</h1>
+            <p class="subtitle is-6 mb-0"><%= @person_ejes_resumen.nombres.titleize %></p>
+        </div>
+        <%= link_to "Volver a fichas", person_ejes_resumenes_path, class: "button is-light" %>
+    </section>
     <%= render "form" %>
-</div>
+</main>

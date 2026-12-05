@@ -17,13 +17,13 @@
         </div>
     </header>
 
-    <div class="card-content">
+    <div class="card-content pt-1">
         <% activities_scope = legacy_person.legacy_person_activities.sorted_by_date %>
         <% activities_total = activities_scope.count %>
         <% activities = activities_scope.page(1).per(8).to_a %>
         <% if activities.any? %>
             <div class="legacy-activity-list">
-                <div class="has-text-right legacy-activity-list__summary">
+                <div class="has-text-right legacy-activity-list__summary is-size-7">
                     <span><strong><%= activities_total %></strong> actividades históricas</span>
                 </div>
                 <% activities.group_by { |activity| activity.legacy_activity_group&.activity_group }.each do |activity_group, group_activities| %>

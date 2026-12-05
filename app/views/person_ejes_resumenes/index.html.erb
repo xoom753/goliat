@@ -1,218 +1,148 @@
-<div class="has-text-centered">
-    <h2>Fichas</h2>
-</div>
-
-<%=
-    simple_form_for :person_ejes_resumenes_path,
-                    url: person_ejes_resumenes_path,
-                    method: :get do |f|
-%>
-  <%= hidden_field_tag :estado, params[:estado] %>
-  <div class="field has-addons">
-    <div class="control is-expanded">
-        <%=
-            f.input :s,
-                    label: false,
-                    placeholder: "Buscar",
-                    input_html: { name: :s, value: @search_query },
-                    wrapper: false
-        %>
-    </div>
-    <div class="control">
-        <%= f.submit "Buscar", class: "button" %>
-    </div>
-  </div>
-<% end %>
-
-
-<div class="has-text-right">
-    <%= link_to "Nueva ficha ejes", new_person_ejes_resumen_path, class: "button is-ghost" %>
-</div>
-
-<% @person_ejes_resumenes.each do |person_ejes_resumen| %>
-    <div data-controller="toggable-content">
-        <div class="mb-3">
-            <h3><%= person_ejes_resumen.nombres.titleize %></h3>
+<main class="report-index-page">
+    <section class="dashboard-heading report-index-heading mb-5">
+        <div>
+            <p class="heading">Informes y certificados</p>
+            <h1 class="title is-3 mb-2">Fichas de ejes</h1>
+            <p class="subtitle is-6 mb-0">Busca informes, revisa sus datos y descarga documentos por eje.</p>
         </div>
+        <%= link_to "Nueva ficha", new_person_ejes_resumen_path, class: "button is-link is-medium" %>
+    </section>
 
-        <dl>
-            <dt>
-                Cultural, Deportivo y Laboral
-            </dt>
-            <dd>
-                <%= link_to "Cultural.docx", cultural_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx) %> ·
-                <%= link_to "Deportivo.docx", deportivo_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx) %> ·
-                <%= link_to "Laboral.docx", laboral_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx) %> ·
-                <%= link_to "Certificados.csv", certificados_export_person_ejes_resumen_path(person_ejes_resumen, format: :csv) %> ·
-                <%= link_to "Certificados.docx", certificados_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx) %>
-            </dd>
-            <dt>
-                Educativo
-            </dt>
-            <dd>
-                <%= link_to "Educativo.docx", educativo_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx) %> ·
-                <%= link_to "Certificados educativos.csv", certificados_educativo_export_person_ejes_resumen_path(person_ejes_resumen, format: :csv) %> ·
-                <%= link_to "Certificados educativos.docx", certificados_educativo_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx) %>
-            </dd>
-            <dt>
-                Social
-            </dt>
-            <dd>
-                <%= link_to "Social.docx", social_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx) %>
-            </dd>
-        </dl>
-
-        <dl class="mb-0">
-            <% if person_ejes_resumen.last_generated_at.present? %>
-                <dt>
-                    Generado por última vez
-                </dt>
-                <dd>
-                    <%= person_ejes_resumen.last_generated_at %>
-                </dd>
-            <% end %>
-            <% if person_ejes_resumen.people_ids.present? %>
-                <dt>
-                    PPL presentes para reporte
-                </dt>
-                <dd>
-                    <%=
-                        people_links_str = person_ejes_resumen.people.map do |person|
-                            link_to "#{person.id} - #{person.nombres}",
-                                    people_dashboard_path(person_id: person.id),
-                                    target: "_blank"
-                        end
-                        people_links_str.join("<br />").html_safe
-                    %>
-                </dd>
-            <% end %>
-            <% if person_ejes_resumen.legacy_people_ids.present? %>
-                <dt>
-                    Lista PPL (archivos) para reporte
-                </dt>
-                <dd>
-                    <%=
-                        people_links_str = person_ejes_resumen.legacy_people.map do |legacy_person|
-                            link_to "#{legacy_person.id} - #{legacy_person.nombres}",
-                                    legacy_people_path(legacy_people_ids: person_ejes_resumen.legacy_people_ids),
-                                    target: "_blank"
-                        end
-                        people_links_str.join("<br />").html_safe
-                    %>
-                </dd>
-            <% end %>
-        </dl>
-
-        <dl>
-            <div class="is-hidden" data-toggable-content-target="hiddenContent">
-                <dt>
-                    DNI
-                </dt>
-                <dd>
-                    <%= person_ejes_resumen.dni %>
-                </dd>
-
-                <dt>
-                    Tipo
-                </dt>
-                <dd>
-                    <%=
-                        if person_ejes_resumen.tipo_porcentual?
-                            "Porcentual"
-                        else
-                            "Semestral"
-                        end
-                    %>
-                </dd>
-
-                <dt>
-                    Ubicación
-                </dt>
-                <dd>
-                    <%= person_ejes_resumen.ubicacion %>
-                </dd>
-
-                <% if person_ejes_resumen.fechas_ingresos_y_egresos.present? %>
-                    <dt>
-                        Fechas ingresos y egresos
-                    </dt>
-                    <dd>
-                        <% person_ejes_resumen.fechas_ingresos_y_egresos_array.each_with_index do |ingreso_o_egreso, index| %>
-                            <%= index + 1 %>.- <%= ingreso_o_egreso %> <br />
-                        <% end %>
-                    </dd>
-                <% else %>
-                    <dt>
-                        Fecha pérdida libertad
-                    </dt>
-                    <dd>
-                        <%= person_ejes_resumen.fecha_perdida_libertad %>
-                    </dd>
-                <% end %>
-
-                <dt>
-                    Delitos
-                </dt>
-                <dd>
-                    <% person_ejes_resumen.delitos_array.each_with_index do |delito, index| %>
-                        <%= index + 1%>.- <%= delito %> <br />
-                    <% end %>
-                </dd>
-
-                <dt>
-                    Sentencias
-                </dt>
-                <dd>
-                    <% person_ejes_resumen.sentencias_array.each_with_index do |sentencia, index| %>
-                        <%= index + 1 %>.- <%= sentencia %> <br />
-                    <% end %>
-                </dd>
-
-                <% if person_ejes_resumen.acumulacion_penas.present? %>
-                    <dt>
-                        Acumulación de penas
-                    </dt>
-                    <dd>
-                        <%= person_ejes_resumen.acumulacion_penas %>
-                    </dd>
-                <% end %>
-
-                <% if person_ejes_resumen.tipo_porcentual? %>
-                    <% periodos = ::PersonEjesResumen::PeriodosRendererService.new(kind: :cultural, person_ejes_resumen: person_ejes_resumen).periodos %>
-                    <% periodos.each do |periodo| %>
-                        <dt><%= periodo.period_percentage %></dt>
-                        <dd><%= periodo.start_date_str %> - <%= periodo.end_date_str %></dd>
-                    <% end %>
-                <% else %>
-                <%
-                    periodos = ::PersonEjesResumen::PeriodosRendererService.new(kind: :cultural, person_ejes_resumen: person_ejes_resumen).periodos
-                    periodos_semestrales = periodos.inject({}) do |memo, periodo|
-                        memo[periodo.period_percentage] ||= []
-                        memo[periodo.period_percentage] << periodo
-                        memo
-                    end
-                %>
-                    <% periodos_semestrales.each do |percentage, periodos| %>
-                        <dt><%= percentage %></dt>
-                        <% periodos.each do |periodo| %>
-                            <dd>
-                                <%= "#{periodo.percentage} => " %>
-                                <%= periodo.start_date_str %> - <%= periodo.end_date_str %> ·
-                                <%= "#{periodo.semestre_str}"%>
-                            </dd>
-                        <% end %>
-                    <% end %>
+    <section class="box dashboard-toolbar mb-4">
+        <%= simple_form_for :person_ejes_resumenes_path, url: person_ejes_resumenes_path, method: :get do |f| %>
+            <%= hidden_field_tag :estado, params[:estado] %>
+            <div class="field has-addons mb-0">
+                <div class="control is-expanded">
+                    <%= f.input :s, label: false, placeholder: "Buscar por nombre o DNI", input_html: { name: :s, value: @search_query, class: "input" }, wrapper: false %>
+                </div>
+                <div class="control"><%= f.submit "Buscar", class: "button is-link" %></div>
+                <% if @search_query.present? %>
+                    <div class="control"><%= link_to "×", person_ejes_resumenes_path, class: "button is-light dashboard-search-clear", aria: { label: "Limpiar búsqueda", title: "Limpiar búsqueda" } %></div>
                 <% end %>
             </div>
-        </dl>
+        <% end %>
+        <div class="dashboard-toolbar__meta mt-4">
+            <p class="has-text-grey"><strong><%= @person_ejes_resumenes.total_count %></strong> <%= pluralize @person_ejes_resumenes.total_count, "ficha", "fichas" %></p>
+        </div>
+    </section>
 
-        <a href="#" data-toggable-content-target="showDetails" class="mr-3 button is-rounded is-small">
-            Mostrar detalles
-        </a>
+    <% if @person_ejes_resumenes.any? %>
+        <div class="report-card-list">
+            <% @person_ejes_resumenes.each do |person_ejes_resumen| %>
+                <% report_periods = ::PersonEjesResumen::PeriodosRendererService.new(kind: :cultural, person_ejes_resumen: person_ejes_resumen).periodos %>
+                <article class="card report-card mb-4" data-controller="toggable-content">
+                    <header class="report-card__header">
+                        <div>
+                            <h2 class="title is-4 mb-2"><%= person_ejes_resumen.nombres.titleize %></h2>
+                            <div class="report-card__meta">
+                                <span>DNI <strong><%= person_ejes_resumen.dni.presence || "No registrado" %></strong></span>
+                                <span class="tag is-medium is-light"><%= person_ejes_resumen.tipo_porcentual? ? "Porcentual" : "Semestral" %></span>
+                                <% if person_ejes_resumen.last_generated_at.present? %>
+                                    <span>Generado <%= l(person_ejes_resumen.last_generated_at, format: :short) %></span>
+                                <% end %>
+                            </div>
+                        </div>
+                        <%= link_to "Editar ficha", edit_person_ejes_resumen_path(person_ejes_resumen), class: "button is-link is-light" %>
+                    </header>
 
-        <%= link_to "Editar", edit_person_ejes_resumen_path(person_ejes_resumen), class: "button is-rounded is-small" %>
-    </div>
-    <hr />
-<% end %>
+                    <div class="card-content">
+                        <div class="report-export-grid">
+                            <section class="report-export-group">
+                                <h3>General</h3>
+                                <div class="report-export-links">
+                                    <%= link_to "Cultural DOCX", cultural_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Deportivo DOCX", deportivo_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Laboral DOCX", laboral_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Certificados CSV", certificados_export_person_ejes_resumen_path(person_ejes_resumen, format: :csv), class: "button is-light" %>
+                                    <%= link_to "Certificados DOCX", certificados_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
+                                </div>
+                            </section>
+                            <section class="report-export-group">
+                                <h3>Educativo</h3>
+                                <div class="report-export-links">
+                                    <%= link_to "Educativo DOCX", educativo_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Certificados educativos CSV", certificados_educativo_export_person_ejes_resumen_path(person_ejes_resumen, format: :csv), class: "button is-light" %>
+                                    <%= link_to "Certificados educativos DOCX", certificados_educativo_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
+                                </div>
+                            </section>
+                            <section class="report-export-group">
+                                <h3>Social</h3>
+                                <div class="report-export-links">
+                                    <%= link_to "Social DOCX", social_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
+                                </div>
+                            </section>
+                        </div>
 
-<%= paginate @person_ejes_resumenes %>
+                        <div class="report-card__associations">
+                            <% if person_ejes_resumen.people_ids.present? %>
+                                <div class="report-association">
+                                    <h3>PPL presentes asociadas</h3>
+                                    <div class="report-association__links">
+                                        <% person_ejes_resumen.people.each do |person| %>
+                                            <%= link_to "#{person.nombres} · ID #{person.id}", people_dashboard_path(person_id: person.id), target: "_blank", class: "tag is-medium is-light" %>
+                                        <% end %>
+                                    </div>
+                                </div>
+                            <% end %>
+                            <% if person_ejes_resumen.legacy_people_ids.present? %>
+                                <div class="report-association">
+                                    <h3>PPL históricas asociadas</h3>
+                                    <div class="report-association__links">
+                                        <% person_ejes_resumen.legacy_people.each do |legacy_person| %>
+                                            <%= link_to "#{legacy_person.nombres} · ID #{legacy_person.id}", legacy_people_path(legacy_people_ids: person_ejes_resumen.legacy_people_ids), target: "_blank", class: "tag is-medium is-light" %>
+                                        <% end %>
+                                    </div>
+                                </div>
+                            <% end %>
+                        </div>
+
+                        <div class="report-details is-hidden" data-toggable-content-target="hiddenContent">
+                            <h3 class="title is-5">Detalles del informe</h3>
+                            <div class="report-detail-grid">
+                                <div><span>Ubicación</span><strong><%= person_ejes_resumen.ubicacion.presence || "—" %></strong></div>
+                                <div><span>Fecha de pérdida de libertad</span><strong><%= person_ejes_resumen.fecha_perdida_libertad.presence || "—" %></strong></div>
+                                <% if person_ejes_resumen.fecha_traslado.present? %>
+                                    <div><span>Fecha de traslado</span><strong><%= person_ejes_resumen.fecha_traslado %></strong></div>
+                                <% end %>
+                                <% if person_ejes_resumen.fechas_ingresos_y_egresos.present? %>
+                                    <div class="report-detail-grid__wide"><span>Ingresos y egresos</span><strong><%= person_ejes_resumen.fechas_ingresos_y_egresos %></strong></div>
+                                <% end %>
+                                <div class="report-detail-grid__wide"><span>Delitos</span><strong><%= person_ejes_resumen.delitos_array.join(" · ").presence || "—" %></strong></div>
+                                <div class="report-detail-grid__wide"><span>Sentencias</span><strong><%= person_ejes_resumen.sentencias_array.join(" · ").presence || "—" %></strong></div>
+                                <% if person_ejes_resumen.acumulacion_penas.present? %>
+                                    <div class="report-detail-grid__wide"><span>Acumulación de penas</span><strong><%= person_ejes_resumen.acumulacion_penas %></strong></div>
+                                <% end %>
+                                <% if person_ejes_resumen.tipo_porcentual? %>
+                                    <% report_periods.each do |period| %>
+                                        <div><span><%= period.period_percentage %></span><strong><%= period.start_date_str %> – <%= period.end_date_str %></strong></div>
+                                    <% end %>
+                                <% else %>
+                                    <% report_periods.group_by(&:period_percentage).each do |percentage, semester_periods| %>
+                                        <div class="report-detail-grid__wide">
+                                            <span><%= percentage %></span>
+                                            <% semester_periods.each do |period| %>
+                                                <strong><%= period.percentage %> =&gt; <%= period.start_date_str %> – <%= period.end_date_str %> · <%= period.semestre_str %></strong>
+                                            <% end %>
+                                        </div>
+                                    <% end %>
+                                <% end %>
+                            </div>
+                        </div>
+
+                        <div class="report-card__footer">
+                            <a href="#" data-toggable-content-target="showDetails" class="button is-light">Mostrar detalles</a>
+                        </div>
+                    </div>
+                </article>
+            <% end %>
+        </div>
+    <% else %>
+        <div class="box has-text-centered dashboard-empty-state">
+            <p class="title is-5">No se encontraron fichas</p>
+            <p class="has-text-grey">Ajusta la búsqueda o crea una ficha nueva.</p>
+            <%= link_to "Nueva ficha", new_person_ejes_resumen_path, class: "button is-link mt-4" %>
+        </div>
+    <% end %>
+
+    <%= paginate @person_ejes_resumenes %>
+</main>

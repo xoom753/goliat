@@ -1,140 +1,121 @@
-<div class="has-text-centered">
-    <h2>Actividades PPL archivos</h2>
-</div>
+<main class="legacy-activities-page">
+    <section class="dashboard-heading legacy-activities-heading mb-5">
+        <div>
+            <p class="heading">Archivo histórico</p>
+            <h1 class="title is-3 mb-2">Actividades PPL archivos</h1>
+            <p class="subtitle is-6 mb-0">Busca actividades por período, eje, actividad o nombre de la persona.</p>
+        </div>
+    </section>
 
-<%= simple_form_for :search, method: :get do |f| %>
-    <div class="field is-horizontal">
-        <div class="field-body">
-            <%= f.input :date_from,
-                        as: :date,
-                        html5: true,
-                        label: "Desde",
-                        input_html: { name: :date_from, value: params[:date_from] }
-            %>
-            <%= f.input :date_to,
-                        as: :date,
-                        html5: true,
-                        label: "Hasta",
-                        input_html: { name: :date_to, value: params[:date_to] }
-            %>
-
-            <div class="control mr-2">
-                <%= f.label :activity_group_id, "Eje", class: "label" %>
-
-                <div class="select">
-                    <%= f.input :activity_group_id,
-                                as: :select,
-                                label: false,
-                                collection: ActivityGroup.all.map{|l| [l.nombre, l.id]},
-                                selected: params[:activity_group_id],
-                                include_blank: true,
-                                input_html: { name: :activity_group_id }
-                    %>
+    <section class="box dashboard-toolbar legacy-activities-filters mb-4">
+        <%= simple_form_for :search, method: :get do |f| %>
+            <div class="legacy-activities-filter-grid">
+                <div class="field mb-0">
+                    <%= f.label :date_from, "Desde", class: "label" %>
+                    <%= f.input :date_from, as: :date, html5: true, label: false, input_html: { name: :date_from, value: params[:date_from], class: "input" }, wrapper: false %>
                 </div>
-            </div>
-
-            <% if params[:activity_group_id].present? %>
-                <div class="control mr-2">
-                    <%= f.label :activity_group_id, "Actividad", class: "label" %>
-
-                    <div class="select">
-                        <%= f.input :legacy_activity_id,
+                <div class="field mb-0">
+                    <%= f.label :date_to, "Hasta", class: "label" %>
+                    <%= f.input :date_to, as: :date, html5: true, label: false, input_html: { name: :date_to, value: params[:date_to], class: "input" }, wrapper: false %>
+                </div>
+                <div class="field mb-0">
+                    <%= f.label :activity_group_id, "Eje", class: "label" %>
+                    <div class="control select is-fullwidth">
+                        <%= f.input :activity_group_id,
                                     as: :select,
                                     label: false,
-                                    collection: @activities.all.map{|l| [l.nombre, l.id]},
-                                    selected: params[:legacy_activity_id],
-                                    include_blank: true,
-                                    input_html: { name: :legacy_activity_id }
-                        %>
+                                    collection: ActivityGroup.all.map { |group| [group.nombre, group.id] },
+                                    selected: params[:activity_group_id],
+                                    include_blank: "Todos los ejes",
+                                    input_html: { name: :activity_group_id } %>
                     </div>
                 </div>
-            <% end %>
-        </div>
-    </div>
-    <div class="field is-horizontal">
-        <div class="field-body">
-            <div class="control is-flex-grow-1 mr-2">
+                <% if params[:activity_group_id].present? %>
+                    <div class="field mb-0">
+                        <%= f.label :legacy_activity_id, "Actividad", class: "label" %>
+                        <div class="control select is-fullwidth">
+                            <%= f.input :legacy_activity_id,
+                                        as: :select,
+                                        label: false,
+                                        collection: @activities.all.map { |activity| [activity.nombre, activity.id] },
+                                        selected: params[:legacy_activity_id],
+                                        include_blank: "Todas las actividades",
+                                        input_html: { name: :legacy_activity_id } %>
+                        </div>
+                    </div>
+                <% end %>
+                <div class="field mb-0">
+                    <%= f.label :nombres_str, "Nombres y apellidos", class: "label" %>
                     <%= f.input :nombres_str,
+                                label: false,
                                 include_blank: true,
-                                label: "Nombres y apellidos",
-                                input_html: { name: :nombres_str, value: params[:nombres_str] }
-                    %>
+                                input_html: { name: :nombres_str, value: params[:nombres_str], class: "input", placeholder: "Buscar persona" },
+                                wrapper: false %>
+                </div>
+                <div class="field legacy-activities-filter-grid__actions mb-0">
+                    <label class="label is-hidden-mobile">&nbsp;</label>
+                    <div class="legacy-activities-filter-actions">
+                        <%= f.submit "Aplicar filtros", class: "button is-link" %>
+                        <% if filter_enabled? %>
+                            <%= link_to "×", legacy_person_activities_path, class: "button is-light dashboard-search-clear", aria: { label: "Quitar filtros", title: "Quitar filtros" } %>
+                        <% end %>
+                    </div>
+                </div>
             </div>
-            <div class="control is-narrow is-align-self-flex-end">
-                <%= f.submit "Buscar", class: "button" %>
-            </div>
-        </div>
-    </div>
-<% end %>
-
-<div class="my-2 has-text-right">
-    <% if filter_enabled? %>
-        <%= link_to "Quitar filtro", legacy_person_activities_path, class: "button is-text" %> ·
-    <% end %>
-    <span class="mt-2 ml-2 is-inline-block">
-        <%= number_to_human(@legacy_person_activities.total_count, locale: :es) %>
-        <%=
-            "registro".pluralize(@legacy_person_activities.total_count)
-        %>
-    </span>
-</div>
-
-<table class="table is-striped is-hoverable">
-    <thead>
-        <tr>
-            <th>Nº</th>
-            <th>uuid</th>
-            <th>Nombres</th>
-            <th>Grupo</th>
-            <th>Actividad</th>
-            <th>Detalle</th>
-            <th>Rango</th>
-            <th>Desde</th>
-            <th>Hasta</th>
-            <th>Duración</th>
-        </tr>
-    </thead>
-    <tbody>
-        <% @legacy_person_activities.each do |legacy_activity| %>
-            <tr>
-                <td>
-                    <%= legacy_activity.row_number %>
-                </td>
-                <td>
-                    <%= legacy_activity.id %>
-                </td>
-                <td>
-                    <%= legacy_activity.legacy_person.nombres %>
-                </td>
-                <td>
-                    <%= legacy_activity.legacy_activity_group.try(:nombre) %>
-                </td>
-                <td>
-                    <%= legacy_activity.legacy_activity.try(:nombre) %>
-                </td>
-                <td>
-                    <%= legacy_activity.legacy_activity_detail.try(:nombre) %>
-                </td>
-                <td>
-                    <%= legacy_activity.activity_dates %>
-                </td>
-                <td>
-                    <%= legacy_activity.start_date %>
-                </td>
-                <td>
-                    <%= legacy_activity.end_date %>
-                </td>
-                <td>
-                    <%= legacy_activity.duracion %>
-                </td>
-            </tr>
         <% end %>
-    </tbody>
-</table>
+    </section>
 
-<div class="has-text-right">
-    <%= @legacy_person_activities.limit_value %>
-    por página
-</div>
+    <div class="legacy-activities-results-bar">
+        <p class="has-text-grey"><strong><%= number_to_human(@legacy_person_activities.total_count, locale: :es) %></strong> <%= "registro".pluralize(@legacy_person_activities.total_count) %></p>
+        <% if filter_enabled? %>
+            <span class="tag is-medium is-link is-light">Filtros aplicados</span>
+        <% end %>
+    </div>
 
-<%= paginate @legacy_person_activities %>
+    <% if @legacy_person_activities.any? %>
+        <div class="table-container legacy-activities-table-container">
+            <table class="table is-fullwidth is-hoverable legacy-activities-table">
+                <thead>
+                    <tr>
+                        <th>N° fila</th>
+                        <th>ID</th>
+                        <th>Persona</th>
+                        <th>Grupo</th>
+                        <th>Actividad</th>
+                        <th>Detalle</th>
+                        <th>Rango</th>
+                        <th>Desde</th>
+                        <th>Hasta</th>
+                        <th>Duración</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% @legacy_person_activities.each do |legacy_activity| %>
+                        <tr>
+                            <td class="has-text-grey"><%= legacy_activity.row_number %></td>
+                            <td class="has-text-grey"><%= legacy_activity.id %></td>
+                            <td class="legacy-activities-table__person"><%= legacy_activity.legacy_person.nombres.titleize %></td>
+                            <td><%= legacy_activity.legacy_activity_group.try(:nombre) || "—" %></td>
+                            <td class="legacy-activities-table__activity"><%= legacy_activity.legacy_activity.try(:nombre) || "—" %></td>
+                            <td><%= legacy_activity.legacy_activity_detail.try(:nombre) || "—" %></td>
+                            <td><%= legacy_activity.activity_dates.presence || "—" %></td>
+                            <td><%= legacy_activity.start_date.presence || "—" %></td>
+                            <td><%= legacy_activity.end_date.presence || "—" %></td>
+                            <td><span class="tag is-light is-medium"><%= legacy_activity.duracion.presence || "—" %></span></td>
+                        </tr>
+                    <% end %>
+                </tbody>
+            </table>
+        </div>
+    <% else %>
+        <div class="box has-text-centered dashboard-empty-state">
+            <p class="title is-5">No se encontraron actividades</p>
+            <p class="has-text-grey">Prueba a cambiar los filtros o quitar alguno para ampliar los resultados.</p>
+        </div>
+    <% end %>
+
+    <div class="dashboard-pagination mt-4">
+        <p class="is-size-7 has-text-grey"><%= @legacy_person_activities.limit_value %> registros por página</p>
+        <%= paginate @legacy_person_activities %>
+    </div>
+</main>

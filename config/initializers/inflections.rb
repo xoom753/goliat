@@ -7,6 +7,7 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
   #   inflect.plural /^(ox)$/i, "\\1en"
   #   inflect.singular /^(ox)en/i, "\\1"
   inflect.irregular "person_ejes_resumen", "person_ejes_resumenes"
+  inflect.irregular "actividad", "actividades"
   #   inflect.uncountable %w( fish sheep )
 end
 

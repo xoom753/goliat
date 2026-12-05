@@ -1,38 +1,51 @@
-.has-text-centered
-    h2 Detalle actividades (archivo)
+main.legacy-activity-details-page
+  section.dashboard-heading.legacy-activity-details-heading.mb-5
+    div
+      p.heading Archivo histórico
+      h1.title.is-3.mb-2 Detalles de actividades
+      p.subtitle.is-6.mb-0 Consulta los nombres de detalle y cuántas veces aparecen en el archivo.
 
-= simple_form_for :legacy_activity_details_path,
-                  url: legacy_activity_details_path,
-                  method: :get do |f|
-    .field.has-addons
+  section.box.dashboard-toolbar.mb-4
+    = simple_form_for :legacy_activity_details_path, url: legacy_activity_details_path, method: :get do |f|
+      .field.has-addons.mb-0
         .control.is-expanded
-            = f.input :s,
-                      label: false,
-                      placeholder: "Buscar",
-                      input_html: { name: :s, value: params[:s] },
-                      wrapper: false
+          = f.input :s,
+                    label: false,
+                    placeholder: "Buscar por nombre de detalle",
+                    input_html: { name: :s, value: params[:s], class: "input" },
+                    wrapper: false
         .control
-            = f.submit "Buscar", class: "button"
+          = f.submit "Buscar", class: "button is-link"
+        - if params[:s].present?
+          .control
+            = link_to "×", legacy_activity_details_path, class: "button is-light dashboard-search-clear", aria: { label: "Limpiar búsqueda", title: "Limpiar búsqueda" }
 
-.has-text-right
-    => pluralize @legacy_activity_details.total_count, "detalle actividad", "detalles actividades"
-    | en total
+  .legacy-activity-details-summary
+    p.has-text-grey
+      strong = @legacy_activity_details.total_count
+      =< "#{'detalle'.pluralize(@legacy_activity_details.total_count)} en total"
+    - if params[:s].present?
+      span.tag.is-medium.is-light Búsqueda: #{params[:s]}
 
-table.table.is-striped.is-hoverable
-    thead
-        tr
-            th uid
-            th Nombre
-            th Actividades
-    tbody
-        - @legacy_activity_details.each do |legacy_activity_detail|
+  - if @legacy_activity_details.any?
+    .table-container.legacy-activity-details-table-container
+      table.table.is-fullwidth.is-hoverable.legacy-activity-details-table
+        thead
+          tr
+            th ID
+            th Nombre del detalle
+            th Registros asociados
+        tbody
+          - @legacy_activity_details.each do |detail|
             tr
-                td = legacy_activity_detail.id
-                td = legacy_activity_detail.nombre
-                td = legacy_activity_detail.legacy_person_activities.count
-
-.has-text-right
-    => @legacy_activity_details.limit_value
-    | por página
-
-= paginate @legacy_activity_details
+              td.legacy-activity-details-table__id = detail.id
+              td.legacy-activity-details-table__name = detail.nombre
+              td
+                span.tag.is-medium.is-link.is-light = pluralize(detail.legacy_person_activities.count, "registro", "registros")
+    p.is-size-7.has-text-grey.has-text-right.mb-0 Mostrando #{@legacy_activity_details.limit_value} detalles por página
+    .legacy-activity-details-pagination.has-text-centered
+      = paginate @legacy_activity_details
+  - else
+    .box.has-text-centered.dashboard-empty-state
+      p.title.is-5 No se encontraron detalles
+      p.has-text-grey Prueba con otro nombre o limpia la búsqueda.

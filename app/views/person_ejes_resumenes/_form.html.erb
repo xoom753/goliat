@@ -1,10 +1,17 @@
-<%= simple_form_for @person_ejes_resumen do |f| %>
+<%= simple_form_for @person_ejes_resumen, html: { class: "report-form" } do |f| %>
+    <section class="box report-form-section">
+        <p class="heading">Perfil</p>
+        <h2 class="title is-5">Datos de la persona</h2>
     <%= f.label :tipo_porcentual %>
     <%= f.input :tipo_porcentual, as: :select, label: false %>
     <%= f.input :nombres %>
     <%= f.input :dni %>
     <%= f.input :ubicacion, label: "Ubicación" %>
+    </section>
 
+    <section class="box report-form-section">
+        <p class="heading">Información jurídica</p>
+        <h2 class="title is-5">Fechas y proceso</h2>
     <%
         tipo_ingresos_egresos = f.object.fechas_ingresos_y_egresos.present? ? "several" : "single"
     %>
@@ -44,7 +51,11 @@
             <%= f.input :fechas_ingresos_y_egresos, input_html: { class: "textarea" }, label: "Fechas ingresos y egresos" %>
         </div>
     </div>
+    </section>
 
+    <section class="box report-form-section">
+        <p class="heading">Evaluación</p>
+        <h2 class="title is-5">Delitos, sentencias y períodos</h2>
     <%= f.input :delitos, input_html: { class: "textarea" } %>
     <%= f.input :sentencias, input_html: { class: "textarea" } %>
     <%= f.input :acumulacion_penas, input_html: { class: "textarea" }, label: "Acumulación de penas" %>
@@ -53,6 +64,11 @@
 
     <%= f.input :primer_semestre_index, label: "Índice para primer semestre (sobreescribir)" %>
     <%= f.input :primer_semestre_porcentaje, label: "Porcentaje de primer semestre (sobreescribir)" %>
+    </section>
+
+    <section class="box report-form-section">
+        <p class="heading">Vinculación</p>
+        <h2 class="title is-5">Personas asociadas</h2>
 
     <div class="mb-2">
         <%= f.label :people_ids, "PPLs presentes asociados", class: "label" %>
@@ -84,5 +100,8 @@
         </div>
     </div>
 
-    <%= f.submit class: "button" %>
+    </section>
+    <div class="report-form-submit">
+        <%= f.submit "Guardar ficha", class: "button is-link is-medium" %>
+    </div>
 <% end %>

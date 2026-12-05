@@ -1,66 +1,72 @@
-<div class="has-text-centered">
-    <h2>Actividades (archivo)</h2>
-</div>
+<main class="legacy-activities-page">
+    <section class="dashboard-heading legacy-activities-heading mb-5">
+        <div>
+            <p class="heading">Archivo histórico</p>
+            <h1 class="title is-3 mb-2">Actividades</h1>
+            <p class="subtitle is-6 mb-0">Consulta el nombre original y su versión revisada para informes.</p>
+        </div>
+    </section>
 
-<%=
-    simple_form_for :legacy_activities_path,
-                    url: legacy_activities_path,
-                    method: :get do |f|
-%>
-  <div class="field has-addons">
-    <div class="control is-expanded">
-        <%=
-            f.input :s,
-                    label: false,
-                    placeholder: "Buscar",
-                    input_html: { name: :s, value: params[:s] },
-                    wrapper: false
-        %>
-    </div>
-    <div class="control">
-        <%= f.submit "Buscar", class: "button" %>
-    </div>
-  </div>
-<% end %>
-
-<div class="has-text-right">
-    <%= pluralize @legacy_activities.total_count, "actividad", "actividades" %>
-    en total
-</div>
-
-<table class="table is-striped is-hoverable">
-    <thead>
-        <tr>
-            <th>uid</th>
-            <th>Nombre (revisado)</th>
-            <th>Nombre (original)</th>
-        </tr>
-    </thead>
-    <tbody>
-        <% @legacy_activities.each do |legacy_activity| %>
-            <tr>
-                <td>
-                    <%= legacy_activity.id %>
-                </td>
-                <td>
-                    <%=
-                        ortography_fixer = PersonEjesResumen::ActivityToHumanRendererService::OrtographyFixer.new(
-                            actividad_str: legacy_activity.nombre
-                        )
-                        ortography_fixer.activity_str
-                    %>
-                </td>
-                <td>
-                    <%= legacy_activity.nombre %>
-                </td>
-            </tr>
+    <section class="box dashboard-toolbar mb-4">
+        <%= simple_form_for :legacy_activities_path, url: legacy_activities_path, method: :get do |f| %>
+            <div class="field has-addons mb-0">
+                <div class="control is-expanded">
+                    <%= f.input :s,
+                                label: false,
+                                placeholder: "Buscar por nombre de actividad",
+                                input_html: { name: :s, value: params[:s], class: "input" },
+                                wrapper: false %>
+                </div>
+                <div class="control">
+                    <%= f.submit "Buscar", class: "button is-link" %>
+                </div>
+                <% if params[:s].present? %>
+                    <div class="control">
+                        <%= link_to "×", legacy_activities_path, class: "button is-light dashboard-search-clear", aria: { label: "Limpiar búsqueda", title: "Limpiar búsqueda" } %>
+                    </div>
+                <% end %>
+            </div>
         <% end %>
-    </tbody>
-</table>
+    </section>
 
-<div class="has-text-right">
-    <%= @legacy_activities.limit_value %>
-    por página
-</div>
+    <div class="legacy-activities-results-bar">
+        <p class="has-text-grey"><strong><%= @legacy_activities.total_count %></strong> <%= "actividad".pluralize(@legacy_activities.total_count) %></p>
+        <% if params[:s].present? %>
+            <span class="tag is-medium is-light">Búsqueda: <%= params[:s] %></span>
+        <% end %>
+    </div>
 
-<%= paginate @legacy_activities %>
+    <% if @legacy_activities.any? %>
+        <div class="table-container legacy-activity-catalog-container">
+            <table class="table is-fullwidth is-hoverable legacy-activity-catalog">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre revisado</th>
+                        <th>Nombre original del archivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% @legacy_activities.each do |legacy_activity| %>
+                        <% reviewed_name = PersonEjesResumen::ActivityToHumanRendererService::OrtographyFixer.new(actividad_str: legacy_activity.nombre).activity_str %>
+                        <tr>
+                            <td class="legacy-activity-catalog__id"><%= legacy_activity.id %></td>
+                            <td class="legacy-activity-catalog__reviewed"><%= reviewed_name %></td>
+                            <td class="legacy-activity-catalog__original"><%= legacy_activity.nombre %></td>
+                        </tr>
+                    <% end %>
+                </tbody>
+            </table>
+        </div>
+    <% else %>
+        <div class="box has-text-centered dashboard-empty-state">
+            <p class="title is-5">No se encontraron actividades</p>
+            <p class="has-text-grey">Prueba con otro nombre o limpia la búsqueda.</p>
+        </div>
+    <% end %>
+
+    <p class="is-size-7 has-text-grey has-text-right mb-0"><%= @legacy_activities.limit_value %> actividades por página</p>
+    <div class="dashboard-pagination mt-0">
+        <%= paginate @legacy_activities %>
+    </div>
+</main>

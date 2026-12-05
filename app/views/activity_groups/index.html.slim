@@ -1,20 +1,41 @@
-.has-text-centered
-    h2 Ejes de tratamiento
+main.activity-groups-page
+  section.dashboard-heading.activity-groups-heading.mb-5
+    div
+      p.heading Tratamiento
+      h1.title.is-3.mb-2 Ejes de tratamiento
+      p.subtitle.is-6.mb-0 Consulta las actividades de cada eje y sus nombres en los planes de vida.
 
-table.table.is-striped.is-hoverable
-    thead
-        tr
+  - if @activity_groups.any?
+    .table-container.activity-groups-table-container
+      table.table.is-fullwidth.is-hoverable.activity-groups-table
+        thead
+          tr
             th Eje de tratamiento
-            th uid
+            th ID
             th Actividad
-            th Nombre en planes de vida
-    tbody
-        - @activity_groups.each do |activity_group|
-            - activity_group.activities.order_by_name.each do |activity|
+            th Nombre en plan de vida
+        tbody
+          - @activity_groups.each do |activity_group|
+            - activities = activity_group.activities.order_by_name.to_a
+            - if activities.any?
+              - activities.each_with_index do |activity, index|
                 tr
-                    td = activity_group.nombre
-                    td = activity.id
-                    td = activity.nombre
-                    td
-                        = link_to activity.human_name,
-                                  legacy_activities_path(s: activity.human_name)
+                  - if index.zero?
+                    th.activity-groups-table__group rowspan=activities.length
+                      = activity_group.nombre
+                      span.tag.is-light = pluralize(activities.length, "actividad", "actividades")
+                  td.activity-groups-table__id = activity.id
+                  td.activity-groups-table__activity = activity.nombre
+                  td
+                    = link_to activity.human_name,
+                              legacy_activities_path(s: activity.human_name),
+                              class: "activity-groups-table__human-link"
+            - else
+              tr
+                th.activity-groups-table__group = activity_group.nombre
+                td colspan="3"
+                  span.activity-groups-table__empty Sin actividades registradas en este eje.
+  - else
+    .box.has-text-centered.dashboard-empty-state
+      p.title.is-5 Todavía no hay ejes de tratamiento
+      p.has-text-grey Los grupos de actividades aparecerán aquí cuando estén configurados.

@@ -1,40 +1,58 @@
-.has-text-centered
-    h2 Pabellones y celdas (PPL presentes)
+main.present-people-page
+  section.dashboard-heading.present-people-heading.mb-5
+    div
+      p.heading Directorio de personas presentes
+      h1.title.is-3.mb-2 Pabellones y celdas
+      p.subtitle.is-6.mb-0 Consulta las personas presentes agrupadas por ubicación.
+    = link_to "Subir listado", new_presentes_pabellone_path, class: "button is-link is-light"
 
-.tabs.is-centered.is-toggle
-    ul.ml-0
-        li class="#{"is-active" if params[:pabellon].blank?}"
-            = link_to "Todos",
-                      presentes_pabellones_path,
-                      class: "is-active"
-        - @pabellones_list.each do |pabellon|
-            li class="#{"is-active" if params[:pabellon] == pabellon}"
-                = link_to I18n.t("person.pabellones.#{pabellon}", default: pabellon),
-                          presentes_pabellones_path(pabellon: pabellon),
-                          class: "is-active"
+  .present-people-summary
+    p.has-text-grey
+      strong = @people_by_pabellon.values.sum(&:length)
+      |  personas presentes
+    - if params[:pabellon].present?
+      = link_to "Limpiar filtro ×", presentes_pabellones_path, class: "button is-light"
 
-.has-text-right
-    = link_to "Subir listado de pabellones", new_presentes_pabellone_path, class: "button is-ghost"
+  nav.tabs.is-boxed.present-people-tabs aria-label="Filtrar por pabellón"
+    ul
+      li class=("is-active" if params[:pabellon].blank?)
+        = link_to "Todos", presentes_pabellones_path
+      - @pabellones_list.each do |pabellon|
+        li class=("is-active" if params[:pabellon] == pabellon)
+          = link_to I18n.t("person.pabellones.#{pabellon}", default: pabellon), presentes_pabellones_path(pabellon: pabellon)
 
-- @people_by_pabellon.each do |pabellon, people|
-    .has-text-centered
-        h3
-            ' Pabellón:
-            = pabellon
+  - if @people_by_pabellon.any?
+    .present-pavilion-list
+      - @people_by_pabellon.each do |pabellon, people|
+        section.card.present-pavilion-card.mb-5
+          header.present-pavilion-card__header
+            div
+              p.heading Pabellón
+              h2.title.is-4.mb-0 = I18n.t("person.pabellones.#{pabellon}", default: pabellon)
+            span.tag.is-medium.is-light = pluralize(people.length, "persona", "personas")
 
-    table.table.is-striped.is-hoverable.content
-        thead
-            tr
-                th
-                th Nombres
-                th Cédula / Pasaporte
-                th Celda
-                th uuid
-        tbody
-            - people.each_with_index do |person, index|
+          .table-container.present-people-table-container
+            table.table.is-fullwidth.is-hoverable.present-people-table
+              thead
                 tr
-                    td = index + 1
-                    td = person.nombres
-                    td = person.dni
-                    td = person.celda
-                    td = person.id
+                  th Núm.
+                  th Nombre
+                  th Cédula / pasaporte
+                  th Celda
+                  th Identificador
+              tbody
+                - people.each_with_index do |person, index|
+                  tr
+                    td.present-people-table__number = index + 1
+                    td.present-people-table__name = person.nombres.titleize
+                    td = person.dni.presence || "No registrado"
+                    td
+                      - if person.celda.present?
+                        span.tag.is-medium.is-light = person.celda
+                      - else
+                        span.has-text-grey Sin celda
+                    td.present-people-table__id = person.id
+  - else
+    .box.has-text-centered.dashboard-empty-state
+      p.title.is-5 No hay personas para mostrar
+      p.has-text-grey = params[:pabellon].present? ? "No hay personas presentes en este pabellón." : "No se encontraron personas presentes."
