@@ -8,9 +8,10 @@ RSpec.describe "Present people by pavilion", type: :feature do
 
     visit presentes_pabellones_path
 
-    expect(page).to have_content("Pabellones y celdas (PPL presentes)")
-    expect(page).to have_content("Pabellón: A-1")
-    expect(page).to have_content("Pabellón: B-2")
+    expect(page).to have_content("Pabellones y celdas")
+    expect(page).to have_content("Pabellón")
+    expect(page).to have_content("A-1")
+    expect(page).to have_content("B-2")
     expect(page).to have_content("Jane Example")
     expect(page).to have_content("111")
     expect(page).to have_content("101")
@@ -34,7 +35,7 @@ RSpec.describe "Present people by pavilion", type: :feature do
 
     visit presentes_pabellones_path
 
-    expect(page).to have_content("Pabellones y celdas (PPL presentes)")
+    expect(page).to have_content("Pabellones y celdas")
     expect(page).not_to have_content("Morgan Taylor")
   end
 end

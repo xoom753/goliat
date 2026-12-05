@@ -20,7 +20,7 @@ RSpec.describe "Person ejes resumen management", type: :request do
     get person_ejes_resumenes_path
 
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Casey Example", "Cultural.docx", "Certificados.csv")
+    expect(response.body).to include("Casey Example", "Cultural DOCX", "Certificados CSV")
   end
 
   it "filters summaries by a query longer than two characters" do
@@ -73,7 +73,7 @@ RSpec.describe "Person ejes resumen management", type: :request do
     }
 
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Nuevo Resumen de Ejes")
+    expect(response.body).to include("Nueva ficha de ejes")
   end
 
   it "creates a valid summary and redirects to index" do

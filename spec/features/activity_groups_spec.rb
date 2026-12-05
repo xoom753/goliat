@@ -29,11 +29,11 @@ RSpec.describe "Activity groups", type: :feature do
     expect(page).to have_link("Carpintería", href: legacy_activities_path(s: "Carpintería"))
   end
 
-  it "renders the group table when there are no activity groups" do
+  it "renders an empty state when there are no activity groups" do
     visit activity_groups_path
 
     expect(page).to have_content("Ejes de tratamiento")
-    expect(page).to have_css("table thead")
+    expect(page).to have_content("Todavía no hay ejes de tratamiento")
     expect(page).not_to have_css("table tbody tr")
   end
 end

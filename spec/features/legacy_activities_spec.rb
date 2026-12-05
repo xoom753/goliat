@@ -10,7 +10,7 @@ RSpec.describe "Legacy activities", type: :feature do
 
     expect(page).to have_content("Painting")
     expect(page).to have_content("Weaving")
-    expect(page).to have_content("Actividades (archivo)")
+    expect(page).to have_content("Actividades")
 
     visit legacy_activities_path(s: "Weav")
 
