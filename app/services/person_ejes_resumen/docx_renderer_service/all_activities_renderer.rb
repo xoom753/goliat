@@ -6,9 +6,6 @@ class PersonEjesResumen::DocxRendererService::AllActivitiesRenderer < PersonEjes
     def initialize(person_ejes_resumen:, kind:)
         @kind = kind
         @person_ejes_resumen = person_ejes_resumen
-        # @informes_translator_service = PersonEjesResumen::ActivityToHumanRendererService::InformesTranslator.new(
-        #     kind: @kind
-        # )
     end
 
     def activities_strs
