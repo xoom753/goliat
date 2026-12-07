@@ -10,7 +10,9 @@ class PersonEjesResumen::ActivityRendererService::LegacyActivityRenderer < Perso
     end
 
     def activity_human_name_d
-        activity_nombre.downcase
+        @activity_human_name_d ||= PersonEjesResumen::ActivityToHumanRendererService::OrtographyFixer.new(
+            actividad_str: activity_nombre
+        ).activity_str.downcase
     end
 
     def duracion_i
@@ -25,6 +27,10 @@ class PersonEjesResumen::ActivityRendererService::LegacyActivityRenderer < Perso
         if should_render_detail? && legacy_activity_detail.present?
             " #{legacy_activity_detail.nombre.titleize}"
         end
+    end
+
+    def permanente?
+        @current_activity.legacy_activity.permanente?
     end
 
     private

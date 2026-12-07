@@ -46,4 +46,8 @@ class PersonEjesResumen::ActivitiesGroupService::SummariseActivityForPeriod
             memo
         end
     end
+
+    def permanente?
+        @activities.first.permanente?
+    end
 end

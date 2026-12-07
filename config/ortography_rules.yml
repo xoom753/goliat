@@ -1,6 +1,8 @@
 # replace full activity text. takes precedence over words
 known_activities:
   "ELECTRICISTA": "Electricista"
+  "Talleres De Artesanias 1": Taller de Artesanías 1
+  "Talleres De Artesanias 2": Taller de Artesanías 2
   "Area Laboral Del Cpl L 1": "Área Laboral Del CPL-L 1"
   "Artesplástica Sy Visuales": "Artes plásticas y Visuales"
   "Manualidades Dia De Madre": "Manualidades día de la Madre"

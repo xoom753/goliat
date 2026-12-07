@@ -13,6 +13,15 @@ class PersonEjesResumen::PeriodosWrapper::PorcentualWrapper < PersonEjesResumen:
         @activities = []
     end
 
+    # no permanente for porcentuales
+    def get_permanente_activities
+        []
+    end
+
+    def get_temporal_activities
+        @temporal_activities ||= grouped_activities_values
+    end
+
     private
 
     ##

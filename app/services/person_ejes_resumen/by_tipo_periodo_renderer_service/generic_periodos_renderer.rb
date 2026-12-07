@@ -8,6 +8,9 @@ class PersonEjesResumen::ByTipoPeriodoRendererService::GenericPeriodosRenderer
     delegate :stringify,
              to: :@informes_translator_service
 
+    delegate :get_temporal_activities,
+             to: :@current_periodo
+
     delegate :date_to_str,
              to: PersonEjesResumen
 
@@ -51,7 +54,7 @@ class PersonEjesResumen::ByTipoPeriodoRendererService::GenericPeriodosRenderer
     def info_actividades_temporales_list
         @docx.p stringify("common.act_temporal").upcase, bold: true
 
-        activities = get_activities
+        activities = get_temporal_activities
 
         if activities.empty?
             no_registra_actividades_temporales

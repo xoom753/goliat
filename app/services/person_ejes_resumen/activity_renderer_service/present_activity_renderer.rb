@@ -26,4 +26,10 @@ class PersonEjesResumen::ActivityRendererService::PresentActivityRenderer < Pers
     def activity_detail_str
         nil
     end
+
+    ##
+    # for now all present activities are temporal
+    def permanente?
+        false
+    end
 end

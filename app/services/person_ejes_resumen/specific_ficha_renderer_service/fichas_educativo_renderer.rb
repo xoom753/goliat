@@ -81,7 +81,7 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasEducativoRenderer <
                 "Educación escolarizada".upcase,
                 "Docentes voluntarios por periodo académico; o estudiantes regulares en alfabetización, post-alfabetización, educación básica superior, bachillerato general unificado y bachillerato técnico.",
                 "5",
-                "0"
+                permanente_grade_str.to_s
             ],
             [
                 "",
@@ -105,13 +105,20 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasEducativoRenderer <
                 "Educación no escolarizada".upcase,
                 "Tutorías, cursos, talleres, charlas, biblioteca y otras actividades de capacitación recibidas.",
                 "2",
-                temp_grade.to_s
+                temporal_grade_str.to_s
             ],
             [
                 "Subtotal",
                 subtotal_max_grade,
-                temp_grade.to_s
+                total_grade_str.to_s
             ]
         ]
+    end
+
+    def period_qualifier_service
+        @period_qualifier_service ||= ::PersonEjesResumen::PeriodQualifierService.new(
+            periodo: @current_periodo,
+            kind: :educativo
+        )
     end
 end

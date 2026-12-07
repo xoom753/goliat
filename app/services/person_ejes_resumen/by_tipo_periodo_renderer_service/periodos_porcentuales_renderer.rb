@@ -37,8 +37,8 @@ class PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosPorcentualesRende
         remaining_periods = @periodos.drop(1)
         grades = remaining_periods.map do |remaining_period|
             ::PersonEjesResumen::PeriodQualifierService.new(
-                remaining_period
-            ).get_grade
+                periodo: remaining_period
+            ).temporal_grade_str
         end
         table_rows.each_with_index do |row, index|
             if index == 1
@@ -57,7 +57,7 @@ class PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosPorcentualesRende
     end
 
     def has_any_activity?
-        @periodos.any? { |periodo| periodo.activities.any? }
+        @periodos.any? { |periodo| periodo.grouped_activities_values.any? }
     end
 
     protected
@@ -66,10 +66,10 @@ class PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosPorcentualesRende
         0 # because porcentual does not include "temporalidad" row
     end
 
-    def get_activities
+    def get_temporal_activities
         # all activities
         @activities_by_periods_renderer_service.grouped_activities.map do |grouped_activities|
-            grouped_activities.activities
+            grouped_activities.grouped_activities_values
         end.flatten
     end
 end

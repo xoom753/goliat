@@ -44,6 +44,7 @@
                         <th>ID</th>
                         <th>Nombre revisado</th>
                         <th>Nombre original del archivo</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -53,6 +54,18 @@
                             <td class="legacy-activity-catalog__id"><%= legacy_activity.id %></td>
                             <td class="legacy-activity-catalog__reviewed"><%= reviewed_name %></td>
                             <td class="legacy-activity-catalog__original"><%= legacy_activity.nombre %></td>
+                            <td>
+                                <%= simple_form_for legacy_activity, data: { controller: "auto-submit-form", remote: true } do |f| %>
+                                    <%= f.input :permanente,
+                                                as: :select,
+                                                label: false,
+                                                collection: [["Permanente", true], ["Temporal", false]],
+                                                selected: !!legacy_activity.permanente,
+                                                input_html: { data: { "auto-submit-form-target" => "selectTag" } }
+
+                                    %>
+                                <% end %>
+                            </td>
                         </tr>
                     <% end %>
                 </tbody>

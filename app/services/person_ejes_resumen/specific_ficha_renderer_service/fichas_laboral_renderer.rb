@@ -83,7 +83,7 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasLaboralRenderer < P
                 "Proyectos institucionales y/o producción en talleres",
                 "Cumplimiento a los horarios, convivencia, protocolos de seguridad y conocimientos",
                 "3",
-                "0"
+                permanente_grade_str.to_s
             ]
         ]
     end
@@ -95,12 +95,12 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasLaboralRenderer < P
                 "Actividades ocupacionales, capacitación, servicios auxiliares y terapia ocupacional",
                 "Asistencia, cumplimiento a los horarios, comportamiento, protocolos de seguridad, aprobación y conocimiento",
                 "2",
-                temp_grade.to_s
+                temporal_grade_str.to_s
             ],
             [
                 "Subtotal",
                 get_subtotal_max_grade.to_s,
-                temp_grade.to_s
+                total_grade_str.to_s
             ]
         ]
     end

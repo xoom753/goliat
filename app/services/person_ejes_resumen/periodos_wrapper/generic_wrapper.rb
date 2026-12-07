@@ -22,8 +22,8 @@ class PersonEjesResumen::PeriodosWrapper::GenericWrapper
 
     # Returns activity summaries grouped by similar activity name.
     # @return [Array] summarized period activities
-    def activities
-        group_similar_activities.values
+    def grouped_activities_values
+        @grouped_activities_values ||= group_similar_activities.values
     end
 
     def group_similar_activities

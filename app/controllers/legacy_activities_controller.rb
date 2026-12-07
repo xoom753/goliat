@@ -11,4 +11,11 @@ class LegacyActivitiesController < ApplicationController
 
         @legacy_activities = @legacy_activities.ordered.page(params[:page]).per(50)
     end
+
+    def update
+        legacy_activity_params = params.expect(legacy_activity: :permanente)
+        legacy_activity = LegacyActivity.find(params[:id])
+        legacy_activity.update!(legacy_activity_params)
+        redirect_back fallback_location: legacy_activities_path
+    end
 end

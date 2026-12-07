@@ -13,6 +13,11 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasCommonRenderer
              :concat_tipo_porcentual_rows!,
              to: :@by_tipo_periodo_renderer
 
+    delegate :temporal_grade_str,
+             :permanente_grade_str,
+             :total_grade_str,
+             to: :period_qualifier_service
+
     # @param docx [Object] document receiving the table
     # @param current_periodo [Object] period represented by the ficha
     # @param person_ejes_resumen [PersonEjesResumen] report data
@@ -92,12 +97,6 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasCommonRenderer
         @by_tipo_periodo_renderer.get_kind_specific_table_header_colspan
     end
 
-    def temp_grade
-        ::PersonEjesResumen::PeriodQualifierService.new(
-            @current_periodo
-        ).get_grade
-    end
-
     def grades_table_rows
         rows = grades_table_rows_first_part
         rows += grades_table_permanente_rows unless tipo_porcentual?
@@ -106,5 +105,11 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasCommonRenderer
         concat_tipo_porcentual_rows!(rows) if tipo_porcentual?
 
         rows
+    end
+
+    def period_qualifier_service
+        @period_qualifier_service ||= ::PersonEjesResumen::PeriodQualifierService.new(
+            periodo: @current_periodo
+        )
     end
 end

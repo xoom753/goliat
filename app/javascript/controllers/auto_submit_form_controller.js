@@ -7,7 +7,10 @@ export default class extends Controller {
   ]
 
   connect() {
-    this.submitBtnTarget.hidden = true
+    if (this.hasSubmitBtnTarget) {
+      this.submitBtnTarget.hidden = true
+    }
+
     const submitForm = (e) => {
         this.element.submit()
     }

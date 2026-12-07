@@ -26,6 +26,18 @@ class PersonEjesResumen::PeriodosWrapper::SemestralWrapper < PersonEjesResumen::
         @activities = []
     end
 
+    def get_permanente_activities
+        @permanente_activities ||= grouped_activities_values.select do |grouped_activity|
+            grouped_activity.permanente?
+        end
+    end
+
+    def get_temporal_activities
+        @temporal_activities ||= grouped_activities_values.reject do |grouped_activity|
+            grouped_activity.permanente?
+        end
+    end
+
     private
 
     ##

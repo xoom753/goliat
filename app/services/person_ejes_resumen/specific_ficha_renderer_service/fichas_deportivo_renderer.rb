@@ -22,7 +22,7 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasDeportivoRenderer <
                 "Permanente".upcase,
                 "Actividades deportivas, recreativas y de educación física, como: fútbol en sus diferentes modalidades, baloncesto, ecuavóley, halterofilia, caminatas, trote, tenis de mesa, ajedrez, juegos lúdicos, bailoterapia, yoga, entre otras.",
                 "3",
-                "0"
+                permanente_grade_str.to_s
             ]
         ]
     end
@@ -33,12 +33,12 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasDeportivoRenderer <
                 "Temporal".upcase,
                 "Capacitaciones en materia deportiva y otras que oferte el centro de privación de libertad en coordinación con las entidades públicas y privadas.",
                 "2",
-                temp_grade.to_s
+                temporal_grade_str.to_s
             ],
             [
                 "Subtotal",
                 get_subtotal_max_grade,
-                temp_grade.to_s
+                total_grade_str.to_s
             ]
         ]
     end

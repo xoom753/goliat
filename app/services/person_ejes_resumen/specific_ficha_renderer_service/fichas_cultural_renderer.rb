@@ -22,7 +22,7 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasCulturalRenderer < 
                 "Permanente".upcase,
                 "Literatura, artes escénicas, música, artes plásticas y visuales, producción audiovisual y radio, comunicación, entre otras.",
                 "3",
-                "0"
+                permanente_grade_str.to_s
             ]
         ]
     end
@@ -33,12 +33,12 @@ class PersonEjesResumen::SpecificFichaRendererService::FichasCulturalRenderer < 
                 "Temporal".upcase,
                 "Charlas, concursos, talleres, capacitaciones, entre otras.",
                 "2",
-                temp_grade.to_s
+                temporal_grade_str.to_s
             ],
             [
                 "Subtotal",
                 get_subtotal_max_grade,
-                temp_grade.to_s
+                total_grade_str.to_s
             ]
         ]
     end

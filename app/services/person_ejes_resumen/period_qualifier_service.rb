@@ -4,32 +4,40 @@ class PersonEjesResumen::PeriodQualifierService
     MAX_GRADE = 2.0
 
     # @param period [#group_similar_activities] period providing duration summaries
-    def initialize(period)
-        @period = period
+    def initialize(periodo:, kind: nil)
+        @periodo = periodo
+        @kind = kind
     end
 
-    # Calculates a grade from zero to the configured maximum and formats decimals with a comma.
-    # @return [String] localized numeric grade
-    def get_grade
-        grade = (activities_h.to_f * MAX_GRADE) / REQUIRED_HOURS
-        if grade > MAX_GRADE
-            grade = MAX_GRADE
-        else
-            grade = grade.round(2)
-        end
-        grade = grade == grade.to_i ? grade.to_i.to_s : grade.to_s
-        grade.sub(".", ",")
+    def temporal_grade_str
+        to_human(temporal_grade)
+    end
+
+    def permanente_grade_str
+        to_human(permanente_grade)
+    end
+
+    def total_grade_str
+        to_human(temporal_grade + permanente_grade)
     end
 
     private
 
-    def activities_h
-        summarised_activities_array.inject(0) do |memo, activities_renderer|
-            memo + activities_renderer.duracion_i
-        end
+    def to_human(grade)
+        grade = grade == grade.to_i ? grade.to_i.to_s : grade.to_s
+        grade.sub(".", ",")
     end
 
-    def summarised_activities_array
-        @period.group_similar_activities.values
+    def temporal_grade
+        @temporal_grade ||= ::PersonEjesResumen::PeriodQualifierService::TemporalQualifier.new(
+            periodo: @periodo
+        ).get_grade
+    end
+
+    def permanente_grade
+        @permanente_grade ||= ::PersonEjesResumen::PeriodQualifierService::PermanenteQualifier.new(
+            periodo: @periodo,
+            kind: @kind
+        ).get_grade
     end
 end

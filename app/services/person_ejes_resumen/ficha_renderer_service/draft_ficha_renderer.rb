@@ -29,9 +29,16 @@ class PersonEjesResumen::FichaRendererService::DraftFichaRenderer
     # Renders the activity list included in the draft.
     # @return [void]
     def draft_activities_list
-        @docx.h1 "Todas las actividades"
+        @docx.h1 "Actividades permanentes"
         @activities_by_periods_renderer_service.grouped_activities.each do |grouped_activities|
-            grouped_activities.activities.each do |act|
+            grouped_activities.get_permanente_activities.each do |act|
+                @docx.p act.render_string
+            end
+        end
+
+        @docx.h1 "Actividades temporales"
+        @activities_by_periods_renderer_service.grouped_activities.each do |grouped_activities|
+            grouped_activities.get_temporal_activities.each do |act|
                 @docx.p act.render_string
             end
         end
