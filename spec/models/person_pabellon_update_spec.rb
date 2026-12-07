@@ -9,4 +9,20 @@ RSpec.describe PersonPabellonUpdate, type: :model do
       pabellon: "A-1"
     )
   end
+
+  describe "#set_nombres" do
+    it "collapses repeated whitespace in nombres_str before saving" do
+      update = described_class.create!(nombres_str: "  ALQUINGA   ALTAMIRANO  MATEO GABRIEL  ")
+
+      expect(update.nombres).to eq("ALQUINGA ALTAMIRANO MATEO GABRIEL")
+    end
+
+    it "leaves nombres unchanged when nombres_str is blank" do
+      update = described_class.new(nombres: "Casey Example", nombres_str: "  \n ")
+
+      update.save!
+
+      expect(update.nombres).to eq("Casey Example")
+    end
+  end
 end

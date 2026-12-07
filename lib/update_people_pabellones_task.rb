@@ -3,7 +3,7 @@ class UpdatePeoplePabellonesTask
     updated_count = 0
 
     PersonPabellonUpdate.find_each do |update|
-      person = Person.find_by(nombres: update.nombres.strip)
+      person = Person.find_by(nombres: update.nombres.strip.upcase)
       if person.present?
         person.update!(
           estado: :presente,

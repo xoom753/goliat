@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe PersonEjesResumen::InformeRendererService do
+RSpec.describe PersonEjesResumen::DocxRendererService::InformeRenderer do
   let(:summary) do
     PersonEjesResumen.new(
       nombres: "Casey Example",

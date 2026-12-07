@@ -56,7 +56,7 @@ RSpec.describe "Cultural report DOCX", type: :request do
         fecha_entrega: nil
       )
       allow(renderer).to receive(:docx=)
-      allow(PersonEjesResumen::InformeRendererService).to receive(:new)
+      allow(PersonEjesResumen::DocxRendererService::InformeRenderer).to receive(:new)
         .with(kind: :cultural, person_ejes_resumen: report)
         .and_return(renderer)
       [ renderer, grades_ficha ]

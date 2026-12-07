@@ -22,7 +22,7 @@ RSpec.describe ImportListadoPabellonesTask do
     expect { task.import! }.to output(/A\n    001/).to_stdout
     expect(PersonPabellonUpdate.count).to eq(1)
     expect(PersonPabellonUpdate.last).to have_attributes(
-      nombres: "  CASEY EXAMPLE  ",
+      nombres: "CASEY EXAMPLE",
       celda: "001",
       pabellon: "A"
     )

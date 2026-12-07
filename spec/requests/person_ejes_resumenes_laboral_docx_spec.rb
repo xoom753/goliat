@@ -47,7 +47,7 @@ RSpec.describe "Laboral report DOCX", type: :request do
         get_grades_ficha: grades_ficha, signature: nil, fecha_entrega: nil
       )
       allow(renderer).to receive(:docx=)
-      allow(PersonEjesResumen::InformeRendererService).to receive(:new)
+      allow(PersonEjesResumen::DocxRendererService::InformeRenderer).to receive(:new)
         .with(kind: :laboral, person_ejes_resumen: report).and_return(renderer)
       grades_ficha
     end

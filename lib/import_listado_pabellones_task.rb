@@ -32,7 +32,7 @@ class ImportListadoPabellonesTask
 
     def persist!(val:, current_celda:, current_pabellon:)
         PersonPabellonUpdate.create!(
-            nombres: val,
+            nombres_str: val,
             celda: current_celda.titleize,
             pabellon: current_pabellon.titleize
         )

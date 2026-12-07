@@ -32,7 +32,7 @@ RSpec.describe "Deportivo report DOCX", type: :request do
       get_grades_ficha: grades_ficha, signature: nil, fecha_entrega: nil
     )
     allow(renderer).to receive(:docx=)
-    allow(PersonEjesResumen::InformeRendererService).to receive(:new)
+    allow(PersonEjesResumen::DocxRendererService::InformeRenderer).to receive(:new)
       .with(kind: :deportivo, person_ejes_resumen: report).and_return(renderer)
     grades_ficha
   end
@@ -56,7 +56,7 @@ RSpec.describe "Deportivo report DOCX", type: :request do
   end
 
   it "renders a deportivo DOCX using the new report service" do
-    expect(PersonEjesResumen::InformeRendererService).to receive(:new)
+    expect(PersonEjesResumen::DocxRendererService::InformeRenderer).to receive(:new)
       .with(kind: :deportivo, person_ejes_resumen: report).and_call_original
 
     get deportivo_export_person_ejes_resumen_path(report, format: :docx)

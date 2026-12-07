@@ -16,7 +16,7 @@ class PersonPabellonUpdatesController < ApplicationController
 
     def update
         person_pabellon_update = PersonPabellonUpdate.find(params[:id])
-        person_pabellon_update.update!(nombres: params.require(:nombres))
+        person_pabellon_update.update!(nombres_str: params.require(:nombres))
         head :ok
     end
 
