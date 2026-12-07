@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_202414) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_161526) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -289,6 +289,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_202414) do
     t.bigint "cargo", default: 0
     t.text "qty_h"
     t.text "coursable_type"
+    t.index ["anio", "mes"], name: "index_person_activities_on_anio_and_mes"
     t.index ["coursable_id"], name: "idx_16546_index_person_activities_on_coursable_id"
     t.index ["coursable_type", "coursable_id"], name: "idx_16546_index_person_activities_on_coursable_type_and_coursab"
     t.index ["person_id"], name: "idx_16546_index_person_activities_on_person_id"

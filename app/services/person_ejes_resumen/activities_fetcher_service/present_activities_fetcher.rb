@@ -20,6 +20,6 @@ class PersonEjesResumen::ActivitiesFetcherService::PresentActivitiesFetcher
         PersonActivity.where(
             person: @person_ejes_resumen.people,
             coursable: activities
-        )
+        ).oldest_first
     end
 end

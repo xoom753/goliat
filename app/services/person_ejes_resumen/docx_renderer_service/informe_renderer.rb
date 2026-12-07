@@ -1,12 +1,5 @@
 # Coordinates period, activity, ficha, and document rendering for a treatment report.
-class PersonEjesResumen::InformeRendererService
-    delegate :header,
-             :footer,
-             :signature,
-             :fecha_entrega,
-             :generic_styles,
-             to: :generic_informe_renderer
-
+class PersonEjesResumen::DocxRendererService::InformeRenderer < PersonEjesResumen::DocxRendererService::BaseRenderer
     delegate :get_grades_ficha,
              :get_activities_ficha,
              :get_fichas_indexes,
@@ -19,8 +12,6 @@ class PersonEjesResumen::InformeRendererService
              :draft_grades_no_cumple,
              :draft_template_title,
              to: :draft_ficha_renderer_service
-
-    attr_accessor :docx
 
     # @param person_ejes_resumen [PersonEjesResumen] report data
     # @param kind [Symbol] treatment axis for the report
@@ -39,14 +30,6 @@ class PersonEjesResumen::InformeRendererService
     end
 
     private
-
-    def generic_informe_renderer
-        @generic_informe_renderer ||= PersonEjesResumen::InformeRendererService::GenericInformeRenderer.new(
-            kind: @kind,
-            docx: docx,
-            activities_by_periods_renderer_service: activities_by_periods_renderer_service
-        )
-    end
 
     def fichas_renderer
         @fichas_renderer ||= PersonEjesResumen::FichasRendererService.new(

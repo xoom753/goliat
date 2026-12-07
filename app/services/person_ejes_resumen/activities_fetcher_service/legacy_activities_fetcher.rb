@@ -20,6 +20,6 @@ class PersonEjesResumen::ActivitiesFetcherService::LegacyActivitiesFetcher
         LegacyPersonActivity.where(
             legacy_person: @person_ejes_resumen.legacy_people,
             legacy_activity_group: legacy_activity_groups
-        )
+        ).oldest_first
     end
 end

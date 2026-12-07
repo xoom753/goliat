@@ -1,12 +1,13 @@
 class ExportPersonEjesResumenesController < ApplicationController
-    before_action :person_ejes_resumen_and_render, only: [
+    before_action :find_person_ejes_resumen, only: [
         :cultural,
         :deportivo,
         :laboral,
         :educativo,
         :social,
         :certificados,
-        :certificados_educativo
+        :certificados_educativo,
+        :all_activities
     ]
 
     before_action :set_informe_renderer_service!, only: [
@@ -104,15 +105,24 @@ class ExportPersonEjesResumenesController < ApplicationController
         end
     end
 
+    def all_activities
+        @informe_renderer_service = ::PersonEjesResumen::DocxRendererService::AllActivitiesRenderer.new(
+            kind: params[:kind],
+            person_ejes_resumen: @person_ejes_resumen
+        )
+        filename = "Actividades-#{params[:kind].titleize}-#{@person_ejes_resumen.nombres}.docx"
+        headers["Content-Disposition"] = "attachment; filename=\"#{filename}\""
+    end
+
     private
 
-    def person_ejes_resumen_and_render
+    def find_person_ejes_resumen
         @person_ejes_resumen = PersonEjesResumen.find(params[:id])
         @person_ejes_resumen.update_last_generated_at!
     end
 
     def set_informe_renderer_service!
-        @informe_renderer_service = ::PersonEjesResumen::InformeRendererService.new(
+        @informe_renderer_service = ::PersonEjesResumen::DocxRendererService::InformeRenderer.new(
             kind: action_name.to_sym,
             person_ejes_resumen: @person_ejes_resumen
         )

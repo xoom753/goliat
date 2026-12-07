@@ -11,6 +11,7 @@
             </div>
         </div>
         <div class="dashboard-person-card__location">
+            <span class="tag is-light <%= person.estado == "presente" ? "is-success" : "is-warning" %>"><%= person.estado.titleize %></span>
             <span class="tag is-medium is-light">Pabellón <%= person.pabellon %></span>
             <% if person.celda.present? %>
                 <span class="tag is-medium is-light">Celda <%= person.celda %></span>

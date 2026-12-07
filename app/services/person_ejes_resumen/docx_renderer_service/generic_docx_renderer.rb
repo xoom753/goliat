@@ -1,5 +1,5 @@
 # Provides shared page layout, branding, signature, and delivery-date sections.
-class PersonEjesResumen::InformeRendererService::GenericInformeRenderer
+class PersonEjesResumen::DocxRendererService::GenericDocxRenderer
     attr_reader :docx
 
     delegate :date_to_str,
@@ -7,15 +7,9 @@ class PersonEjesResumen::InformeRendererService::GenericInformeRenderer
 
     # @param kind [Symbol] treatment axis selecting the signature credentials
     # @param docx [Object] document receiving report layout and content
-    # @param activities_by_periods_renderer_service [Object] activity data provider
-    def initialize(
-            kind:,
-            docx:,
-            activities_by_periods_renderer_service:
-        )
+    def initialize(kind:, docx:)
         @kind = kind
         @docx = docx
-        @activities_by_periods_renderer_service = activities_by_periods_renderer_service
     end
 
     # Configures document-wide fonts, page dimensions, margins, and styles.

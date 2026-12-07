@@ -22,7 +22,7 @@
             </div>
         <% end %>
         <div class="dashboard-toolbar__meta mt-4">
-            <p class="has-text-grey"><strong><%= @person_ejes_resumenes.total_count %></strong> <%= pluralize @person_ejes_resumenes.total_count, "ficha", "fichas" %></p>
+            <p class="has-text-grey"><strong><%= @person_ejes_resumenes.total_count %></strong> <%= "ficha".pluralize(@person_ejes_resumenes.total_count) %></p>
         </div>
     </section>
 
@@ -69,6 +69,15 @@
                                 <h3>Social</h3>
                                 <div class="report-export-links">
                                     <%= link_to "Social DOCX", social_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
+                                </div>
+                            </section>
+                            <section class="report-export-group">
+                                <h3>Todas las actividades</h3>
+                                <div class="report-export-links">
+                                    <%= link_to "Cultural DOCX", all_activities_export_person_ejes_resumen_path(person_ejes_resumen, kind: :cultural, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Deportivo DOCX", all_activities_export_person_ejes_resumen_path(person_ejes_resumen, kind: :deportivo, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Laboral DOCX", all_activities_export_person_ejes_resumen_path(person_ejes_resumen, kind: :laboral, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Educativo DOCX", all_activities_export_person_ejes_resumen_path(person_ejes_resumen, kind: :educativo, format: :docx), class: "button is-light" %>
                                 </div>
                             </section>
                         </div>

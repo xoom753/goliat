@@ -12,7 +12,9 @@ puts "Seeding groups & activities"
 {
     "Eje Cultural" => [
         "Canto",
+        "San José - Canto",
         "Guitarra",
+        "San José - Guitarra",
         "Lenguaje de señas",
         "Pintura"
     ],
@@ -21,7 +23,8 @@ puts "Seeding groups & activities"
         "Halterofilia"
     ],
     "Eje Laboral" => [
-        "Artesanías en hilo",
+        "Curso Artesanías en hilo",
+        "San José - Artesanías en hilo",
         "Carpintería",
         "Cultivo de huertos",
         "Mantenimiento y limpieza",

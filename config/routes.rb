@@ -45,6 +45,7 @@ Rails.application.routes.draw do
       get :certificados
       get :certificados_educativo
       get :social
+      get :all_activities
     end
   end
   resources :activity_groups, only: [ :index ]

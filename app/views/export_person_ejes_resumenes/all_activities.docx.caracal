@@ -1,0 +1,15 @@
+@informe_renderer_service.docx = docx
+
+@informe_renderer_service.generic_styles
+@informe_renderer_service.header
+@informe_renderer_service.footer
+
+docx.h1 @informe_renderer_service.kind.titleize
+
+activities_strs = @informe_renderer_service.activities_strs
+
+docx.ol do
+    activities_strs.each do |activity_str|
+        li activity_str
+    end
+end
