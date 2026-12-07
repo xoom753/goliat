@@ -17,10 +17,19 @@ RSpec.describe PersonEjesResumen::FichaRendererService::DraftFichaRenderer do
   end
 
   it "writes the title and each grouped activity string" do
-    first = double(activities: [ double(render_string: "Certificate A"), double(render_string: "Certificate B") ])
-    second = double(activities: [ double(render_string: "Certificate C") ])
+    first = double(
+      get_permanente_activities: [ double(render_string: "Permanent A") ],
+      get_temporal_activities: [ double(render_string: "Certificate A"), double(render_string: "Certificate B") ]
+    )
+    second = double(
+      get_permanente_activities: [ double(render_string: "Permanent B") ],
+      get_temporal_activities: [ double(render_string: "Certificate C") ]
+    )
     allow(activities_renderer).to receive(:grouped_activities).and_return([ first, second ])
-    expect(docx).to receive(:h1).with("Todas las actividades")
+    expect(docx).to receive(:h1).with("Actividades permanentes")
+    expect(docx).to receive(:h1).with("Actividades temporales")
+    expect(docx).to receive(:p).with("Permanent A")
+    expect(docx).to receive(:p).with("Permanent B")
     expect(docx).to receive(:p).with("Certificate A")
     expect(docx).to receive(:p).with("Certificate B")
     expect(docx).to receive(:p).with("Certificate C")
@@ -29,8 +38,9 @@ RSpec.describe PersonEjesResumen::FichaRendererService::DraftFichaRenderer do
   end
 
   it "writes only the heading when no grouped activities are available" do
-    expect(docx).to receive(:h1).with("Todas las actividades")
-    expect(activities_renderer).to receive(:grouped_activities).and_return([])
+    expect(docx).to receive(:h1).with("Actividades permanentes")
+    expect(docx).to receive(:h1).with("Actividades temporales")
+    expect(activities_renderer).to receive(:grouped_activities).twice.and_return([])
 
     renderer.draft_activities_list
   end

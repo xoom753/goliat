@@ -4,15 +4,17 @@ RSpec.describe PersonEjesResumen::FichaRendererService::ActivitiesFichaRenderer 
   let(:docx) { double }
   let(:summary) { double(nombres: "Casey Example", ubicacion: nil, tipo_porcentual?: percentage_mode) }
   let(:translator) { double(stringify: "Translated") }
-  let(:period) { double(activities: activities, period_percentage: "20%", start_date: Date.new(2024, 1, 1), end_date: Date.new(2024, 6, 30)) }
+  let(:period) { double(activities: activities, grouped_activities_values: activities, get_temporal_activities: activities, get_permanente_activities: [], period_percentage: "20%", start_date: Date.new(2024, 1, 1), end_date: Date.new(2024, 6, 30)) }
   let(:period_renderer) { double(periodos: [ period ]) }
-  let(:activities_by_periods_renderer) { double(grouped_activities: []) }
+  let(:activities_by_periods_renderer) { double(grouped_activities: [], grouped_activities_values: []) }
   let(:period_type_renderer) do
     double(
       info_actividades_permanentes_list: nil,
       info_actividades_temporales_list: nil,
       get_info_table_merged_rows_count: 3,
-      ficha_info_table_bottom_rows: []
+      get_temporal_activities: activities,
+      ficha_info_table_bottom_rows: [],
+      has_any_activity?: false
     )
   end
   let(:activities) { [] }
@@ -81,6 +83,7 @@ RSpec.describe PersonEjesResumen::FichaRendererService::ActivitiesFichaRenderer 
     before { allow(docx).to receive(:p) }
 
     it "uses the failure summary when the current period is empty" do
+      allow(renderer).to receive(:by_tipo_periodo_renderer).and_return(double(has_any_activity?: false))
       expect(docx).to receive(:p).with("TRANSLATED", bold: true)
       expect(renderer).to receive(:info_no_cumple)
 
@@ -89,9 +92,10 @@ RSpec.describe PersonEjesResumen::FichaRendererService::ActivitiesFichaRenderer 
 
     it "uses the success summary when a percentage report has activities in any period" do
       allow(summary).to receive(:tipo_porcentual?).and_return(true)
-      later_period = double(activities: [ :activity ])
-      allow(period_renderer).to receive(:periodos).and_return([ period, later_period ])
+      period_renderer_with_activity = double
+      allow(period_renderer_with_activity).to receive(:periodos).and_return([ period, double ])
       allow(period_type_renderer).to receive(:has_any_activity?).and_return(true)
+      allow(renderer).to receive(:periodos_renderer_service).and_return(period_renderer_with_activity)
       allow(renderer).to receive(:by_tipo_periodo_renderer).and_return(period_type_renderer)
       expect(docx).to receive(:p).with("TRANSLATED", bold: true)
       expect(renderer).to receive(:info_si_cumple)
@@ -100,7 +104,8 @@ RSpec.describe PersonEjesResumen::FichaRendererService::ActivitiesFichaRenderer 
     end
 
     it "uses the success summary when the current period has activities" do
-      allow(period).to receive(:activities).and_return([ :activity ])
+      allow(period).to receive(:grouped_activities_values).and_return([ :activity ])
+      allow(renderer).to receive(:by_tipo_periodo_renderer).and_return(double(has_any_activity?: true))
       expect(docx).to receive(:p).with("TRANSLATED", bold: true)
       expect(renderer).to receive(:info_si_cumple)
 

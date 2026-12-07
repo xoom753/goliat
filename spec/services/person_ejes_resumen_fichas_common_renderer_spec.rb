@@ -1,8 +1,8 @@
 require "rails_helper"
 
 RSpec.describe PersonEjesResumen::SpecificFichaRendererService::FichasCommonRenderer do
-  let(:current_period) { double(period_percentage: "20%", activities: [ :activity ], group_similar_activities: { activity: double(duracion_i: 30) }) }
-  let(:later_period) { double(period_percentage: "40%", activities: [], group_similar_activities: {}) }
+  let(:current_period) { double(period_percentage: "20%", activities: [ :activity ], grouped_activities_values: [ double(permanente?: false, duracion_i: 30) ], get_temporal_activities: [ double(permanente?: false, duracion_i: 30) ], get_permanente_activities: []) }
+  let(:later_period) { double(period_percentage: "40%", activities: [], grouped_activities_values: [], get_temporal_activities: [], get_permanente_activities: []) }
   let(:periods) { [ current_period, later_period ] }
   let(:summary) { double(tipo_porcentual?: percentage_mode) }
   let(:by_tipo_periodo_renderer) do
@@ -10,7 +10,10 @@ RSpec.describe PersonEjesResumen::SpecificFichaRendererService::FichasCommonRend
       get_kind_specific_table_header_colspan: 5,
       get_semestre: "20%",
       get_subtotal_max_grade: "2",
-      concat_tipo_porcentual_rows!: nil
+      concat_tipo_porcentual_rows!: nil,
+      temporal_grade_str: "2",
+      permanente_grade_str: "0",
+      total_grade_str: "2"
     )
   end
   let(:docx) { double }
@@ -25,11 +28,13 @@ RSpec.describe PersonEjesResumen::SpecificFichaRendererService::FichasCommonRend
     )
   end
 
-  it "returns the temporal grade based on current-period activity presence" do
-    expect(renderer.send(:temp_grade)).to eq("2")
-    allow(current_period).to receive(:activities).and_return([])
-    allow(current_period).to receive(:group_similar_activities).and_return({})
-    expect(renderer.send(:temp_grade)).to eq("0")
+  it "returns temporal grades based on current-period activity hours" do
+    qualifier = PersonEjesResumen::PeriodQualifierService.new(periodo: current_period, kind: :cultural)
+    expect(qualifier.temporal_grade_str).to eq("2")
+
+    empty_period = double(get_temporal_activities: [], get_permanente_activities: [])
+    empty_qualifier = PersonEjesResumen::PeriodQualifierService.new(periodo: empty_period, kind: :cultural)
+    expect(empty_qualifier.temporal_grade_str).to eq("0")
   end
 
   it "delegates the grade-table header span to the period-type renderer" do

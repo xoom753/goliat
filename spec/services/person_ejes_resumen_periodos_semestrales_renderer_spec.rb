@@ -8,7 +8,10 @@ RSpec.describe PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosSemestra
       semestre_str: "Primer semestre 0,00% al 20%",
       start_date: Date.new(2024, 1, 1),
       end_date: Date.new(2024, 6, 30),
-      activities: activities
+      activities: activities,
+      grouped_activities_values: activities,
+      get_temporal_activities: activities,
+      get_permanente_activities: []
     )
   end
   let(:summary) do
@@ -40,7 +43,7 @@ RSpec.describe PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosSemestra
     end
 
     it "returns true when the current semester has activities" do
-      allow(period).to receive(:activities).and_return([ :activity ])
+      allow(period).to receive(:grouped_activities_values).and_return([ :activity ])
 
       expect(renderer.has_any_activity?).to be(true)
     end
@@ -74,6 +77,16 @@ RSpec.describe PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosSemestra
     expect(renderer.get_grades_table_merged_rows_count).to eq(5)
   end
 
+  it "renders certificates for permanent semester activities" do
+    permanent_activity = double(render_string: "Permanent certificate")
+    allow(period).to receive(:get_permanente_activities).and_return([ permanent_activity ])
+    allow(docx).to receive(:p)
+    allow(docx).to receive(:ol) { |&block| renderer.instance_exec(&block) }
+    expect(renderer).to receive(:li).with("Permanent certificate.")
+
+    renderer.info_actividades_permanentes_list
+  end
+
   it "renders the permanent and temporal empty activity notices" do
     allow(docx).to receive(:p)
     allow(docx).to receive(:ol) { |&block| renderer.instance_exec(&block) }
@@ -84,7 +97,7 @@ RSpec.describe PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosSemestra
   end
 
   it "renders temporal activity certificates when the current period has activities" do
-    allow(period).to receive(:activities).and_return([ activity_renderer ])
+    allow(period).to receive(:get_temporal_activities).and_return([ activity_renderer ])
     allow(docx).to receive(:p)
     allow(docx).to receive(:ol) { |&block| renderer.instance_exec(&block) }
     expect(renderer).to receive(:li).with("Certificado.")

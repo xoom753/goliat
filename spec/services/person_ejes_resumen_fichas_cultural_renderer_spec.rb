@@ -5,12 +5,14 @@ RSpec.describe PersonEjesResumen::SpecificFichaRendererService::FichasCulturalRe
     double(
       period_percentage: "20%",
       activities: [],
-      group_similar_activities: { cultural: double(duracion_i: 30) }
+      grouped_activities_values: [ double(permanente?: false, duracion_i: 30) ],
+      get_permanente_activities: [],
+      get_temporal_activities: [ double(permanente?: false, duracion_i: 30) ]
     )
   end
   let(:later_period) do
     later_groups = later_activities.empty? ? {} : { cultural: double(duracion_i: 30) }
-    double(period_percentage: "40%", activities: later_activities, group_similar_activities: later_groups)
+    double(period_percentage: "40%", activities: later_activities, grouped_activities_values: later_groups.values, get_temporal_activities: later_groups.values, get_permanente_activities: [])
   end
   let(:later_activities) { [] }
   let(:periods) { [ current_period, later_period ] }
@@ -20,6 +22,9 @@ RSpec.describe PersonEjesResumen::SpecificFichaRendererService::FichasCulturalRe
       get_kind_specific_table_header_colspan: 5,
       get_semestre: "20%",
       get_subtotal_max_grade: "2",
+      temporal_grade_str: "2",
+      permanente_grade_str: "0",
+      total_grade_str: "2",
       concat_tipo_porcentual_rows!: nil
     )
   end

@@ -38,7 +38,7 @@ RSpec.describe PersonEjesResumen::ActivitiesByPeriodsRendererService do
       periodos_renderer_service: double(periodos: [ period ])
     )
 
-    rendered_activities = service.grouped_activities.first.activities
+    rendered_activities = service.grouped_activities.first.grouped_activities_values
 
     expect(rendered_activities.map(&:activity_str)).to eq([ "Weaving" ])
     expect(rendered_activities.first.duracion_str).to eq("8 horas")

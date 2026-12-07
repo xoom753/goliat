@@ -32,10 +32,11 @@ RSpec.describe PersonEjesResumen::ActivityRendererService::PresentActivityRender
     expect(renderer.activity_human_name_d).to eq("painting")
   end
 
-  it "does not provide activity detail for present activities" do
+  it "does not provide activity detail or permanence for present activities" do
     renderer = described_class.new(current_activity: double)
 
     expect(renderer.activity_detail_str).to be_nil
+    expect(renderer.permanente?).to be(false)
   end
 
   it "uses the default duration when qty_h is nil" do

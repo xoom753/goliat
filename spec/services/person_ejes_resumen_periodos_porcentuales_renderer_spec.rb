@@ -8,17 +8,21 @@ RSpec.describe PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosPorcentu
       start_date_str: "01/01/2024",
       end_date_str: "30/06/2024",
       activities: [],
-      group_similar_activities: {}
+      grouped_activities_values: [],
+      get_temporal_activities: [],
+      get_permanente_activities: []
     )
   end
   let(:second_period) do
-    group_similar_activities = later_activities.empty? ? {} : { activity: double(duracion_i: 30) }
+    grouped_values = later_activities.map { double(permanente?: false, duracion_i: 30) }
     double(
       period_percentage: "40%",
       start_date_str: "01/07/2024",
       end_date_str: "31/12/2024",
       activities: later_activities,
-      group_similar_activities: group_similar_activities
+      grouped_activities_values: grouped_values,
+      get_temporal_activities: grouped_values.map { double(render_string: "Certificate", duracion_i: 30, permanente?: false) },
+      get_permanente_activities: []
     )
   end
   let(:periods) { [ first_period, second_period ] }
@@ -52,7 +56,7 @@ RSpec.describe PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosPorcentu
     end
 
     it "returns true when a later percentage period has activities" do
-      allow(second_period).to receive(:activities).and_return([ :activity ])
+      allow(second_period).to receive(:grouped_activities_values).and_return([ double(permanente?: false, duracion_i: 30) ])
 
       expect(renderer.has_any_activity?).to be(true)
     end
@@ -101,7 +105,9 @@ RSpec.describe PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosPorcentu
 
   it "appends later percentage headings and scores based on later-period activities" do
     allow(second_period).to receive(:activities).and_return([ :activity ])
-    allow(second_period).to receive(:group_similar_activities).and_return({ activity: double(duracion_i: 30) })
+    later_summary = double(permanente?: false, duracion_i: 30)
+    allow(second_period).to receive(:grouped_activities_values).and_return([ later_summary ])
+    allow(second_period).to receive(:get_temporal_activities).and_return([ later_summary ])
     rows = [ [ "Axis" ], [ "Header", "20%" ], [ "Permanent", "0" ], [ "Temporal", "2" ], [ "Subtotal", "2" ] ]
 
     renderer.concat_tipo_porcentual_rows!(rows)
@@ -114,8 +120,8 @@ RSpec.describe PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosPorcentu
 
   it "flattens grouped activities for rendering when groups contain records" do
     activity = double(render_string: "Grouped certificate")
-    group_with_activities = double(activities: [ activity ])
-    empty_group = double(activities: [])
+    group_with_activities = double(grouped_activities_values: [ activity ])
+    empty_group = double(grouped_activities_values: [])
     allow(activities_renderer).to receive(:grouped_activities).and_return([ group_with_activities, empty_group ])
     allow(docx).to receive(:p)
     allow(docx).to receive(:ol) { |&block| renderer.instance_exec(&block) }
@@ -140,7 +146,7 @@ RSpec.describe PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosPorcentu
 
   it "renders certificates for grouped activities" do
     allow(activities_renderer).to receive(:grouped_activities).and_return(
-      [ double(activities: [ activity_renderer ]) ]
+      [ double(grouped_activities_values: [ activity_renderer ]) ]
     )
     allow(docx).to receive(:p)
     allow(docx).to receive(:ol) { |&block| renderer.instance_exec(&block) }

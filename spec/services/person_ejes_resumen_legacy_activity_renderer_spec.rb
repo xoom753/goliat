@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe PersonEjesResumen::ActivityRendererService::LegacyActivityRenderer do
   it "appends a titleized detail for legacy course activities" do
     activity = double(
-      legacy_activity: double(nombre: "Curso"),
+      legacy_activity: double(nombre: "Curso", permanente?: false),
       legacy_activity_detail: double(nombre: "primeros auxilios")
     )
     renderer = described_class.new(current_activity: activity)
@@ -13,7 +13,7 @@ RSpec.describe PersonEjesResumen::ActivityRendererService::LegacyActivityRendere
 
   it "does not append details for non-course activities" do
     activity = double(
-      legacy_activity: double(nombre: "Taller"),
+      legacy_activity: double(nombre: "Taller", permanente?: true),
       legacy_activity_detail: double(nombre: "manualidades")
     )
     renderer = described_class.new(current_activity: activity)
@@ -23,7 +23,7 @@ RSpec.describe PersonEjesResumen::ActivityRendererService::LegacyActivityRendere
 
   it "does not append a detail when a course activity has no detail record" do
     activity = double(
-      legacy_activity: double(nombre: "Curso"),
+      legacy_activity: double(nombre: "Curso", permanente?: false),
       legacy_activity_detail: nil
     )
     renderer = described_class.new(current_activity: activity)
@@ -33,7 +33,7 @@ RSpec.describe PersonEjesResumen::ActivityRendererService::LegacyActivityRendere
 
   it "exposes activity name, duration, month, and end date for a legacy activity" do
     activity = double(
-      legacy_activity: double(nombre: "Weaving"),
+      legacy_activity: double(nombre: "Weaving", permanente?: false),
       duracion: "8 horas",
       end_date: Date.new(2024, 3, 31)
     )

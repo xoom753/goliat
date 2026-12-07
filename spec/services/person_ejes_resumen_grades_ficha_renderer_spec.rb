@@ -1,12 +1,12 @@
 require "rails_helper"
 
 RSpec.describe PersonEjesResumen::FichaRendererService::GradesFichaRenderer do
-  let(:period) { double(activities: activities, semestre_str: "Primer semestre", start_date: Date.new(2024, 1, 1), end_date: Date.new(2024, 6, 30)) }
+  let(:period) { double(activities: activities, grouped_activities_values: activities, get_temporal_activities: activities, get_permanente_activities: [], semestre_str: "Primer semestre", start_date: Date.new(2024, 1, 1), end_date: Date.new(2024, 6, 30)) }
   let(:period_renderer) { double(periodos: [ period ]) }
   let(:docx) { double }
   let(:summary) { double(tipo_porcentual?: false) }
   let(:translator) { double }
-  let(:activities_renderer) { double }
+  let(:activities_renderer) { double(grouped_activities: []) }
   let(:activities) { [ :activity ] }
   subject(:renderer) do
     described_class.new(
@@ -75,6 +75,7 @@ RSpec.describe PersonEjesResumen::FichaRendererService::GradesFichaRenderer do
 
   describe "#grades_summary" do
     it "renders the success branch when the period has activities" do
+      allow(renderer).to receive(:by_tipo_periodo_renderer).and_return(double(has_any_activity?: true))
       allow(docx).to receive(:p)
       expect(renderer).to receive(:grades_si_cumple)
 
@@ -83,7 +84,7 @@ RSpec.describe PersonEjesResumen::FichaRendererService::GradesFichaRenderer do
 
     it "renders the success branch when a percentage report has activities in any period" do
       allow(summary).to receive(:tipo_porcentual?).and_return(true)
-      allow(period_renderer).to receive(:periodos).and_return([ period, double(activities: [ :activity ]) ])
+      allow(period_renderer).to receive(:periodos).and_return([ period, double(activities: [ :activity ], grouped_activities_values: [ :activity ]) ])
       period_type_renderer = double(has_any_activity?: true)
       allow(renderer).to receive(:by_tipo_periodo_renderer).and_return(period_type_renderer)
       allow(docx).to receive(:p)
@@ -93,6 +94,7 @@ RSpec.describe PersonEjesResumen::FichaRendererService::GradesFichaRenderer do
     end
 
     it "renders the no-activity branch when the period is empty" do
+      allow(renderer).to receive(:by_tipo_periodo_renderer).and_return(double(has_any_activity?: false))
       allow(docx).to receive(:p)
       allow(period).to receive(:activities).and_return([])
       expect(renderer).to receive(:grades_no_cumple)

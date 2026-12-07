@@ -50,7 +50,7 @@
                 <tbody>
                     <% @legacy_activities.each do |legacy_activity| %>
                         <% reviewed_name = PersonEjesResumen::ActivityToHumanRendererService::OrtographyFixer.new(actividad_str: legacy_activity.nombre).activity_str %>
-                        <tr>
+                        <tr class="<%= "has-background-info-light" if legacy_activity.permanente %>">
                             <td class="legacy-activity-catalog__id"><%= legacy_activity.id %></td>
                             <td class="legacy-activity-catalog__reviewed"><%= reviewed_name %></td>
                             <td class="legacy-activity-catalog__original"><%= legacy_activity.nombre %></td>

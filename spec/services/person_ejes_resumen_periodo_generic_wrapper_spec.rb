@@ -24,17 +24,35 @@ RSpec.describe PersonEjesResumen::PeriodosWrapper::GenericWrapper do
         end_date: "31/03/2024",
         period_percentage: "20%"
       )
-      first = double(activity_nombre: "Weaving", activity_human_name_d: "weaving", activity_detail_str: "", end_date: Date.new(2024, 1, 31), duracion_i: 2)
-      repeated = double(activity_nombre: "Weaving", activity_human_name_d: "weaving", activity_detail_str: "", end_date: Date.new(2024, 2, 29), duracion_i: 3)
-      other = double(activity_nombre: "Painting", activity_human_name_d: "painting", activity_detail_str: "", end_date: Date.new(2024, 3, 31), duracion_i: 4)
+      first = double(activity_nombre: "Weaving", activity_human_name_d: "weaving", activity_detail_str: "", end_date: Date.new(2024, 1, 31), duracion_i: 2, permanente?: false)
+      repeated = double(activity_nombre: "Weaving", activity_human_name_d: "weaving", activity_detail_str: "", end_date: Date.new(2024, 2, 29), duracion_i: 3, permanente?: false)
+      other = double(activity_nombre: "Painting", activity_human_name_d: "painting", activity_detail_str: "", end_date: Date.new(2024, 3, 31), duracion_i: 4, permanente?: true)
 
       wrapper.append(first)
       wrapper.append(repeated)
       wrapper.append(other)
 
-      expect(wrapper.activities.map(&:activity_str)).to contain_exactly("Weaving", "Painting")
-      expect(wrapper.activities.find { |activity| activity.activity_str == "Weaving" }.duracion_str).to eq("5 horas")
+      expect(wrapper.grouped_activities_values.map(&:activity_str)).to contain_exactly("Weaving", "Painting")
+      expect(wrapper.grouped_activities_values.find { |activity| activity.activity_str == "Weaving" }.duracion_str).to eq("5 horas")
     end
+  end
+
+  it "separates permanent and temporal grouped summaries for semester periods" do
+    wrapper = PersonEjesResumen::PeriodosWrapper::SemestralWrapper.new(
+      kind: :cultural,
+      start_date: "01/01/24",
+      end_date: "30/06/24",
+      percentage: "20%",
+      semestre_str: "Primer semestre",
+      period_percentage: "20%"
+    )
+    permanent_activity = double(activity_human_name_d: "workshop", actividad_kind: "curso", actividad_str: "Workshop", activity_detail_str: "", end_date: Date.new(2024, 1, 31), duracion_i: 4, permanente?: true)
+    temporal_activity = double(activity_human_name_d: "workshop", actividad_kind: "curso", actividad_str: "Workshop", activity_detail_str: "", end_date: Date.new(2024, 2, 29), duracion_i: 5, permanente?: false)
+    wrapper.append(permanent_activity)
+    wrapper.append(temporal_activity)
+
+    expect(wrapper.get_permanente_activities.map(&:permanente?)).to eq([ true ])
+    expect(wrapper.get_temporal_activities.map(&:permanente?)).to eq([ false ])
   end
 
   it "formats wrapper dates for display" do
