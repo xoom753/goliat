@@ -15,7 +15,7 @@ namespace :people do
   end
 
   task import_listado_pabellones: :environment do
-    filename = "LISTADO DE PABELLONES 28-11-2026 - copia.xlsx"
+    filename = "listado-pabellones-8-dic-2026-editado.xlsx"
     xlsx = Roo::Spreadsheet.open(filename, extension: :xlsx)
     ImportListadoPabellonesTask.new(xlsx).import!
   end

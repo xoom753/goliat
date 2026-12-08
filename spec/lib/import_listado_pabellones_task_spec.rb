@@ -48,15 +48,15 @@ RSpec.describe ImportListadoPabellonesTask do
       "PABELLON_CHOFERES_G2",
       "CELDA_Choferes_CHOF_014",
       "MORGAN RIVERA",
-      "CELDA_SAN_JOSE_TRANS_001",
+      "CELDA_HABIT_001",
       "ALEX RIVERA"
     )
 
-    expect { task.import! }.to output(/Choferes.*014.*San José Transitoria/m).to_stdout
+    expect { task.import! }.to output(/Choferes.*014.*Habitación Tercera Edad/m).to_stdout
 
     expect(PersonPabellonUpdate.order(:id).map { |update| [ update.nombres, update.celda, update.pabellon ] }).to eq([
       [ "MORGAN RIVERA", "014", "Choferes" ],
-      [ "ALEX RIVERA", "San José Transitoria", "Choferes" ]
+      [ "ALEX RIVERA", "Habitación Tercera Edad", "Choferes" ]
     ])
   end
 

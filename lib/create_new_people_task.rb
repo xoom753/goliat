@@ -3,7 +3,7 @@ class CreateNewPeopleTask
     created_count = 0
 
     PersonPabellonUpdate.find_each do |update|
-      sanitized_name = update.nombres.split(" ").join(" ")
+      sanitized_name = update.nombres.split(" ").join(" ").upcase
       origin_person = OriginPerson.find_by(fullname: sanitized_name)
       if origin_person.present?
         Person.create!(

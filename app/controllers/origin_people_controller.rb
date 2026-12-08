@@ -1,4 +1,6 @@
 class OriginPeopleController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         @origin_people = OriginPerson.all
         if params[:s].present? && params[:s].length > 2

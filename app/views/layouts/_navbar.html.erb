@@ -10,43 +10,60 @@
 
     <div class="navbar-menu" data-main-navbar-target="menu">
         <div class="navbar-start">
-            <div class="navbar-item has-dropdown is-hoverable">
-                <a class="navbar-link">
-                    PPL Presentes
-                </a>
+            <% if user_signed_in? %>
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a class="navbar-link">
+                        PPL Presentes
+                    </a>
 
-                <div class="navbar-dropdown">
-                    <%= link_to "PPL Presentes", people_presente_dashboard_path, class: "navbar-item" %>
-                    <%= link_to "Todas las PPL", people_dashboard_path, class: "navbar-item" %>
-                    <%= link_to "Cursos", courses_by_month_path, class: "navbar-item" %>
-                    <%= link_to "Fichas ejes", person_ejes_resumenes_path, class: "navbar-item" %>
-                    <%= link_to "Actividades extra", extra_activities_path, class: "navbar-item" %>
-                    <%= link_to "Ejes de tratamiento", activity_groups_path, class: "navbar-item" %>
-                    <%= link_to "Extranjeros", extranjeros_presentes_path, class: "navbar-item" %>
-                    <%= link_to "Listado pabellones", presentes_pabellones_path, class: "navbar-item" %>
-                    <%= link_to "Actualizaciones de pabellones", person_pabellon_updates_path, class: "navbar-item" %>
+                    <div class="navbar-dropdown">
+                        <%= link_to "PPL Presentes", people_presente_dashboard_path, class: "navbar-item" %>
+                        <%= link_to "Todas las PPL", people_dashboard_path, class: "navbar-item" %>
+                        <%= link_to "Cursos", courses_by_month_path, class: "navbar-item" %>
+                        <%= link_to "Fichas ejes", person_ejes_resumenes_path, class: "navbar-item" %>
+                        <%= link_to "Actividades extra", extra_activities_path, class: "navbar-item" %>
+                        <%= link_to "Ejes de tratamiento", activity_groups_path, class: "navbar-item" %>
+                        <%= link_to "Extranjeros", extranjeros_presentes_path, class: "navbar-item" %>
+                        <%= link_to "Listado pabellones", presentes_pabellones_path, class: "navbar-item" %>
+                        <%= link_to "Actualizaciones de pabellones", person_pabellon_updates_path, class: "navbar-item" %>
+                    </div>
                 </div>
-            </div>
 
-            <div class="navbar-item has-dropdown is-hoverable">
-                <a class="navbar-link">
-                    Archivo
-                </a>
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a class="navbar-link">
+                        Archivo
+                    </a>
 
-                <div class="navbar-dropdown">
-                    <%= link_to "Lista PPLs archivo", legacy_people_path, class: "navbar-item" %>
-                    <%= link_to "Actividades PPL archivos", legacy_person_activities_path, class: "navbar-item" %>
-                    <%= link_to "Importar archivos históricos", import_legacy_files_path, class: "navbar-item" %>
-                    <%= link_to "Grupos de actividades (archivo)", legacy_activity_groups_path, class: "navbar-item" %>
-                    <%= link_to "Actividades (archivos)", legacy_activities_path, class: "navbar-item" %>
-                    <%= link_to "Detalles actividades (archivos)", legacy_activity_details_path, class: "navbar-item" %>
-                    <%= link_to "Importar actividades (archivo)", new_import_legacy_people_activity_path, class: "navbar-item" %>
-                    <%= link_to "Importadores de archivos históricos", legacy_files_parsers_path, class: "navbar-item" %>
-                    <%= link_to "Importadores de cursos (archivo)", legacy_course_file_parsers_path, class: "navbar-item" %>
+                    <div class="navbar-dropdown">
+                        <%= link_to "Lista PPLs archivo", legacy_people_path, class: "navbar-item" %>
+                        <%= link_to "Actividades PPL archivos", legacy_person_activities_path, class: "navbar-item" %>
+                        <%= link_to "Importar archivos históricos", import_legacy_files_path, class: "navbar-item" %>
+                        <%= link_to "Grupos de actividades (archivo)", legacy_activity_groups_path, class: "navbar-item" %>
+                        <%= link_to "Actividades (archivos)", legacy_activities_path, class: "navbar-item" %>
+                        <%= link_to "Detalles actividades (archivos)", legacy_activity_details_path, class: "navbar-item" %>
+                        <%= link_to "Importar actividades (archivo)", new_import_legacy_people_activity_path, class: "navbar-item" %>
+                        <%= link_to "Importadores de archivos históricos", legacy_files_parsers_path, class: "navbar-item" %>
+                        <%= link_to "Importadores de cursos (archivo)", legacy_course_file_parsers_path, class: "navbar-item" %>
+                    </div>
                 </div>
-            </div>
 
-            <%= link_to "Información jurídica", origin_people_path, class: "navbar-item" %>
+                <%= link_to "Información jurídica", origin_people_path, class: "navbar-item" %>
+            <% end %>
+        </div>
+        <div class="navbar-end">
+            <% if user_signed_in? %>
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a class="navbar-link">
+                        <%= current_user.username %>
+                    </a>
+
+                    <div class="navbar-dropdown">
+                        <%= link_to "Salir", destroy_user_session_path, class: "navbar-item", data: { turbo_method: :delete } %>
+                    </div>
+                </div>
+            <% else %>
+                <%= link_to "Acceder", new_user_session_path, class: "navbar-item" %>
+            <% end %>
         </div>
     </div>
 </nav>

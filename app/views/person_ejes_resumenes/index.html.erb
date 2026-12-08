@@ -114,10 +114,22 @@
                                     <div><span>Fecha de traslado</span><strong><%= person_ejes_resumen.fecha_traslado %></strong></div>
                                 <% end %>
                                 <% if person_ejes_resumen.fechas_ingresos_y_egresos.present? %>
-                                    <div class="report-detail-grid__wide"><span>Ingresos y egresos</span><strong><%= person_ejes_resumen.fechas_ingresos_y_egresos %></strong></div>
+                                    <div class="report-detail-grid__wide"><span>Ingresos y egresos</span><strong>
+                                    <% person_ejes_resumen.fechas_ingresos_y_egresos_array.each do |ingreso_o_egreso| %>
+                                        <div>· <%= ingreso_o_egreso %></div>
+                                    <% end %>
+                                    </strong></div>
                                 <% end %>
-                                <div class="report-detail-grid__wide"><span>Delitos</span><strong><%= person_ejes_resumen.delitos_array.join(" · ").presence || "—" %></strong></div>
-                                <div class="report-detail-grid__wide"><span>Sentencias</span><strong><%= person_ejes_resumen.sentencias_array.join(" · ").presence || "—" %></strong></div>
+                                <div class="report-detail-grid__wide"><span>Delitos</span><strong>
+                                    <% person_ejes_resumen.delitos_array.each do |delito| %>
+                                        <div>· <%= delito %></div>
+                                    <% end %>
+                                </strong></div>
+                                <div class="report-detail-grid__wide"><span>Sentencias</span><strong>
+                                    <% person_ejes_resumen.sentencias_array.each do |sentencia| %>
+                                        <div>· <%= sentencia %></div>
+                                    <% end %>
+                                </strong></div>
                                 <% if person_ejes_resumen.acumulacion_penas.present? %>
                                     <div class="report-detail-grid__wide"><span>Acumulación de penas</span><strong><%= person_ejes_resumen.acumulacion_penas %></strong></div>
                                 <% end %>

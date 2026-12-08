@@ -6,17 +6,19 @@ shared:
     AISLAMIENTO_3: Aislamiento 3
     AISLAMIENTO_2: Aislamiento 2
     AISLAMIENTO_1: Aislamiento 1
+    "PABELLON_SAN_JOSE": "San José"
     "HABITACION (TERCERA EDAD)": "San José"
     "TRANSITORIA SAN JOSE 2": "San José"
-    GRADAS_SAN JOSE: "San José"
+    AISLAMIENTO_4: "Aislamiento San José"
     CUARENTENA_G1: Cuarentena
     PABELLON_CHOFERES_G2: Choferes
   prefixes:
     Choferes: CHOF_
     Cuarentena: CUAR_
-    # Aislamiento: AISLA_
     "Aislamiento 3": AISLAM3
     "Aislamiento 2": AISLAM2
     "Aislamiento 1": AISLAM1
+    "Aislamiento San José": "AISLAM4"
+    "San José": "SAN_JOSE"
   specific_celdas:
-    CELDA_SAN_JOSE_TRANS_001: San José Transitoria
+    CELDA_HABIT_001: "Habitación Tercera Edad"

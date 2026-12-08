@@ -47,7 +47,7 @@ RSpec.describe PersonEjesResumen::PeriodosWrapper::GenericWrapper do
       period_percentage: "20%"
     )
     permanent_activity = double(activity_human_name_d: "workshop", actividad_kind: "curso", actividad_str: "Workshop", activity_detail_str: "", end_date: Date.new(2024, 1, 31), duracion_i: 4, permanente?: true)
-    temporal_activity = double(activity_human_name_d: "workshop", actividad_kind: "curso", actividad_str: "Workshop", activity_detail_str: "", end_date: Date.new(2024, 2, 29), duracion_i: 5, permanente?: false)
+    temporal_activity = double(activity_human_name_d: "course", actividad_kind: "curso", actividad_str: "Course", activity_detail_str: "", end_date: Date.new(2024, 2, 29), duracion_i: 5, permanente?: false)
     wrapper.append(permanent_activity)
     wrapper.append(temporal_activity)
 
