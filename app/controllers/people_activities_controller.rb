@@ -1,4 +1,6 @@
 class PeopleActivitiesController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         scoped = PersonActivity.all.includes(:person, coursable: :activity_group)
         if params[:activity_group_id].present?

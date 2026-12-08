@@ -1,4 +1,6 @@
 class ExtraActivitiesController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         @extra_activities = ExtraActivity.all
     end
@@ -28,11 +30,6 @@ class ExtraActivitiesController < ApplicationController
                 anio: Date.today.year
             )
             dni = nil # clean input
-          # else
-          #     redirect_to action: :edit,
-          #                 dni: params[:dni],
-          #                 month: params[:month],
-          #                 year: params[:year]
         end
         redirect_to action: :edit,
                         dni: dni,

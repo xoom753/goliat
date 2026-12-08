@@ -1,4 +1,6 @@
 class LegacyFilesParsersController < ApplicationController
+  before_action :authenticate_user!
+
   before_action :set_legacy_files_parser, only: %i[ show edit update destroy ]
 
   # GET /legacy_files_parsers or /legacy_files_parsers.json

@@ -1,4 +1,6 @@
 class DashboardsController < ApplicationController
+    before_action :authenticate_user!
+
     def people
         if params[:person_id].present?
             @people = Person.where(id: params[:person_id])

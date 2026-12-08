@@ -1,4 +1,6 @@
 class ImportPeopleController < ApplicationController
+    before_action :authenticate_user!
+
     def create
         people = params[:people].split("\n")
         people.each do |person|

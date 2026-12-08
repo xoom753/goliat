@@ -1,4 +1,6 @@
 class LegacyActivitiesController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         @legacy_activities = LegacyActivity.all
 

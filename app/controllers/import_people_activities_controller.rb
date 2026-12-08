@@ -1,4 +1,6 @@
 class ImportPeopleActivitiesController < ApplicationController
+    before_action :authenticate_user!
+
     def create
         activity = Activity.find(params[:activity_id])
         people_activities = params[:people_activities].split("\n")

@@ -1,7 +1,5 @@
 class CoursesController < ApplicationController
-    # def show
-    #     @activity = Activity.find params[:id]
-    # end
+    before_action :authenticate_user!
 
     def edit
         @month = params.dig(:date, :month)
@@ -25,11 +23,6 @@ class CoursesController < ApplicationController
                 anio: params[:year]
             )
             dni = nil # clean input
-          # else
-          #     redirect_to action: :edit,
-          #                 dni: params[:dni],
-          #                 month: params[:month],
-          #                 year: params[:year]
         end
         redirect_to action: :edit,
                         dni: dni,

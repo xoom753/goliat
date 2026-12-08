@@ -1,4 +1,6 @@
 class LegacyPersonActivitiesController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         scope = LegacyPersonActivity.sorted_by_date
         if params[:date_from].present? && params[:date_to].present?

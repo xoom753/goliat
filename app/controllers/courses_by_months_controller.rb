@@ -1,6 +1,8 @@
 require "csv"
 
 class CoursesByMonthsController < ApplicationController
+    before_action :authenticate_user!
+
     def show
         @month = params.dig(:date, :month).presence || Date.today.month
         @year = params.dig(:date, :year).presence || Date.today.year

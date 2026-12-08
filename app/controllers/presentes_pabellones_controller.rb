@@ -1,4 +1,6 @@
 class PresentesPabellonesController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         people = Person.where(
             estado: :presente

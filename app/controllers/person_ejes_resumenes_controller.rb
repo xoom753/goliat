@@ -1,4 +1,6 @@
 class PersonEjesResumenesController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         @search_query = params[:s]
 

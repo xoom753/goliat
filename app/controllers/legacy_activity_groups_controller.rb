@@ -1,4 +1,6 @@
 class LegacyActivityGroupsController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         @legacy_activity_groups = LegacyActivityGroup.all.ordered.page(params[:page]).per(100)
     end

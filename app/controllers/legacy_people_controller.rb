@@ -1,4 +1,6 @@
 class LegacyPeopleController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         @search_query = params[:q]
         if params[:legacy_people_ids].present?
