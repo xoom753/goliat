@@ -1,0 +1,92 @@
+.has-text-centered
+    h2 Autorización para salida
+
+= simple_form_for @autorizacion,
+                  url: autorizacion_export_extra_activity_path,
+                  as: :autorizacion,
+                  method: :post,
+                  html: { data: { turbo: false } } do |f|
+
+    = f.input :n_autorizacion, label: "N. Autorización"
+    = f.input :fecha_autorizacion, label: "Fecha Autorización"
+    = f.input :dias_horas, label: "Días / Horas"
+    = f.input :lugar, label: "Lugar"
+    = f.input :disposiciones_a_cumplir
+
+    = f.submit "Actualizar", class: "button"
+
+h3 Ejemplo
+
+hr
+
+.has-text-centered
+    h3
+        = t("extra_activity_autorizacion.title").upcase
+        br
+        = t("extra_activity_autorizacion.subtitle").upcase
+
+strong
+    - @autorizacion_renderer_service.destinatario_lines.each do |destinatario_line|
+        = destinatario_line
+        br
+
+br
+
+.has-text-centered.border-1.has-text-weight-bold
+    = @autorizacion_renderer_service.autorizacion_number
+
+br
+
+p
+    => t("extra_activity_autorizacion.detalle_autorizacion_first_part")
+    strong
+        => @autorizacion.dias_horas
+    strong
+        => @autorizacion.lugar
+    = t("extra_activity_autorizacion.detalle_autorizacion_last_part")
+
+br
+
+table.m-auto
+    thead
+        tr
+            - @autorizacion_renderer_service.table_headers.each do |header|
+                th = header
+    tbody
+        - @autorizacion_renderer_service.table_rows.each do |row|
+            tr
+                - row.each do |cell|
+                    td = cell
+
+br
+
+strong = t("extra_activity_autorizacion.disposiciones").upcase
+
+br
+br
+
+.has-text-centered.border-1.has-text-weight-bold
+    => @autorizacion.disposiciones_a_cumplir
+
+br
+br
+br
+br
+
+.has-text-centered
+    = Rails.application.credentials.director_cpl
+    br
+    strong
+        = t("extra_activity_autorizacion.signature_title").upcase
+
+hr
+
+.has-text-right
+    = simple_form_for @autorizacion,
+                      url: autorizacion_docx_export_extra_activity_path(format: :docx),
+                      as: :autorizacion,
+                      method: :post,
+                      html: { data: { turbo: false } } do |f|
+        - @default_autorizacion_params.keys.each do |key|
+            = f.hidden_field key
+        = f.submit "Descargar", class: "button is-primary"

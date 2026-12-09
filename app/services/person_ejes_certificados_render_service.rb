@@ -35,7 +35,7 @@ class PersonEjesCertificadosRenderService
             informe_renderer_service = get_informe_renderer_service(kind)
             activities_by_periods_renderer_service = informe_renderer_service.send(:activities_by_periods_renderer_service)
             activities_by_periods_renderer_service.grouped_activities.map do |grouped_activities|
-                grouped_activities.activities
+                grouped_activities.grouped_activities_values
             end.flatten
         end.flatten
     end
@@ -43,7 +43,7 @@ class PersonEjesCertificadosRenderService
     private
 
     def get_informe_renderer_service(kind)
-        ::PersonEjesResumen::InformeRendererService.new(
+        ::PersonEjesResumen::DocxRendererService::InformeRenderer.new(
             kind: kind,
             person_ejes_resumen: @person_ejes_resumen
         )

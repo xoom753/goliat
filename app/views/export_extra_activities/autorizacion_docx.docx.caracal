@@ -1,0 +1,65 @@
+@autorizacion_renderer_service.docx = docx
+
+@autorizacion_renderer_service.generic_styles
+@autorizacion_renderer_service.header
+@autorizacion_renderer_service.footer
+
+docx.h1 t("extra_activity_autorizacion.title").upcase, align: :center
+docx.h1 t("extra_activity_autorizacion.subtitle").upcase, align: :center
+
+docx.p
+docx.p
+
+destinatario_lines = @autorizacion_renderer_service.destinatario_lines
+destinatario_lines.each do |destinatario_line|
+    docx.p destinatario_line, bold: true
+end
+
+docx.p
+
+docx.table [[ @autorizacion_renderer_service.autorizacion_number ]] do
+    border_size 4
+    cell_style cells, align: :center, bold: true, margins: { top: 0, bottom: 0, left: 0, right: 0 }
+end
+
+docx.p
+
+detalle_autorizacion_first_part = t("extra_activity_autorizacion.detalle_autorizacion_first_part")
+detalle_autorizacion_last_part = t("extra_activity_autorizacion.detalle_autorizacion_last_part")
+dias_horas = @autorizacion.dias_horas
+lugar = @autorizacion.lugar
+docx.p do
+    text "#{detalle_autorizacion_first_part} "
+    text "#{dias_horas} ", bold: true
+    text "#{lugar} ", bold: true
+    text detalle_autorizacion_last_part
+end
+
+docx.p
+
+table_rows = [@autorizacion_renderer_service.table_headers] + @autorizacion_renderer_service.table_rows
+docx.table table_rows do
+    border_size 4
+    cell_style rows[0], bold: true
+    column_widths [300, 1600, 800, 800]
+end
+
+docx.p
+
+docx.p t("extra_activity_autorizacion.disposiciones").upcase, bold: true
+
+docx.p
+
+docx.table [[ @autorizacion.disposiciones_a_cumplir ]] do
+    border_size 4
+    cell_style cells, align: :center, bold: true, margins: { top: 0, bottom: 0, left: 0, right: 0 }
+end
+
+docx.p
+docx.p
+docx.p
+docx.p
+docx.p
+
+docx.p Rails.application.credentials.director_cpl, align: :center
+docx.p t("extra_activity_autorizacion.signature_title").upcase, align: :center, bold: true

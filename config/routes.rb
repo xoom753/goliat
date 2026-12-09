@@ -81,6 +81,7 @@ Rails.application.routes.draw do
       get :export
       get :autorizacion
       post :autorizacion
+      post :autorizacion_docx
     end
   end
   resource :courses_by_month, only: [ :show ] do

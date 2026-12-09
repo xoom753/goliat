@@ -1,5 +1,7 @@
 # Provides shared page layout, branding, signature, and delivery-date sections.
 class PersonEjesResumen::DocxRendererService::GenericDocxRenderer
+    include ::DocxRenderer::GenericMetadatable
+
     attr_reader :docx
 
     delegate :date_to_str,
@@ -17,11 +19,7 @@ class PersonEjesResumen::DocxRendererService::GenericDocxRenderer
     def generic_styles
         docx.font name: "Calibri (Cuerpo)"
 
-        docx.page_size do
-            # A4
-            width   11900
-            height  16840
-        end
+        docx_generic_metadata
 
         docx.page_margins do
             left    720
@@ -56,19 +54,6 @@ class PersonEjesResumen::DocxRendererService::GenericDocxRenderer
             color "000000"
             size 20
             align :both
-        end
-    end
-
-    def header
-        docx.header do
-            img "vendor/images/gdec.png", width: 120, height: 50, align: :left
-            img "vendor/images/snai.png", width: 310, height: 85, align: :right
-        end
-    end
-
-    def footer
-        docx.footer do
-            img "vendor/images/snaifoot.png", width: 218, height: 69
         end
     end
 
