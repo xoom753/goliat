@@ -1,1 +1,2 @@
-GOLIAT_VERSION = ["0", "0", "1", "c9f92aa"]
+GOLIAT_VERSION = ["0", "0", "1a"]
+GOLIAT_BUILD = ["0.0.1"]
