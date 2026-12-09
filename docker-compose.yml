@@ -10,7 +10,7 @@ services:
       - .:/app
       - rails_storage:/app/storage
     ports:
-      - '3000:3000'
+      - '9001:9001'
     depends_on:
       db:
         condition: service_healthy
@@ -20,9 +20,10 @@ services:
     # command:  bash -c "bundle config set path /app/local_gems && bundle exec rerun ruby --dir src /app/src/hello.rb"
     environment:
       RAILS_ENV: production
-      RAISL_LOG_TO_STDOUT: "true"
+      RAILS_LOG_TO_STDOUT: "true"
+      PORT: 9001
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/up || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9001/up || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 5

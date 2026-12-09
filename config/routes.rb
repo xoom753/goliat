@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users
+  resources :users, only: [ :index, :new, :create, :edit, :update, :destroy ]
   resources :legacy_course_file_parsers
   resources :legacy_files_parsers
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -73,7 +74,13 @@ Rails.application.routes.draw do
   resources :extra_activities, only: [ :index, :create, :edit, :update, :destroy ] do
     member do
       put :update_name
+    end
+  end
+  resources :export_extra_activities, only: [] do
+    member do
       get :export
+      get :autorizacion
+      post :autorizacion
     end
   end
   resource :courses_by_month, only: [ :show ] do

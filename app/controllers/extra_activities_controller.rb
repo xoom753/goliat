@@ -51,47 +51,4 @@ class ExtraActivitiesController < ApplicationController
         person_activity.destroy
         redirect_to action: :edit
     end
-
-    def export
-        @extra_activity = ExtraActivity.find params[:id]
-        activities = @extra_activity.person_activities.sorted
-        filename_base = "#{@extra_activity.nombre}-#{Date.today}"
-        @headers = [
-            "Nombres",
-            "Cédula",
-            "Pabellón",
-            "Celda",
-            "Estado",
-            @extra_activity.nombre,
-            "Creado: #{@extra_activity.created_at.to_date}",
-            "Exportado: #{Time.zone.now}"
-        ]
-        @rows = activities.map do |activity|
-            [
-                activity.person.nombres,
-                activity.person.dni,
-                activity.person.pabellon,
-                activity.person.celda,
-                activity.person.estado
-            ]
-        end
-
-        respond_to do |format|
-            format.xls do
-                response.headers["Content-Disposition"] = "attachment; filename=\"#{filename_base}.xls\""
-            end
-            format.csv do
-                csv_data = CSV.generate(headers: true) do |csv|
-                    csv << @headers
-                    @rows.each do |row|
-                        csv << row
-                    end
-                end
-
-                send_data csv_data,
-                        filename: "#{filename_base}.csv",
-                        disposition: :attachment
-            end
-        end
-    end
 end

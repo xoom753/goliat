@@ -28,6 +28,7 @@ class CoursesByMonthsController < ApplicationController
             "Nombres",
             "Cédula",
             "Cargo",
+            "Pabellón y celda",
             "Pabellón",
             "Celda",
             "Exportado: #{Time.zone.now}"
@@ -37,6 +38,7 @@ class CoursesByMonthsController < ApplicationController
                 activity.person.nombres,
                 activity.person.dni,
                 activity.cargo.upcase,
+                "#{activity.person.pabellon} - #{activity.person.celda}",
                 activity.person.pabellon,
                 activity.person.celda
             ]

@@ -1,0 +1,32 @@
+<main class="user-management-page">
+  <section class="dashboard-heading user-management-heading mb-5">
+    <div>
+      <p class="heading">Administración</p>
+      <h1 class="title is-3 mb-2">Usuarios</h1>
+      <p class="subtitle is-6 mb-0">Crea cuentas, actualiza contraseñas o elimina otros usuarios.</p>
+    </div>
+    <%= link_to "Crear usuario", new_user_path, class: "button is-link is-medium" %>
+  </section>
+
+  <div class="user-management-list">
+    <% @users.each do |user| %>
+      <article class="card user-management-card mb-3">
+        <div class="card-content user-management-card__content">
+          <div>
+            <h2 class="title is-5 mb-1"><%= user.username %></h2>
+            <p class="user-management-card__meta">
+              <span>ID <%= user.id %></span>
+              <% if user == current_user %><span class="tag is-info is-light">Tu usuario</span><% end %>
+            </p>
+          </div>
+          <div class="user-management-card__actions">
+            <%= link_to "Cambiar contraseña", edit_user_path(user), class: "button is-light" %>
+            <% if user != current_user %>
+              <%= button_to "Eliminar", user_path(user), method: :delete, class: "button is-danger is-light", form: { data: { turbo_confirm: "¿Eliminar el usuario #{user.username}?" } } %>
+            <% end %>
+          </div>
+        </div>
+      </article>
+    <% end %>
+  </div>
+</main>

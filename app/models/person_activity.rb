@@ -7,6 +7,7 @@ class PersonActivity < ApplicationRecord
     includes(:person).order(
         cargo: :desc,
         "people.pabellon": :asc,
+        "people.celda": :asc,
         "people.nombres": :asc
     )
   }

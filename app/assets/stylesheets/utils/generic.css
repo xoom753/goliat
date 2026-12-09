@@ -8,3 +8,6 @@ a[disabled] {
     pointer-events: none;
     color: gray;
 }
+.border-1 {
+    border: 1px solid #000;
+}

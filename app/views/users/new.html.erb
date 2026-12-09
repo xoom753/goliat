@@ -1,0 +1,37 @@
+<main class="user-management-page">
+  <section class="dashboard-heading user-management-heading mb-5">
+    <div>
+      <p class="heading">Administración de usuarios</p>
+      <h1 class="title is-3 mb-2">Crear usuario</h1>
+      <p class="subtitle is-6 mb-0">Define un nombre de usuario único y una contraseña inicial.</p>
+    </div>
+    <%= link_to "Volver a usuarios", users_path, class: "button is-light" %>
+  </section>
+
+  <section class="box user-management-form-panel">
+    <%= form_with model: @user, local: true do |form| %>
+      <% if @user.errors.any? %>
+        <div class="notification is-danger is-light">
+          <p class="has-text-weight-semibold">Revisa los datos ingresados.</p>
+          <ul><% @user.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <%= form.label :username, "Nombre de usuario", class: "label" %>
+        <div class="control"><%= form.text_field :username, class: "input", autocomplete: "username", required: true %></div>
+      </div>
+      <div class="field">
+        <%= form.label :password, "Contraseña inicial", class: "label" %>
+        <div class="control"><%= form.password_field :password, class: "input", autocomplete: "new-password", required: true %></div>
+      </div>
+      <div class="field">
+        <%= form.label :password_confirmation, "Confirmar contraseña", class: "label" %>
+        <div class="control"><%= form.password_field :password_confirmation, class: "input", autocomplete: "new-password", required: true %></div>
+      </div>
+      <div class="user-management-form-actions">
+        <%= form.submit "Crear usuario", class: "button is-link is-medium" %>
+      </div>
+    <% end %>
+  </section>
+</main>
