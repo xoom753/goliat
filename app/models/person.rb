@@ -27,4 +27,8 @@ class Person < ApplicationRecord
             AND NOT pabellon ILIKE '%San_José%'"
         )
     }
+
+    def pabellon_y_celda
+        "#{pabellon} - #{celda}"
+    end
 end

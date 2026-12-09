@@ -126,7 +126,7 @@ Fecha de egreso por beneficio CPLL1: 07/02/2022\
     asp: "AGENTES DE SEGURIDAD PENITENCIARIA"
     presente: "Presente.-"
     autorizacion_number: "AUTORIZACIÓN No. %{n_autorizacion} LOJA %{fecha_autorizacion}"
-    detalle_autorizacion_first_part: "De la salida controlada por parte del personal policial y agentes de seguridad penitenciaria."
+    detalle_autorizacion_first_part: "De la salida controlada por parte del personal policial y agentes de seguridad penitenciaria,"
     detalle_autorizacion_last_part: "de las personas privadas de libertad, de acuerdo al siguiente listado:"
     disposiciones: "Disposiciones a cumplir:"
     signature_title: "Director del CPL1-Loja"

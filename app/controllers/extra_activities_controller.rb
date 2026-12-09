@@ -15,7 +15,7 @@ class ExtraActivitiesController < ApplicationController
 
     def edit
         @extra_activity = ExtraActivity.find params[:id]
-        @person_activities = @extra_activity.person_activities
+        @person_activities = @extra_activity.person_activities.sorted
     end
 
     # adding a participant

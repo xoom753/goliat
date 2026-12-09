@@ -70,11 +70,11 @@ class ExportExtraActivitiesController < ApplicationController
 
     def build_autorizacion!
         @default_autorizacion_params = {
-            n_autorizacion: "172-2026",
+            n_autorizacion: "177-2026",
             fecha_autorizacion: "09 DE DICIEMBRE DE 2026",
-            dias_horas: "MIÉRCOLES 9 DE DICIEMBRE DE 2026, A LAS 10H15,",
-            lugar: "a la cancha principal (junto a la capilla)",
-            disposiciones_a_cumplir: "Coordinar con funcionario responsable del Eje Cultural, actividades de su eje de tratamiento"
+            dias_horas: "DESDE HOY MIÉRCOLES 9, JUEVES 10 Y VIERNES 11 DE DICIEMBRE DE 2026,",
+            lugar: "EN LA CAPILLA",
+            disposiciones_a_cumplir: "Realizar ensayos para la programación de Agasajo Navideño en este Centro."
         }
 
         autorizacion_params = params[:autorizacion]&.permit(

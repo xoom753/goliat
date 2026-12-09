@@ -52,7 +52,7 @@ docx.p
 
 docx.table [[ @autorizacion.disposiciones_a_cumplir ]] do
     border_size 4
-    cell_style cells, align: :center, bold: true, margins: { top: 0, bottom: 0, left: 0, right: 0 }
+    cell_style cells, bold: true, margins: { top: 0, bottom: 0, left: 80, right: 80 }
 end
 
 docx.p

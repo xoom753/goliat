@@ -103,7 +103,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :databases, only: [:index, :create] do
+  resources :databases, only: [ :index, :create ] do
     collection do
       post :clear_dumps
     end

@@ -6,7 +6,7 @@ class ApiController < ApplicationController
         ).limit(20)
         json_results = results.map do |result|
             {
-                text: "#{result.nombres} - #{result.dni}",
+                text: "#{result.nombres} «#{result.pabellon_y_celda}» #{result.dni}",
                 value: result.id
             }
         end
