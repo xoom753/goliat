@@ -2,7 +2,7 @@ namespace :application do
     task create_version: :environment do
         major = ENV["MAJOR_VERSION"] || 0
         minor = ENV["MINOR_VERSION"] || 0
-        patch = ENV["PATCH_VERSION"] || "2a"
+        patch = ENV["PATCH_VERSION"] || "3a"
         build = ENV["BUILD_VERSION"] || `git describe --always --tags`
 
         version_string = "GOLIAT_VERSION = #{[ major.to_s, minor.to_s, patch.to_s ]}\n"
