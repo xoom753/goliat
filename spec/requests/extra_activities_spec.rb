@@ -109,7 +109,7 @@ RSpec.describe "Extra activities", type: :request do
       person = Person.create!(nombres: "Jane Example", dni: "123", pabellon: "A-1", celda: "12", estado: :presente)
       PersonActivity.create!(person: person, coursable: activity, mes: 3, anio: 2024)
 
-      get export_extra_activity_path(activity, format: :csv)
+      get export_export_extra_activity_path(activity, format: :csv)
 
       expect(response).to have_http_status(:ok)
       expect(response.media_type).to eq("text/csv")

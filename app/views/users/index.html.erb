@@ -18,6 +18,13 @@
               <span>ID <%= user.id %></span>
               <% if user == current_user %><span class="tag is-info is-light">Tu usuario</span><% end %>
             </p>
+            <dl class="user-sign-in-details mt-3">
+              <div><dt>Inicios de sesión</dt><dd><%= user.sign_in_count %></dd></div>
+              <div><dt>Inicio actual</dt><dd><%= user.current_sign_in_at.presence || "—" %></dd></div>
+              <div><dt>Último inicio</dt><dd><%= user.last_sign_in_at.presence || "—" %></dd></div>
+              <div><dt>IP actual</dt><dd><%= user.current_sign_in_ip.presence || "—" %></dd></div>
+              <div><dt>Última IP</dt><dd><%= user.last_sign_in_ip.presence || "—" %></dd></div>
+            </dl>
           </div>
           <div class="user-management-card__actions">
             <%= link_to "Cambiar contraseña", edit_user_path(user), class: "button is-light" %>

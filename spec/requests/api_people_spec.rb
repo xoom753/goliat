@@ -12,7 +12,7 @@ RSpec.describe "API people", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.media_type).to eq("application/json")
       expect(JSON.parse(response.body)).to eq([
-        { "text" => "Jane Example - 111", "value" => match.id }
+        { "text" => "Jane Example « - » 111", "value" => match.id }
       ])
       expect(response.body).not_to include(non_match.nombres)
     end
@@ -23,7 +23,7 @@ RSpec.describe "API people", type: :request do
       get "/api/people", params: { q: "Exam" }
 
       expect(JSON.parse(response.body)).to include(
-        "text" => "Casey Example - 333",
+        "text" => "Casey Example « - » 333",
         "value" => person.id
       )
     end

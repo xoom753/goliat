@@ -2,7 +2,7 @@ require "rails_helper"
 require "csv"
 
 RSpec.describe PersonEjesCertificadosRenderService do
-  let(:person_ejes_resumen) { double("person_ejes_resumen", nombres: "Casey Example") }
+  let(:person_ejes_resumen) { double("person_ejes_resumen", nombres: "Casey Example", legacy_people_ids: nil) }
   subject(:service) { described_class.new(person_ejes_resumen) }
 
   before { service.kinds = [ :cultural, :deportivo, :laboral ] }
@@ -19,7 +19,7 @@ RSpec.describe PersonEjesCertificadosRenderService do
   end
 
   def stub_kind_activities(kind, activities)
-    period = double("period", activities: activities)
+    period = double("period", grouped_activities_values: activities)
     period_renderer = double("period renderer", grouped_activities: [ period ])
     report_renderer = double("report renderer", activities_by_periods_renderer_service: period_renderer)
     allow(service).to receive(:get_informe_renderer_service).with(kind).and_return(report_renderer)
@@ -62,7 +62,7 @@ RSpec.describe PersonEjesCertificadosRenderService do
 
   describe "#activities" do
     it "flattens grouped activities in the configured kind order" do
-      grouped = double("grouped activities", activities: [ :a, :b ])
+      grouped = double("grouped activities", grouped_activities_values: [ :a, :b ])
       period_renderer = double("period renderer", grouped_activities: [ grouped ])
       report_renderer = double("report renderer", activities_by_periods_renderer_service: period_renderer)
       [ :cultural, :deportivo, :laboral ].each do |kind|
@@ -75,9 +75,9 @@ RSpec.describe PersonEjesCertificadosRenderService do
     it "builds a report renderer for each kind in order" do
       period_renderer = double("period renderer", grouped_activities: [])
       report_renderer = double("report renderer", activities_by_periods_renderer_service: period_renderer)
-      expect(PersonEjesResumen::InformeRendererService).to receive(:new).with(kind: :cultural, person_ejes_resumen: person_ejes_resumen).ordered.and_return(report_renderer)
-      expect(PersonEjesResumen::InformeRendererService).to receive(:new).with(kind: :deportivo, person_ejes_resumen: person_ejes_resumen).ordered.and_return(report_renderer)
-      expect(PersonEjesResumen::InformeRendererService).to receive(:new).with(kind: :laboral, person_ejes_resumen: person_ejes_resumen).ordered.and_return(report_renderer)
+      expect(PersonEjesResumen::DocxRendererService::InformeRenderer).to receive(:new).with(kind: :cultural, person_ejes_resumen: person_ejes_resumen).ordered.and_return(report_renderer)
+      expect(PersonEjesResumen::DocxRendererService::InformeRenderer).to receive(:new).with(kind: :deportivo, person_ejes_resumen: person_ejes_resumen).ordered.and_return(report_renderer)
+      expect(PersonEjesResumen::DocxRendererService::InformeRenderer).to receive(:new).with(kind: :laboral, person_ejes_resumen: person_ejes_resumen).ordered.and_return(report_renderer)
 
       expect(service.activities).to eq([])
     end

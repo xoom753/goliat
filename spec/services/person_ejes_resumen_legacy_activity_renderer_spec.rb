@@ -31,6 +31,13 @@ RSpec.describe PersonEjesResumen::ActivityRendererService::LegacyActivityRendere
     expect(renderer.activity_detail_str).to be_nil
   end
 
+  it "reports whether a legacy activity is permanent" do
+    activity = double(legacy_activity: double(nombre: "Taller", permanente?: true))
+    renderer = described_class.new(current_activity: activity)
+
+    expect(renderer.permanente?).to be(true)
+  end
+
   it "exposes activity name, duration, month, and end date for a legacy activity" do
     activity = double(
       legacy_activity: double(nombre: "Weaving", permanente?: false),
