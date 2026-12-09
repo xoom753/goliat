@@ -16,9 +16,10 @@ RSpec.describe ExtraActivityAuthorization, type: :model do
     expect(authorization.details_object).to equal(authorization.details_object)
   end
 
-  it "serializes details_object to YAML before saving" do
+  it "serializes explicitly assigned details_object values before saving" do
     authorization = described_class.create!(extra_activity: extra_activity, details_object: { "room" => "Main hall" })
 
-    expect(YAML.load(authorization.reload.details)).to eq({ "room" => "Main hall" })
+    expect(YAML.safe_load(authorization.reload.details)).to eq({ "room" => "Main hall" })
+    expect(authorization.reload.details_object).to eq({ "room" => "Main hall" })
   end
 end
