@@ -8,14 +8,9 @@ class DatabasesController < ApplicationController
     def create
         filename = Time.zone.now.to_s.parameterize
         output_path = "tmp/dbs/backup-#{current_db}-#{filename}.dump"
-        database_config = ActiveRecord::Base.connection_db_config.configuration_hash
-        database_env = database_config["password"].present? ? { "PGPASSWORD" => database_config["password"] } : {}
         dump_succeeded = system(
-            database_env,
             "pg_dump",
-            "--host", database_config["host"],
-            "--username", database_config["username"],
-            "--dbname", current_db,
+            "postgres://postgres:password@db/#{current_db}",
             "-Fc",
             "-f", Rails.root.join(output_path).to_s
         )
