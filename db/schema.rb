@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_184156) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_222731) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -62,6 +62,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_184156) do
   create_table "extra_activities", force: :cascade do |t|
     t.text "nombre"
     t.timestamptz "created_at"
+  end
+
+  create_table "extra_activity_authorizations", force: :cascade do |t|
+    t.text "details"
+    t.bigint "extra_activity_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["extra_activity_id"], name: "index_extra_activity_authorizations_on_extra_activity_id"
   end
 
   create_table "extranjero_presentes", force: :cascade do |t|
@@ -342,6 +350,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_184156) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id", name: "active_storage_variant_records_blob_id_fkey"
   add_foreign_key "activities", "activity_groups", name: "activities_activity_group_id_fkey"
   add_foreign_key "activity_human_names", "activities"
+  add_foreign_key "extra_activity_authorizations", "extra_activities"
   add_foreign_key "legacy_activity_groups", "activity_groups", name: "legacy_activity_groups_activity_group_id_fkey"
   add_foreign_key "legacy_person_activities", "legacy_activities", name: "legacy_person_activities_legacy_activity_id_fkey"
   add_foreign_key "legacy_person_activities", "legacy_activity_details", name: "legacy_person_activities_legacy_activity_detail_id_fkey"

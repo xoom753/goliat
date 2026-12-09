@@ -69,6 +69,8 @@ class ExportExtraActivitiesController < ApplicationController
     end
 
     def build_autorizacion!
+        extra_activity_authorization = @extra_activity.extra_activity_authorization || @extra_activity.build_extra_activity_authorization
+
         @default_autorizacion_params = {
             n_autorizacion: "177-2026",
             fecha_autorizacion: "09 DE DICIEMBRE DE 2026",
@@ -81,14 +83,23 @@ class ExportExtraActivitiesController < ApplicationController
             @default_autorizacion_params.keys
         )
 
-        @autorizacion = OpenStruct.new(
-            autorizacion_params
-        )
+        @autorizacion = OpenStruct.new(autorizacion_params)
 
-        @default_autorizacion_params.each do |key, value|
+        extra_activity_details_obj = extra_activity_authorization.details_object
+
+        @default_autorizacion_params.each do |key, def_value|
             if @autorizacion.send(key).blank?
-                @autorizacion.send("#{key}=", value)
+                @autorizacion.send(
+                    "#{key}=",
+                    extra_activity_details_obj[key.to_s].presence || def_value
+                )
             end
+        end
+
+        if autorizacion_params.present?
+            extra_activity_authorization.update!(
+                details_object: autorizacion_params.to_hash
+            )
         end
     end
 

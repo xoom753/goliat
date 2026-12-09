@@ -28,7 +28,7 @@ RSpec.describe PersonActivity::AutorizacionRendererService do
     expect(I18n).to receive(:t).with("extra_activity_autorizacion.asp").and_return("ASP")
     expect(I18n).to receive(:t).with("extra_activity_autorizacion.presente").and_return("Presente")
 
-    expect(renderer.destinatario_lines).to eq(["Señores", "Policía", "ASP", "Presente"])
+    expect(renderer.destinatario_lines).to eq([ "Señores", "Policía", "ASP", "Presente" ])
   end
 
   it "provides the participant table headers and rows in sorted order" do
@@ -36,12 +36,12 @@ RSpec.describe PersonActivity::AutorizacionRendererService do
     second_person = double(nombres: "Bea Example", dni: "222", pabellon: "B", celda: "2")
     first = double(person: first_person)
     second = double(person: second_person)
-    allow(person_activities).to receive(:sorted).and_return([first, second])
+    allow(person_activities).to receive(:sorted).and_return([ first, second ])
 
-    expect(renderer.table_headers).to eq(["No.", "Nombres", "Cédula", "Pabellón"])
+    expect(renderer.table_headers).to eq([ "No.", "Nombres", "Cédula", "Pabellón" ])
     expect(renderer.table_rows).to eq([
-      [1, "Ana Example", "111", "A - 1"],
-      [2, "Bea Example", "222", "B - 2"]
+      [ 1, "Ana Example", "111", "A - 1" ],
+      [ 2, "Bea Example", "222", "B - 2" ]
     ])
   end
 
