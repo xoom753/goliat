@@ -1,6 +1,8 @@
 require "json/add/ostruct"
 
 class ExportExtraActivitiesController < ApplicationController
+    before_action :authenticate_user!
+
     before_action :find_extra_activity!, only: [ :autorizacion, :autorizacion_docx ]
     before_action :build_autorizacion!, only: [ :autorizacion, :autorizacion_docx ]
     before_action :autorizacion_renderer_service, only: [ :autorizacion, :autorizacion_docx ]

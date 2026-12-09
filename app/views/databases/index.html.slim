@@ -1,0 +1,24 @@
+.has-text-centered
+    h2 Base de datos
+
+dl
+    dt Ambiente
+    dd
+        strong = Rails.env
+
+    dt BDD
+    dd
+        strong = current_db
+
+- if @old_dumps.any?
+    h3 Respaldos antiguos
+
+    ul
+        - @old_dumps.each do |old_dump|
+            li = old_dump
+
+    = button_to "Eliminar respaldos antiguos", clear_dumps_databases_path, class: "button", data: { turbo: false, method: :post }
+
+hr
+
+= button_to "Generar y descargar", databases_path, class: "button", data: { turbo: false, method: :post }

@@ -102,6 +102,13 @@ Rails.application.routes.draw do
       get :hello
     end
   end
+
+  resources :databases, only: [:index, :create] do
+    collection do
+      post :clear_dumps
+    end
+  end
+
   namespace :api do
     get :people
     get :legacy_people
