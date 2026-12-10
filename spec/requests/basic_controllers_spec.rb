@@ -23,21 +23,25 @@ RSpec.describe "Basic controller endpoints", type: :request do
 
   describe "POST /bateria_indicadores" do
     it "opens the uploaded workbook, imports it, and redirects to legal information" do
-      upload = Rack::Test::UploadedFile.new(
-        StringIO.new("spreadsheet contents"),
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        original_filename: "bateria.xlsx"
-      )
-      workbook = double("workbook")
-      importer = instance_double(ImportBateriaIndicadoresTask, import!: nil, import_count: 2)
+      Tempfile.create(["bateria", ".xlsx"]) do |file|
+        file.write("spreadsheet contents")
+        file.flush
+        upload = Rack::Test::UploadedFile.new(
+          file.path,
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          original_filename: "bateria.xlsx"
+        )
+        workbook = double("workbook")
+        importer = instance_double(ImportBateriaIndicadoresTask, import!: nil, import_count: 2)
 
-      expect(Roo::Spreadsheet).to receive(:open).with(upload.path, extension: :xlsx).and_return(workbook)
-      expect(ImportBateriaIndicadoresTask).to receive(:new).with(workbook).and_return(importer)
+        expect(Roo::Spreadsheet).to receive(:open).with(upload.path, extension: :xlsx).and_return(workbook)
+        expect(ImportBateriaIndicadoresTask).to receive(:new).with(workbook).and_return(importer)
 
-      post bateria_indicadores_path, params: { bateria_indicadores: { bateria: upload } }
+        post bateria_indicadores_path, params: { bateria_indicadores: { bateria: upload } }
 
-      expect(response).to redirect_to(origin_people_path)
-      expect(flash[:notice]).to eq("2 registros procesados")
+        expect(response).to redirect_to(origin_people_path)
+        expect(flash[:notice]).to eq("2 registros procesados")
+      end
     end
   end
 
