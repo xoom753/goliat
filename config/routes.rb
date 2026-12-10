@@ -55,7 +55,7 @@ Rails.application.routes.draw do
   resources :import_people_activities, only: [ :new, :create ]
   resources :import_legacy_people_activities, only: [ :new, :create ]
   resources :people_activities, only: :index
-  resources :people_students, only: [:index, :create, :update, :destroy] do
+  resources :people_students, only: [ :index, :create, :update, :destroy ] do
     member do
       put :update_detalle
     end

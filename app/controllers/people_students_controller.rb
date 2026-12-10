@@ -1,6 +1,6 @@
 class PeopleStudentsController < ApplicationController
     before_action :authenticate_user!
-    before_action :find_person_studentable, only: [:update, :update_detalle, :destroy]
+    before_action :find_person_studentable, only: [ :update, :update_detalle, :destroy ]
 
     def index
         people_studentables = PersonStudentable.all.sorted

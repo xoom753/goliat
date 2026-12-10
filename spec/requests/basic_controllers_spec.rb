@@ -1,0 +1,96 @@
+require "rails_helper"
+
+RSpec.describe "Basic controller endpoints", type: :request do
+  describe "GET /import_errors" do
+    it "renders the import errors page" do
+      get import_errors_path
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
+  describe "GET /legacy_activity_details" do
+    it "renders ordered activity details" do
+      LegacyActivityDetail.create!(nombre: "Zulu detail")
+      LegacyActivityDetail.create!(nombre: "Alpha detail")
+
+      get legacy_activity_details_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body.index("Alpha detail")).to be < response.body.index("Zulu detail")
+    end
+  end
+
+  describe "POST /bateria_indicadores" do
+    it "opens the uploaded workbook, imports it, and redirects to legal information" do
+      upload = Rack::Test::UploadedFile.new(
+        StringIO.new("spreadsheet contents"),
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        original_filename: "bateria.xlsx"
+      )
+      workbook = double("workbook")
+      importer = instance_double(ImportBateriaIndicadoresTask, import!: nil, import_count: 2)
+
+      expect(Roo::Spreadsheet).to receive(:open).with(upload.path, extension: :xlsx).and_return(workbook)
+      expect(ImportBateriaIndicadoresTask).to receive(:new).with(workbook).and_return(importer)
+
+      post bateria_indicadores_path, params: { bateria_indicadores: { bateria: upload } }
+
+      expect(response).to redirect_to(origin_people_path)
+      expect(flash[:notice]).to eq("2 registros procesados")
+    end
+  end
+
+  describe "People students" do
+    let(:person) { Person.create!(nombres: "Jane Example", dni: "111", pabellon: "A", celda: "1") }
+
+    it "renders the student listing grouped by education" do
+      PersonStudentable.create!(person: person, educacion: :colegio)
+
+      get people_students_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Estudiantes", "Jane Example", "Colegio")
+    end
+
+    it "creates a student association only when one does not already exist" do
+      expect do
+        post people_students_path, params: { person_id: person.id }
+      end.to change(PersonStudentable, :count).by(1)
+
+      expect(response).to redirect_to(action: :index)
+
+      expect do
+        post people_students_path, params: { person_id: person.id }
+      end.not_to change(PersonStudentable, :count)
+    end
+
+    it "updates the education level" do
+      studentable = PersonStudentable.create!(person: person)
+
+      put people_student_path(studentable), params: { educacion: PersonStudentable.educacions.fetch("universidad") }
+
+      expect(studentable.reload.educacion).to eq("universidad")
+      expect(response).to redirect_to(action: :index)
+    end
+
+    it "updates the student detail and returns success" do
+      studentable = PersonStudentable.create!(person: person)
+
+      put update_detalle_people_student_path(studentable), params: { detalle: "Turno nocturno" }
+
+      expect(response).to have_http_status(:ok)
+      expect(studentable.reload.detalle).to eq("Turno nocturno")
+    end
+
+    it "deletes the student association" do
+      studentable = PersonStudentable.create!(person: person)
+
+      expect do
+        delete people_student_path(studentable)
+      end.to change(PersonStudentable, :count).by(-1)
+
+      expect(response).to redirect_to(action: :index)
+    end
+  end
+end
