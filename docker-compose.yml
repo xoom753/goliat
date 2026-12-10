@@ -6,6 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile
     image: goliat:prod
+    restart: always
     volumes:
       - .:/app
       - rails_storage:/app/storage
@@ -31,6 +32,7 @@ services:
 
   db:
     image: postgres:14
+    restart: always
     environment:
       POSTGRES_DB: goliat_production
       POSTGRES_USER: postgres
