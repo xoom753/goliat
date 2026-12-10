@@ -75,7 +75,7 @@
                                 <td class="extra-activity-participant-name"><%= person.nombres.titleize %></td>
                                 <td><%= person.dni.presence || "—" %></td>
                                 <td><%= [person.pabellon, person.celda].compact_blank.join(" · ").presence || "—" %></td>
-                                <td><span class="tag is-medium <%= person.estado == "presente" ? "is-success is-light" : "is-warning is-light" %>"><%= person.estado.titleize %></span></td>
+                                <td><span class="tag is-medium is-light<%= person.estado == "presente" ? "is-success" : "is-warning" %>"><%= person.estado.titleize %></span></td>
                                 <td><%= link_to "Quitar", extra_activity_path(person_activity_id: person_activity.id, month: @month, year: @year), class: "button is-danger is-light", data: { turbo_method: :delete, turbo_confirm: "¿Quitar a #{person.nombres.titleize} de esta actividad?" } %></td>
                             </tr>
                         <% end %>

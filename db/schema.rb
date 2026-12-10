@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_222731) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_141433) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -333,6 +333,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_222731) do
     t.string "celda"
   end
 
+  create_table "person_studentables", force: :cascade do |t|
+    t.bigint "person_id", null: false
+    t.integer "educacion", default: 0
+    t.string "detalle"
+    t.datetime "created_at", null: false
+    t.index ["person_id"], name: "index_person_studentables_on_person_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "username", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -361,4 +369,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_222731) do
   add_foreign_key "origin_person_legal_penalties", "origin_person_legal_processes", name: "origin_person_legal_penalties_origin_person_legal_process__fkey"
   add_foreign_key "origin_person_legal_processes", "origin_people", name: "origin_person_legal_processes_origin_person_id_fkey"
   add_foreign_key "person_activities", "people", name: "person_activities_person_id_fkey"
+  add_foreign_key "person_studentables", "people"
 end

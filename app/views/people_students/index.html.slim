@@ -1,0 +1,63 @@
+.has-text-centered
+    h2 Estudiantes
+
+.box
+    h3 Añadir estudiante
+
+    div data-controller="add-person-to-course"
+        = form_tag people_students_path,
+                   method: :post,
+                   data: { "add-person-to-course-target" => "form" } do
+            = hidden_field_tag :person_id, nil, data: { "add-person-to-course-target" => "personInput" }
+            .control.select.is-fullwidth
+                select data-add-person-to-course-target="select"
+
+- @grouped_studentables.each do |educacion, studentables|
+    h3 = educacion.titleize
+    table.table.is-fullwidth.is-hoverable
+        thead
+            tr
+                th Nº
+                th Nombres
+                th Cédula
+                th Pabellón
+                th Educación
+                th Curso
+                th Estado
+                th Acción
+
+        tbody
+            - studentables.each_with_index do |person_studentable, index|
+                - person = person_studentable.person
+                tr
+                    td = index + 1
+                    td = person.nombres.titleize
+                    td = person.dni
+                    td = person.pabellon_y_celda
+                    td
+                        = form_with url: people_student_path(person_studentable),
+                                    method: :put,
+                                    data: { controller: "update-person-activity-cargo" } do
+                            .control.select
+                                = select_tag :educacion,
+                                            options_from_collection_for_select(person_studentable_educacion_for_select, :first, :last, person_studentable.educacion_for_database),
+                                            data: { action: "change->update-person-activity-cargo#update" }
+                    td
+                        = form_with url: update_detalle_people_student_path(person_studentable),
+                                    method: :put,
+                                    data: { controller: "studentable-detalle-updatable" } do
+                            .control
+                                = text_field_tag :detalle,
+                                                 person_studentable.detalle,
+                                                 class: "input",
+                                                 data: { action: "change->studentable-detalle-updatable#update" }
+
+                    td
+                        span.tag.is-light.is-medium class="#{person.estado == "presente" ? "is-success" : "is-warning"}"
+                            = person.estado.titleize
+                    td
+                        = link_to "Quitar",
+                                people_student_path(person_studentable),
+                                class: "button is-danger is-light is-small",
+                                data: { turbo_method: :delete,
+                                        turbo_confirm: "¿Quitar a #{person.nombres.titleize} de estudiantes?" }

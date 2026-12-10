@@ -7,6 +7,7 @@ class Person < ApplicationRecord
         traslado_hacia_otro_cpl: 4,
         fallecimiento_por_violencia_intracarcelaria: 5
     }
+    has_one :person_studentable
     has_many :person_activities
 
     scope :from_pabellones, ->(*pabellones) {
