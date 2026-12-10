@@ -23,7 +23,7 @@ RSpec.describe "Basic controller endpoints", type: :request do
 
   describe "POST /bateria_indicadores" do
     it "opens the uploaded workbook, imports it, and redirects to legal information" do
-      Tempfile.create(["bateria", ".xlsx"]) do |file|
+      Tempfile.create([ "bateria", ".xlsx" ]) do |file|
         file.write("spreadsheet contents")
         file.flush
         upload = Rack::Test::UploadedFile.new(
