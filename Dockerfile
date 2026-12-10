@@ -21,6 +21,7 @@ RUN apt-get update -qq && \
         libjemalloc2 \
         libpq5 \
         tzdata \
+        postgresql-client \
         # libvips \ # not using ruby-vips
         && \
     ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so && \
