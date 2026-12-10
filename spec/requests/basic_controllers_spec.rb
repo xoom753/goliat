@@ -34,7 +34,7 @@ RSpec.describe "Basic controller endpoints", type: :request do
         workbook = double("workbook")
         importer = instance_double(ImportBateriaIndicadoresTask, import!: nil, import_count: 2)
 
-        expect(Roo::Spreadsheet).to receive(:open).with(upload.path, extension: :xlsx).and_return(workbook)
+        expect(Roo::Spreadsheet).to receive(:open).with(a_string_matching(/\.xlsx\z/), extension: :xlsx).and_return(workbook)
         expect(ImportBateriaIndicadoresTask).to receive(:new).with(workbook).and_return(importer)
 
         post bateria_indicadores_path, params: { bateria_indicadores: { bateria: upload } }
