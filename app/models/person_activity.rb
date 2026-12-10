@@ -24,4 +24,20 @@ class PersonActivity < ApplicationRecord
     def end_date
         Date.new(anio, mes).end_of_month
     end
+
+    def person_courses_coursed
+        @person_courses_coursed ||= person.courses_coursed(
+            coursable: coursable,
+            mes: mes,
+            anio: anio
+        )
+    end
+
+    def person_duplicate_coursant
+        @person_duplicate_coursant ||= person.duplicate_coursant(
+            coursable: coursable,
+            mes: mes,
+            anio: anio
+        )
+    end
 end

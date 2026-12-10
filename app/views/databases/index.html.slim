@@ -13,6 +13,12 @@ dl
 - if @old_dumps.any?
     h3 Respaldos antiguos
 
+    p
+        strong
+            ' Nota:
+        | Una vez descargados estos respaldos es recomendable eliminarlos (utilizando el botón para eliminar), de manera que no ocupen espacio extra.
+
+
     ul
         - @old_dumps.each do |old_dump|
             li = old_dump

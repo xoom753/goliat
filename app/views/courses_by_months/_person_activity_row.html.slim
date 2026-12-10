@@ -1,0 +1,33 @@
+tr
+    td
+        = index + 1
+
+    td.courses-month-table__person
+        = person_activity.person.nombres.titleize
+
+    td
+
+        - if person_activity.person.person_studentable.present?
+            i.fa-solid.fa-graduation-cap.has-text-danger.ml-1 title="Es estudiante - #{person_activity.person.person_studentable.educacion.titleize}"
+
+        - if person_activity.person_courses_coursed.exists?
+            i.fa-solid.fa-triangle-exclamation.has-text-warning.ml-1 title="Ya ha estado en este curso - #{person_activity.person_courses_coursed.last.cargo}"
+
+        - if person_activity.person_duplicate_coursant.exists?
+            - color_class = person_activity.person_duplicate_coursant.last.coursable.is_a?(ExtraActivity) ? "has-text-danger-light" : "has-text-danger"
+            i.fa-solid.fa-bomb.ml-1 class="#{color_class}" title="Ya está en un curso - #{person_activity.person_duplicate_coursant.last.coursable.nombre}"
+
+
+
+    td
+        = person_activity.person.dni
+
+    td
+        span.tag.is-light.is-medium
+            = t("person_activity.cargos.#{person_activity.cargo}")
+
+    td
+        = [person_activity.person.pabellon, person_activity.person.celda].compact_blank.join(" · ")
+
+    td.has-text-grey
+        = person_activity.id

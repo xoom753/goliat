@@ -32,4 +32,22 @@ class Person < ApplicationRecord
     def pabellon_y_celda
         "#{pabellon} - #{celda}"
     end
+
+    def courses_coursed(coursable:, mes:, anio:)
+        person_activities.where(
+            coursable: coursable
+        ).where.not(
+            mes: mes,
+            anio: anio
+        )
+    end
+
+    def duplicate_coursant(coursable:, mes:, anio:)
+        person_activities.where(
+            mes: mes,
+            anio: anio
+        ).where.not(
+            coursable: coursable
+        )
+    end
 end

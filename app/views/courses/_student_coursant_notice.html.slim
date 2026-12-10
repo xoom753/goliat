@@ -1,0 +1,11 @@
+- person = person_activity.person
+
+- if person.person_studentable.present?
+    tr
+        td.has-background-danger-light
+            i.fa-solid.fa-graduation-cap
+        td.has-background-danger-light.is-size-7 colspan="6"
+            => person.nombres.titleize
+            ' es estudiante:
+            => person.person_studentable.educacion.titleize
+            = person.person_studentable.detalle

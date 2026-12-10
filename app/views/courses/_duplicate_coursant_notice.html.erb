@@ -1,23 +1,34 @@
 <%
     person = person_activity.person
-    activity = person_activity.coursable
-    courses_coursed = person.person_activities.where(mes: person_activity.mes, anio: person_activity.anio).where.not(coursable: activity)
+    courses_coursed = person_activity.person_duplicate_coursant
+
+    any_activity = courses_coursed.any? do |coursed|
+        coursed.coursable.is_a?(Activity)
+    end
+
+    color_class = any_activity ? "has-background-danger" : "has-background-danger-light"
 %>
 <% if courses_coursed.exists? %>
     <tr>
-        <td class="has-background-danger-light">
+        <td class="<%= color_class %>">
             <i class="fa-solid fa-bomb"></i>
         </td>
-        <td colspan="6" class="has-background-danger-light is-size-7">
-            <%= person.nombres %>
-            ya está en un curso:
+        <td colspan="6" class="<%= color_class %> is-size-7">
+            <%= person.nombres.titleize %>
+
+            <% if any_activity %>
+                ya está en un curso:
+            <% else %>
+                está en una actividad extra:
+            <% end %>
+
             <% courses_coursed.each do |coursed| %>
                 <div>
-                    <%= coursed.coursable.nombre %>
+                    · <%= coursed.coursable.nombre %>
                     <%= Date::MONTHNAMES[coursed.mes] %>
                     <%= coursed.anio %>
                     -
-                    <%= coursed.cargo %>
+                    <%= coursed.cargo.titleize %>
                 </div>
             <% end %>
         </td>

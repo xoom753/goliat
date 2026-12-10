@@ -106,6 +106,7 @@
                     <tr>
                       <th>N°</th>
                       <th>Nombre</th>
+                      <th></th>
                       <th>DNI</th>
                       <th>Rol</th>
                       <th>Pabellón / celda</th>
@@ -114,14 +115,7 @@
                   </thead>
                   <tbody>
                     <% filtered_records.each_with_index do |person_activity, index| %>
-                      <tr>
-                        <td><%= index + 1 %></td>
-                        <td class="courses-month-table__person"><%= person_activity.person.nombres.titleize %></td>
-                        <td><%= person_activity.person.dni %></td>
-                        <td><span class="tag is-light is-medium"><%= t("person_activity.cargos.#{person_activity.cargo}") %></span></td>
-                        <td><%= [person_activity.person.pabellon, person_activity.person.celda].compact_blank.join(" · ") %></td>
-                        <td class="has-text-grey"><%= person_activity.id %></td>
-                      </tr>
+                      <%= render "person_activity_row", person_activity: person_activity, index: index %>
                     <% end %>
                   </tbody>
                 </table>
