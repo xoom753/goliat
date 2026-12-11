@@ -30,7 +30,7 @@ class DashboardsController < ApplicationController
                 "Eje Deportivo",
                 "Eje Laboral"
             ]
-        )
+        ).includes(:activities)
 
         @search_query = params[:s]
 

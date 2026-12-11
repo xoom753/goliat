@@ -78,6 +78,7 @@ group :development do
   gem "rails-erd"
   gem "ruby-graphviz"
   gem "yard"
+  gem "bullet"
 end
 
 group :test do

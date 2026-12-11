@@ -70,7 +70,7 @@
         </div>
 
         <% activity_group.activities.each do |activity| %>
-          <% period_records = activity.person_activities.where(mes: @month, anio: @year).includes(:person).sorted %>
+          <% period_records = activity.person_activities.where(mes: @month, anio: @year).includes(person: :person_studentable).sorted %>
           <% filtered_records = period_records %>
           <% if @pabellon == "San_Jose" %>
             <% filtered_records = filtered_records.where(person: Person.from_san_jose) %>

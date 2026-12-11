@@ -31,7 +31,7 @@
         <div class="dashboard-axis-grid">
             <% @activity_groups.each do |activity_group| %>
                 <% activities = activity_group.activities.to_a %>
-                <% participant_activities = person.person_activities.where(coursable: activities).includes(:coursable).to_a %>
+                <% participant_activities = person.person_activities.where(coursable: activities).to_a %>
                 <% active_ids = participant_activities.map(&:coursable_id) %>
                 <% axis_active = active_ids.any? %>
 

@@ -18,7 +18,7 @@
     </header>
 
     <div class="card-content pt-1">
-        <% activities_scope = legacy_person.legacy_person_activities.sorted_by_date %>
+        <% activities_scope = legacy_person.legacy_person_activities.sorted_by_date.includes(:legacy_activity, :legacy_activity_group, :legacy_activity_detail) %>
         <% activities_total = activities_scope.count %>
         <% activities = activities_scope.page(1).per(8).to_a %>
         <% if activities.any? %>

@@ -7,9 +7,9 @@ class CoursesByMonthsController < ApplicationController
         @month = params.dig(:date, :month).presence || Date.today.month
         @year = params.dig(:date, :year).presence || Date.today.year
         if params[:activity_group_id].present?
-            @activity_groups = ActivityGroup.where(id: params[:activity_group_id])
+            @activity_groups = ActivityGroup.where(id: params[:activity_group_id]).with_activities_details
         else
-            @activity_groups = ActivityGroup.all
+            @activity_groups = ActivityGroup.all.with_activities_details
         end
         @pabellon = params[:pabellon]
     end

@@ -16,12 +16,7 @@ class LegacyPeopleController < ApplicationController
         end
         @paginate_activitites = true
         @legacy_people =
-            @legacy_people.includes(legacy_person_activities: [
-                            :legacy_activity,
-                            :legacy_activity_group,
-                            :legacy_activity_detail
-                        ])
-                        .page(params[:page])
+            @legacy_people.page(params[:page])
                         .per(8)
         # ui tweak for search input
         if params[:legacy_people_ids].present?
