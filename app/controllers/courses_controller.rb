@@ -8,7 +8,7 @@ class CoursesController < ApplicationController
         @person_activities = @activity.person_activities.where(
             mes: @month,
             anio: @year
-        ).sorted
+        ).includes(person: :person_studentable).sorted
     end
 
     # adding a participant
