@@ -21,6 +21,10 @@
         <%= form.label :password, "Nueva contraseña", class: "label" %>
         <div class="control"><%= form.password_field :password, class: "input", autocomplete: "new-password", required: true %></div>
       </div>
+      <div class="field">
+        <%= form.label :password_confirmation, "Nueva contraseña", class: "label" %>
+        <div class="control"><%= form.password_field :password_confirmation, class: "input", autocomplete: "new-password", required: true %></div>
+      </div>
       <div class="user-management-form-actions">
         <%= form.submit "Actualizar contraseña", class: "button is-link is-medium" %>
       </div>
