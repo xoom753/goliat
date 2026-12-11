@@ -33,7 +33,11 @@ class DatabasesController < ApplicationController
     private
 
     def current_db
-        Rails.configuration.database_configuration[Rails.env]["database"]
+        if Rails.env.production?
+            Rails.configuration.database_configuration[Rails.env]["primary"]["database"]
+        else
+            Rails.configuration.database_configuration[Rails.env]["database"]
+        end
     end
     helper_method :current_db
 end
