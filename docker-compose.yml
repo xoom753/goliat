@@ -25,6 +25,7 @@ services:
       RAILS_LOG_TO_STDOUT: "true"
       HTTP_PORT: 9001
       LOG_REQUESTS: 0
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:9001/up || exit 1"]
       interval: 30s

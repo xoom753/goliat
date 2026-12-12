@@ -1,7 +1,5 @@
 #!/bin/bash -e
 
-cp goliat_config/master.key config/master.key
-
 # If running the rails server then create or migrate existing database
 if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
   ./bin/rails db:prepare
