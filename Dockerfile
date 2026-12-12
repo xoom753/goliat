@@ -33,7 +33,7 @@ ENV RAILS_ENV="production" \
     BUNDLE_PATH="/usr/local/bundle" \
     BUNDLE_WITHOUT="development:test" \
     LD_PRELOAD="/usr/local/lib/libjemalloc.so" \
-    PORT=9001
+    PORT=3000
 
 # Throw-away build stage to reduce size of final image
 FROM base AS build
@@ -83,9 +83,12 @@ USER 1000:1000
 COPY --chown=rails:rails --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --chown=rails:rails --from=build /rails /rails
 
+# app configs
+COPY --chown=rails:rails /home/goliat/config/master.key /rails/config/master.key
+
 # Entrypoint prepares the database.
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
 # Start server via Thruster by default, this can be overwritten at runtime
-EXPOSE 9001
+EXPOSE 3000
 CMD ["./bin/thrust", "./bin/rails", "server"]
