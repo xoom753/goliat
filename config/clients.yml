@@ -6,3 +6,8 @@ shared:
 test:
   permitted_clients:
     - "127.0.0.1"
+
+production:
+  permitted_clients:
+    - "10.0.2.2"
+    - "190.152.157.122"
