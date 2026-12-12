@@ -17,6 +17,7 @@ WORKDIR /rails
 # Install base packages
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y \
+        ca-certificates \
         curl \
         libjemalloc2 \
         libpq5 \
