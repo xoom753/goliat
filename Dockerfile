@@ -84,7 +84,7 @@ COPY --chown=rails:rails --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --chown=rails:rails --from=build /rails /rails
 
 # app configs
-COPY --chown=rails:rails /home/goliat/config/master.key /rails/config/master.key
+ONBUILD COPY --chown=rails:rails /home/goliat/config/master.key /rails/config/master.key
 
 # Entrypoint prepares the database.
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
