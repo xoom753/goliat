@@ -22,7 +22,7 @@ class PersonEjesResumen::DocxRendererService::GenericDocxRenderer
         docx_generic_metadata
 
         docx.page_margins do
-            left    1080
+            left    1300
             right   720
             top     720
             bottom  720
