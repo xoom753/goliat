@@ -10,7 +10,7 @@ services:
     volumes:
       # - .:/app
       - rails_storage:/rails/storage
-      - /home/goliat/config:/home/goliat/config
+      - /home/goliat/config:/home/rails/goliat_config
     ports:
       - '9001:9001'
     depends_on:
