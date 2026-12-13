@@ -82,6 +82,6 @@ module AhoyTrackable
     end
 
     def ahoy_configs
-        @ahoy_configs ||= Rails.application.config_for(:ahoy_configs).freeze
+        @@ahoy_configs ||= Rails.application.config_for(:ahoy_configs).freeze
     end
 end

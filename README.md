@@ -65,6 +65,11 @@ pg_restore --dbname="postgres://postgres:password@db/goliat_production" backup.d
 docker compose -f docker-compose.yml up -d --build
 ```
 
+## build docker images
+
+```
+docker build -t xoom7533/goliat-base:0.0.1 . -f goliat-base.Dockerfile
+```
 
 ## docker containers for dev env
 

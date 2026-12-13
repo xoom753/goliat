@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: goliat:prod
+    image: xoom7533/goliat-prod:0.0.1
     restart: always
     volumes:
       # - .:/app
