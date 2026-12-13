@@ -14,11 +14,12 @@ class ApplicationController < ActionController::Base
   def restrict_clients!
     unless permitted_clients.include?(request.remote_ip)
       Rails.logger.info "== Denied remote ip: #{request.remote_ip}"
+      ahoy.track("denied_client", ip: request.remote_ip)
       render plain: "", status: :service_unavailable
     end
   end
 
   def permitted_clients
-    @permitted_clients ||= Rails.application.config_for(:clients)[:permitted_clients]
+    @@permitted_clients ||= Rails.application.config_for(:clients)[:permitted_clients]
   end
 end

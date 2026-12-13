@@ -1,0 +1,31 @@
+.has-text-centered
+    h2 Registros de Visitas
+
+table.table.is-fullwidth.is-hoverable
+    thead
+        tr
+            th User id
+            th IP
+            th Referrer
+            th Referring domain
+            th Landing page
+            th Browser
+            th OS
+            th Device type
+            th Started at
+
+    tbody
+        - @visits.each do |visit|
+            tr
+                td = visit.user_id
+                td = visit.ip
+                td = visit.referrer
+                td = visit.referring_domain
+                td = visit.landing_page
+                td = visit.browser
+                td = visit.os
+                td = visit.device_type
+                td = visit.started_at
+
+.has-text-centered
+    = paginate @visits

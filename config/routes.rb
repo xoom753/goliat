@@ -107,6 +107,8 @@ Rails.application.routes.draw do
       get :hello
     end
   end
+  resources :user_logs, only: [:index]
+  resources :user_visit_logs, only: [:index]
 
   resources :databases, only: [ :index, :create ] do
     collection do

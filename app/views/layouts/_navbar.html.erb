@@ -61,6 +61,8 @@
 
                     <div class="navbar-dropdown">
                         <%= link_to "Usuarios", users_path, class: "navbar-item" %>
+                        <%= link_to "Registros", user_logs_path, class: "navbar-item" %>
+                        <%= link_to "Visitas", user_visit_logs_path, class: "navbar-item" %>
                         <%= link_to "Salir", destroy_user_session_path, class: "navbar-item", data: { turbo_method: :delete } %>
                     </div>
                 </div>

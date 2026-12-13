@@ -1,0 +1,23 @@
+.has-text-centered
+    h2 Registros
+
+table.table.is-fullwidth.is-hoverable
+    thead
+        tr
+            th Visit id
+            th User id
+            th Name
+            th Properties
+            th Time
+
+    tbody
+        - @events.each do |event|
+            tr
+                td = event.visit_id
+                td = event.user_id
+                td = event.name
+                td = event.properties
+                td = event.time
+
+.has-text-centered
+    = paginate @events
