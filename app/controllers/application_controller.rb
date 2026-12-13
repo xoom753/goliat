@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
+  include AhoyTrackable
+
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
@@ -10,9 +12,13 @@ class ApplicationController < ActionController::Base
   private
 
   def restrict_clients!
-    unless Rails.application.config_for(:clients)[:permitted_clients].include?(request.remote_ip)
+    unless permitted_clients.include?(request.remote_ip)
       Rails.logger.info "== Denied remote ip: #{request.remote_ip}"
       render plain: "", status: :service_unavailable
     end
+  end
+
+  def permitted_clients
+    @permitted_clients ||= Rails.application.config_for(:clients)[:permitted_clients]
   end
 end

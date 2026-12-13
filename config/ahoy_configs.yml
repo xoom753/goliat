@@ -1,0 +1,57 @@
+shared:
+  include_id_param:
+    - update
+    - destroy
+    - update_detalle
+  except_params:
+    - action
+    - controller
+    - authenticity_token
+    - _method
+    - commit
+  controllers:
+    users:
+      actions:
+        - create
+        - update
+        - destroy
+      common_params:
+        attr:
+          user:
+            except:
+              - password
+              - password_confirmation
+    people_students:
+      actions:
+        - create
+        - update
+        - update_detalle
+        - destroy
+      common_params:
+        root:
+          only:
+            - educacion
+            - detalle
+            - person_id
+    databases:
+      actions:
+        - create
+        - clear_dumps
+    person_ejes_resumenes:
+      actions:
+        - create
+        - update
+      common_params:
+        attr:
+          person_ejes_resumen:
+    extra_activities:
+      actions:
+        - create
+        - update
+        - update_name
+        - destroy
+    courses:
+      actions:
+        - update
+        - destroy
+        - update_person_activity_cargo
