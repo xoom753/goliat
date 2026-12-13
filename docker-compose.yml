@@ -2,9 +2,9 @@ version: '3.8'
 
 services:
   webprod:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
     image: xoom7533/goliat-prod:0.0.1
     restart: always
     volumes:
