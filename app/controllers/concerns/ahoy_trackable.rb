@@ -27,7 +27,7 @@ module AhoyTrackable
 
     def ahoy_id_params
         if action_name.in?(ahoy_configs[:include_id_param].map(&:to_s))
-            {"id__#{action_name}" => params[:id]}
+            { "id__#{action_name}" => params[:id] }
         else
             {}
         end
