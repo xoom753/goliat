@@ -5,7 +5,7 @@ export default class extends Controller {
         const hostLabel = window.location.host
 
         if (hostLabel.indexOf('zrok.io') > 0) {
-            hostLabel.split('.')[0].replace('https://', '')
+            this.element.innerText = hostLabel.split('.')[0].replace('https://', '')
         } else {
             this.element.innerText = hostLabel
         }

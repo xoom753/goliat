@@ -53,6 +53,8 @@ gem "lograge"
 gem "spreadsheet"
 gem "docx"
 gem "ahoy_matey"
+gem "jsminc"
+gem "cssminify"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
