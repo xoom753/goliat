@@ -23,9 +23,9 @@ RSpec.describe "Person Ejes Resumen certificados CSV", type: :request do
 
   describe "GET /person_ejes_resumenes/:id/certificados" do
     it "sends the rendered CSV as a named attachment and updates report generation time" do
-      rendered_csv = instance_double(PersonEjesCertificadosRenderService, to_csv: csv_data)
+      rendered_csv = instance_double(PersonEjesResumen::DocxRendererService::CertificadosRenderer, to_csv: csv_data)
       allow(rendered_csv).to receive(:kinds=)
-      allow(PersonEjesCertificadosRenderService).to receive(:new).with(report).and_return(rendered_csv)
+      allow(PersonEjesResumen::DocxRendererService::CertificadosRenderer).to receive(:new).with(report).and_return(rendered_csv)
 
       expect do
         get certificados_export_person_ejes_resumen_path(report, format: :csv)
@@ -45,9 +45,9 @@ RSpec.describe "Person Ejes Resumen certificados CSV", type: :request do
 
     it "returns a CSV attachment with headers when there are no certificates" do
       empty_csv = "N,Apellidos y nombres,Tipo curso,Nombre curso,Eje tratamiento,Mes,Horas\n"
-      rendered_csv = instance_double(PersonEjesCertificadosRenderService, to_csv: empty_csv)
+      rendered_csv = instance_double(PersonEjesResumen::DocxRendererService::CertificadosRenderer, to_csv: empty_csv)
       allow(rendered_csv).to receive(:kinds=)
-      allow(PersonEjesCertificadosRenderService).to receive(:new).with(report).and_return(rendered_csv)
+      allow(PersonEjesResumen::DocxRendererService::CertificadosRenderer).to receive(:new).with(report).and_return(rendered_csv)
 
       get certificados_export_person_ejes_resumen_path(report, format: :csv)
 

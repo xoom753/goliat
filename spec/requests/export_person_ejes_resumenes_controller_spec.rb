@@ -23,9 +23,9 @@ RSpec.describe "Person Ejes Resumen exports", type: :request do
   end
 
   it "renders the certificates DOCX attachment for cultural, deportivo, and laboral kinds" do
-    renderer = instance_double(PersonEjesCertificadosRenderService, activities: [])
+    renderer = instance_double(PersonEjesResumen::DocxRendererService::CertificadosRenderer, activities: [])
     expect(renderer).to receive(:kinds=).with([ :cultural, :deportivo, :laboral ])
-    allow(PersonEjesCertificadosRenderService).to receive(:new).with(report).and_return(renderer)
+    allow(PersonEjesResumen::DocxRendererService::CertificadosRenderer).to receive(:new).with(report).and_return(renderer)
 
     get certificados_export_person_ejes_resumen_path(report, format: :docx)
 
@@ -35,9 +35,9 @@ RSpec.describe "Person Ejes Resumen exports", type: :request do
   end
 
   it "renders the educational certificates DOCX attachment through the shared certificate template" do
-    renderer = instance_double(PersonEjesCertificadosRenderService, activities: [])
+    renderer = instance_double(PersonEjesResumen::DocxRendererService::CertificadosRenderer, activities: [])
     expect(renderer).to receive(:kinds=).with([ :educativo ])
-    allow(PersonEjesCertificadosRenderService).to receive(:new).with(report).and_return(renderer)
+    allow(PersonEjesResumen::DocxRendererService::CertificadosRenderer).to receive(:new).with(report).and_return(renderer)
 
     get certificados_educativo_export_person_ejes_resumen_path(report, format: :docx)
 
@@ -47,9 +47,9 @@ RSpec.describe "Person Ejes Resumen exports", type: :request do
   end
 
   it "exports the educational certificates as a named CSV attachment" do
-    renderer = instance_double(PersonEjesCertificadosRenderService, to_csv: "N,Nombre\n")
+    renderer = instance_double(PersonEjesResumen::DocxRendererService::CertificadosRenderer, to_csv: "N,Nombre\n")
     expect(renderer).to receive(:kinds=).with([ :educativo ])
-    allow(PersonEjesCertificadosRenderService).to receive(:new).with(report).and_return(renderer)
+    allow(PersonEjesResumen::DocxRendererService::CertificadosRenderer).to receive(:new).with(report).and_return(renderer)
 
     get certificados_educativo_export_person_ejes_resumen_path(report, format: :csv)
 

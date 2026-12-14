@@ -1,7 +1,7 @@
 require "rails_helper"
 require "csv"
 
-RSpec.describe PersonEjesCertificadosRenderService do
+RSpec.describe PersonEjesResumen::DocxRendererService::CertificadosRenderer do
   let(:person_ejes_resumen) { double("person_ejes_resumen", nombres: "Casey Example", legacy_people_ids: nil) }
   subject(:service) { described_class.new(person_ejes_resumen) }
 
