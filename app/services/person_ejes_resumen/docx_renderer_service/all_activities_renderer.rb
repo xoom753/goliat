@@ -9,11 +9,15 @@ class PersonEjesResumen::DocxRendererService::AllActivitiesRenderer < PersonEjes
     end
 
     def activities_strs
+        summarised_activities.map(&:render_string)
+    end
+
+    def summarised_activities
         all_activities_renderers.map do |activity_renderer|
             PersonEjesResumen::ActivitiesGroupService::SummariseActivityForPeriod.new(
                 kind: @kind,
                 activities: [ activity_renderer ]
-            ).render_string
+            )
         end
     end
 

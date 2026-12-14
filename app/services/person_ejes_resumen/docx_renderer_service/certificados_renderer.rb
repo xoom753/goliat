@@ -1,7 +1,7 @@
 require "csv"
 
 # Collects treatment-axis activities and exports them as certificate CSV rows.
-class PersonEjesCertificadosRenderService
+class PersonEjesResumen::DocxRendererService::CertificadosRenderer
     attr_accessor :kinds
 
     # @param person_ejes_resumen [PersonEjesResumen] report supplying the person's name and activities

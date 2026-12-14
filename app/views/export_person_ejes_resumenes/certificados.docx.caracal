@@ -68,7 +68,7 @@ docx.style do
     color "000000"
 end
 
-@csv_renderer.activities.each do |activity|
+@activities.each do |activity|
     docx.h1 "Centro de Privación de Libertad Loja 1".upcase, align: :center
 
     docx.h2 "Eje de tratamiento #{activity.kind}".upcase, align: :center

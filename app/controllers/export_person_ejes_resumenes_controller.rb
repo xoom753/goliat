@@ -8,8 +8,7 @@ class ExportPersonEjesResumenesController < ApplicationController
         :educativo,
         :social,
         :certificados,
-        :certificados_educativo,
-        :all_activities
+        :certificados_educativo
     ]
 
     before_action :set_informe_renderer_service!, only: [
@@ -78,13 +77,13 @@ class ExportPersonEjesResumenesController < ApplicationController
         ]
         respond_to do |format|
             format.docx {
-                filename = "Certificados-#{@person_ejes_resumen.nombres}.docx"
+                filename = "Certificados-Informes-#{@person_ejes_resumen.nombres}.docx"
                 headers["Content-Disposition"] = "attachment; filename=\"#{filename}\""
             }
             format.csv {
                 csv_name = "#{@person_ejes_resumen.nombres}"
                 send_data @csv_renderer.to_csv,
-                          filename: "certificados-#{csv_name}.csv",
+                          filename: "certificados-informe-#{csv_name}.csv",
                           disposition: :attachment
             }
         end
@@ -94,26 +93,18 @@ class ExportPersonEjesResumenesController < ApplicationController
         @csv_renderer.kinds = [ :educativo ]
         respond_to do |format|
             format.docx {
+                @activities = @csv_renderer.activities
                 render :certificados
-                filename = "Certificados-Educativo-#{@person_ejes_resumen.nombres}.docx"
+                filename = "Certificados-Informe-Educativo-#{@person_ejes_resumen.nombres}.docx"
                 headers["Content-Disposition"] = "attachment; filename=\"#{filename}\""
             }
             format.csv {
                 csv_name = "#{@person_ejes_resumen.nombres}"
                 send_data @csv_renderer.to_csv,
-                          filename: "certificados-Educativo-#{csv_name}.csv",
+                          filename: "certificados-informe-educativo-#{csv_name}.csv",
                           disposition: :attachment
             }
         end
-    end
-
-    def all_activities
-        @informe_renderer_service = ::PersonEjesResumen::DocxRendererService::AllActivitiesRenderer.new(
-            kind: params[:kind],
-            person_ejes_resumen: @person_ejes_resumen
-        )
-        filename = "Actividades-#{params[:kind].titleize}-#{@person_ejes_resumen.nombres}.docx"
-        headers["Content-Disposition"] = "attachment; filename=\"#{filename}\""
     end
 
     private
@@ -131,7 +122,7 @@ class ExportPersonEjesResumenesController < ApplicationController
     end
 
     def set_person_ejes_certificados_renderer!
-        @csv_renderer = PersonEjesCertificadosRenderService.new(
+        @csv_renderer = ::PersonEjesResumen::DocxRendererService::CertificadosRenderer.new(
             @person_ejes_resumen
         )
     end

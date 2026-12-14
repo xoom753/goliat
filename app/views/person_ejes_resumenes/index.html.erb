@@ -74,10 +74,13 @@
                             <section class="report-export-group">
                                 <h3>Todas las actividades</h3>
                                 <div class="report-export-links">
-                                    <%= link_to "Cultural DOCX", all_activities_export_person_ejes_resumen_path(person_ejes_resumen, kind: :cultural, format: :docx), class: "button is-light" %>
-                                    <%= link_to "Deportivo DOCX", all_activities_export_person_ejes_resumen_path(person_ejes_resumen, kind: :deportivo, format: :docx), class: "button is-light" %>
-                                    <%= link_to "Laboral DOCX", all_activities_export_person_ejes_resumen_path(person_ejes_resumen, kind: :laboral, format: :docx), class: "button is-light" %>
-                                    <%= link_to "Educativo DOCX", all_activities_export_person_ejes_resumen_path(person_ejes_resumen, kind: :educativo, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Cultural DOCX", all_activities_export_all_activities_person_ejes_resumen_path(person_ejes_resumen, kind: :cultural, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Deportivo DOCX", all_activities_export_all_activities_person_ejes_resumen_path(person_ejes_resumen, kind: :deportivo, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Laboral DOCX", all_activities_export_all_activities_person_ejes_resumen_path(person_ejes_resumen, kind: :laboral, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Educativo DOCX", all_activities_export_all_activities_person_ejes_resumen_path(person_ejes_resumen, kind: :educativo, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Cultural Certificados DOCX", all_certificates_export_all_activities_person_ejes_resumen_path(person_ejes_resumen, kind: :cultural, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Deportivo Certificados DOCX", all_certificates_export_all_activities_person_ejes_resumen_path(person_ejes_resumen, kind: :deportivo, format: :docx), class: "button is-light" %>
+                                    <%= link_to "Laboral Certificados DOCX", all_certificates_export_all_activities_person_ejes_resumen_path(person_ejes_resumen, kind: :laboral, format: :docx), class: "button is-light" %>
                                 </div>
                             </section>
                         </div>

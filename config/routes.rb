@@ -47,7 +47,12 @@ Rails.application.routes.draw do
       get :certificados
       get :certificados_educativo
       get :social
+    end
+  end
+  resources :export_all_activities_person_ejes_resumenes, only: [] do
+    member do
       get :all_activities
+      get :all_certificates
     end
   end
   resources :activity_groups, only: [ :index ]
