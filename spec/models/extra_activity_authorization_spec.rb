@@ -17,7 +17,9 @@ RSpec.describe ExtraActivityAuthorization, type: :model do
   end
 
   it "serializes explicitly assigned details_object values before saving" do
-    authorization = described_class.create!(extra_activity: extra_activity, details_object: { "room" => "Main hall" })
+    authorization = described_class.new(extra_activity: extra_activity)
+    authorization.details_object = { "room" => "Main hall" }
+    authorization.save!
 
     expect(YAML.safe_load(authorization.reload.details)).to eq({ "room" => "Main hall" })
     expect(authorization.reload.details_object).to eq({ "room" => "Main hall" })

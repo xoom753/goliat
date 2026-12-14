@@ -35,7 +35,7 @@ RSpec.describe "Person Ejes Resumen certificados CSV", type: :request do
       expect(response.media_type).to eq("text/csv")
       expect(response.headers["Content-Disposition"]).to include(
         "attachment",
-        "certificados-Casey Example.csv"
+        "certificados-informe-Casey Example.csv"
       )
       expect(response.body).to eq(csv_data)
       expect(CSV.parse(response.body, headers: true).first.fields).to eq([
@@ -52,7 +52,7 @@ RSpec.describe "Person Ejes Resumen certificados CSV", type: :request do
       get certificados_export_person_ejes_resumen_path(report, format: :csv)
 
       expect(response).to have_http_status(:ok)
-      expect(response.headers["Content-Disposition"]).to include("certificados-Casey Example.csv")
+      expect(response.headers["Content-Disposition"]).to include("certificados-informe-Casey Example.csv")
       expect(CSV.parse(response.body, headers: true).headers).to eq([
         "N", "Apellidos y nombres", "Tipo curso", "Nombre curso", "Eje tratamiento", "Mes", "Horas"
       ])

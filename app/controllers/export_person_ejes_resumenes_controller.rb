@@ -77,6 +77,7 @@ class ExportPersonEjesResumenesController < ApplicationController
         ]
         respond_to do |format|
             format.docx {
+                @activities = @csv_renderer.activities
                 filename = "Certificados-Informes-#{@person_ejes_resumen.nombres}.docx"
                 headers["Content-Disposition"] = "attachment; filename=\"#{filename}\""
             }
