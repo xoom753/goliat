@@ -8,8 +8,13 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   before_action :restrict_clients!
+  before_action :set_zrok_interstitial_cookie!
 
   private
+
+  def set_zrok_interstitial_cookie!
+    cookies[:zrok_interstitial] = { value: '1' }
+  end
 
   def restrict_clients!
     unless permitted_clients.include?(request.remote_ip)
