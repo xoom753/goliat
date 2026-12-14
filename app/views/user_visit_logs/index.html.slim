@@ -6,9 +6,8 @@ table.table.is-fullwidth.is-hoverable
         tr
             th User id
             th IP
-            th Referrer
-            th Referring domain
-            th Landing page
+            th User agent
+            th Landing
             th Browser
             th OS
             th Device type
@@ -19,9 +18,26 @@ table.table.is-fullwidth.is-hoverable
             tr
                 td = visit.user_id
                 td = visit.ip
-                td = visit.referrer
-                td = visit.referring_domain
-                td = visit.landing_page
+                td
+                    .is-family-monospace.mb-1
+                        - if visit.user_agent_goliat?
+                            ' Goliat
+                            = visit.goliat_desktop_version
+                    .is-size-7
+                        = visit.user_agent
+                td
+                    dl
+                        dt Landing page
+                        dd = visit.landing_page
+
+                        - if visit.referrer.present?
+                            dt Referrer
+                            dd = visit.referrer
+
+                        - if visit.referring_domain.present?
+                            dt Referring domain
+                            dd = visit.referring_domain
+
                 td = visit.browser
                 td = visit.os
                 td = visit.device_type

@@ -1,10 +1,11 @@
 <div class="has-text-centered my-6 py-6 is-size-1">
 </div>
 <div class="has-text-centered my-6 py-6 is-size-1">
-    Hola<%= user_signed_in? ? " #{current_user.username}" : nil%>.
+    hola<%= user_signed_in? ? " #{current_user.username}" : nil%>
 </div>
 <div class="has-text-centered my-6 py-6 is-size-1">
 </div>
-<div class="has-text-right is-size-7" title="build: <%= GOLIAT_BUILD.join(".") %>">
+<div class="has-text-right is-size-7 is-family-monospace" title="build: <%= GOLIAT_BUILD.join(".") %>">
     <%= GOLIAT_VERSION.join(".") %>
 </div>
+<div class="has-text-right is-size-7 is-family-monospace" data-controller="host-label"></div>
