@@ -13,7 +13,7 @@ RSpec.describe Ahoy::Event, type: :model do
     older = described_class.create!(visit: visit, name: "older", time: 1.day.ago)
     newer = described_class.create!(visit: visit, name: "newer", time: Time.current)
 
-    expect(described_class.latest).to eq([newer, older])
+    expect(described_class.latest).to eq([ newer, older ])
   end
 end
 
@@ -29,7 +29,7 @@ RSpec.describe Ahoy::Visit, type: :model do
     older = described_class.create!(visit_token: SecureRandom.uuid, started_at: 1.day.ago)
     newer = described_class.create!(visit_token: SecureRandom.uuid, started_at: Time.current)
 
-    expect(described_class.latest).to eq([newer, older])
+    expect(described_class.latest).to eq([ newer, older ])
   end
 
   describe "user agent helpers" do

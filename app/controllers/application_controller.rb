@@ -13,7 +13,7 @@ class ApplicationController < ActionController::Base
   private
 
   def set_zrok_interstitial_cookie!
-    cookies[:zrok_interstitial] = { value: '1' }
+    cookies[:zrok_interstitial] = { value: "1" }
   end
 
   def restrict_clients!
