@@ -67,12 +67,23 @@ docker compose -f docker-compose.yml up -d --build
 
 ## build docker images
 
+### base
+
 ```
-docker build -t xoom7533/goliat-base:0.0.2 . -f goliat-base.Dockerfile
-docker tag xoom7533/goliat-base:0.0.2 xoom7533/goliat-base:latest
-docker image push xoom7533/goliat-base:0.0.2
+docker build -t xoom7533/goliat-base:0.0.1 . -f goliat-base.Dockerfile
+docker tag xoom7533/goliat-base:0.0.1 xoom7533/goliat-base:latest
+docker image push xoom7533/goliat-base:0.0.1
 docker image push xoom7533/goliat-base:latest
 
+
+```
+
+### prod
+
+```
+docker tag xoom7533/goliat-prod:0.0.2 xoom7533/goliat-prod:latest
+docker image push xoom7533/goliat-prod:0.0.2
+docker image push xoom7533/goliat-prod:latest
 ```
 
 ## docker containers for dev env
