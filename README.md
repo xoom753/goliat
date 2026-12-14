@@ -81,8 +81,8 @@ docker image push xoom7533/goliat-base:latest
 ### prod
 
 ```
-docker tag xoom7533/goliat-prod:0.0.2 xoom7533/goliat-prod:latest
-docker image push xoom7533/goliat-prod:0.0.2
+docker tag xoom7533/goliat-prod:0.0.3 xoom7533/goliat-prod:latest
+docker image push xoom7533/goliat-prod:0.0.3
 docker image push xoom7533/goliat-prod:latest
 ```
 
