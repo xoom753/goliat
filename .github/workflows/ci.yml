@@ -8,6 +8,8 @@ on:
 jobs:
   scan_ruby:
     runs-on: ubuntu-26.04
+    env:
+      BUNDLE_WITHOUT: assets # Applies to setup-ruby AND any later bundle commands
 
     steps:
       - name: Checkout code
