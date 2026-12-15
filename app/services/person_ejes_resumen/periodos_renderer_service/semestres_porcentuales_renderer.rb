@@ -60,12 +60,13 @@ class PersonEjesResumen::PeriodosRendererService::SemestresPorcentualesRenderer
 
     def semestres_array(index)
         periodos_detalles_by_semestres[index].split("\n").map do |periodo|
-            start_date, end_date, _, percentage = periodo.split("\t")
+            start_date, end_date, dias_count, percentage = periodo.split("\t")
             PersonEjesResumen::PeriodosWrapper::SemestralWrapper.new(
                 kind: @kind,
                 start_date:,
                 end_date:,
                 percentage:,
+                dias_count:,
                 semestre_str: semestres_percentages.fetch(percentage),
                 period_percentage: percentages[index]
             )

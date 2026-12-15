@@ -1,6 +1,6 @@
 # Represents one semester period with parsed dates and percentage metadata.
 class PersonEjesResumen::PeriodosWrapper::SemestralWrapper < PersonEjesResumen::PeriodosWrapper::GenericWrapper
-    attr_reader :semestre_str, :percentage
+    attr_reader :semestre_str, :percentage, :dias_count
 
     # @param kind [Symbol] treatment axis
     # @param start_date [String] start date in day/month/year format
@@ -14,12 +14,14 @@ class PersonEjesResumen::PeriodosWrapper::SemestralWrapper < PersonEjesResumen::
             end_date:,
             percentage:,
             semestre_str:,
+            dias_count:,
             period_percentage:
         )
         @kind = kind
         @start_date = parse_date_str(start_date)
         @end_date = parse_date_str(end_date)
         @percentage = percentage
+        @dias_count = dias_count
         @semestre_str = semestre_str
         @period_percentage = period_percentage
         @date_range = @start_date..@end_date

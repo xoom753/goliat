@@ -48,7 +48,7 @@
                     <div class="card-content">
                         <div class="report-export-grid">
                             <section class="report-export-group">
-                                <h3>General</h3>
+                                <h3>Cultural, Deportivo y Laboral</h3>
                                 <div class="report-export-links">
                                     <%= link_to "Cultural DOCX", cultural_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
                                     <%= link_to "Deportivo DOCX", deportivo_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
@@ -146,7 +146,7 @@
                                         <div class="report-detail-grid__wide">
                                             <span><%= percentage %></span>
                                             <% semester_periods.each do |period| %>
-                                                <strong><%= period.percentage %> =&gt; <%= period.start_date_str %> – <%= period.end_date_str %> · <%= period.semestre_str %></strong>
+                                                <strong><%= period.percentage %> =&gt; <%= period.start_date_str %> – <%= period.end_date_str %> · <%= period.dias_count %> días · <%= period.semestre_str %></strong>
                                             <% end %>
                                         </div>
                                     <% end %>

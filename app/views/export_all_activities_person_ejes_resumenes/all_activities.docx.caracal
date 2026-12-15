@@ -4,6 +4,9 @@
 @informe_renderer_service.header
 @informe_renderer_service.footer
 
+@informe_renderer_service.title
+@informe_renderer_service.intro
+
 docx.h1 @informe_renderer_service.kind.titleize
 
 activities_strs = @informe_renderer_service.activities_strs
@@ -13,3 +16,8 @@ docx.ol do
         li activity_str
     end
 end
+
+@informe_renderer_service.info_outro
+@informe_renderer_service.signature
+@informe_renderer_service.encargado_title
+@informe_renderer_service.fecha_entrega

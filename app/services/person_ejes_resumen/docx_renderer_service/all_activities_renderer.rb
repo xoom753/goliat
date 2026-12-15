@@ -3,9 +3,18 @@ class PersonEjesResumen::DocxRendererService::AllActivitiesRenderer < PersonEjes
 
     attr_reader :kind
 
+    delegate :title,
+             :intro,
+             :info_outro,
+             :encargado_title,
+             to: :informe_eje_tratamiento_renderer
+
     def initialize(person_ejes_resumen:, kind:)
         @kind = kind
         @person_ejes_resumen = person_ejes_resumen
+        @informes_translator_service = ::PersonEjesResumen::ActivityToHumanRendererService::InformesTranslator.new(
+            kind: @kind
+        )
     end
 
     def activities_strs
@@ -41,5 +50,13 @@ class PersonEjesResumen::DocxRendererService::AllActivitiesRenderer < PersonEjes
                 current_activity: present_activity
             )
         end
+    end
+
+    def informe_eje_tratamiento_renderer
+        @informe_eje_tratamiento_renderer ||= ::PersonEjesResumen::DocxRendererService::InformeEjeTratamientoRenderer.new(
+            docx: docx,
+            person_ejes_resumen: @person_ejes_resumen,
+            informes_translator_service: @informes_translator_service
+        )
     end
 end

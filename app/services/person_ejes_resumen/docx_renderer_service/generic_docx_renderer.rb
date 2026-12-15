@@ -71,9 +71,9 @@ class PersonEjesResumen::DocxRendererService::GenericDocxRenderer
         ##
         # todo
         # should this go to its own class?
-        if @kind == :educativo
+        if @kind.to_s == "educativo"
             docx.p Rails.application.credentials.report_signed_by_educativo
-        elsif @kind == :social
+        elsif @kind.to_s == "social"
             docx.p Rails.application.credentials.report_signed_by_social
         else
             docx.p Rails.application.credentials.report_signed_by_cultural

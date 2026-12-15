@@ -22,6 +22,9 @@ class PersonEjesResumen::FichaRendererService::GenericFichaRenderer
              :has_any_activity?,
              to: :by_tipo_periodo_renderer
 
+    delegate :encargado_title,
+             to: :informe_eje_tratamiento_renderer
+
     # @param docx [Object] document being rendered
     # @param kind [Symbol] treatment axis
     # @param person_ejes_resumen [PersonEjesResumen] report data
@@ -47,13 +50,15 @@ class PersonEjesResumen::FichaRendererService::GenericFichaRenderer
         @activities_by_periods_renderer_service = activities_by_periods_renderer_service
     end
 
-    # Renders the responsible-person label.
-    # @return [void]
-    def encargado_title
-        docx.p stringify("common.encargado").upcase, bold: true
-    end
-
     protected
+
+    def informe_eje_tratamiento_renderer
+        @informe_eje_tratamiento_renderer ||= ::PersonEjesResumen::DocxRendererService::InformeEjeTratamientoRenderer.new(
+            docx: docx,
+            person_ejes_resumen: @person_ejes_resumen,
+            informes_translator_service: @informes_translator_service
+        )
+    end
 
     def current_periodo
         @periodos_renderer_service.periodos.fetch(@index)

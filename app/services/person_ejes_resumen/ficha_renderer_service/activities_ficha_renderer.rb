@@ -11,16 +11,10 @@ class PersonEjesResumen::FichaRendererService::ActivitiesFichaRenderer < PersonE
              :get_semestre,
              to: :by_tipo_periodo_renderer
 
-    def title
-        docx.h1 stringify("common.main_title").upcase, align: :center
-        docx.h1 stringify("common.main_subtitle").upcase, align: :center
-        docx.p
-    end
-
-    def intro
-        docx.p stringify("common.main_intro")
-        docx.p
-    end
+    delegate :title,
+             :intro,
+             :info_outro,
+             to: :informe_eje_tratamiento_renderer
 
     def info_table
         info_table_merged_rows_count = get_info_table_merged_rows_count
@@ -54,25 +48,5 @@ class PersonEjesResumen::FichaRendererService::ActivitiesFichaRenderer < PersonE
     def info_actividades_list
         info_actividades_permanentes_list
         info_actividades_temporales_list
-    end
-
-    def info_outro
-        docx.p stringify("common.info_outro_indico")
-        docx.p
-
-        if @person_ejes_resumen.ubicacion.present?
-            ubicacion = @person_ejes_resumen.ubicacion
-            observacion = stringify("common.info_outro_observacion")
-            reside_en = stringify("common.info_outro_reside_en")
-            docx.p do
-                text observacion, bold: true
-                text " #{reside_en} #{ubicacion}"
-            end
-        else
-            # whitespace
-            docx.p
-            docx.p
-        end
-        docx.p
     end
 end
