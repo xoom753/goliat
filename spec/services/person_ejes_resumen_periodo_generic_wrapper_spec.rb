@@ -44,6 +44,7 @@ RSpec.describe PersonEjesResumen::PeriodosWrapper::GenericWrapper do
       end_date: "30/06/24",
       percentage: "20%",
       semestre_str: "Primer semestre",
+      dias_count: "181",
       period_percentage: "20%"
     )
     permanent_activity = double(activity_human_name_d: "workshop", actividad_kind: "curso", actividad_str: "Workshop", activity_detail_str: "", end_date: Date.new(2024, 1, 31), duracion_i: 4, permanente?: true)

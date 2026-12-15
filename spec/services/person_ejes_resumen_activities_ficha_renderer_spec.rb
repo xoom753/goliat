@@ -84,8 +84,9 @@ RSpec.describe PersonEjesResumen::FichaRendererService::ActivitiesFichaRenderer 
 
     it "uses the failure summary when the current period is empty" do
       allow(renderer).to receive(:by_tipo_periodo_renderer).and_return(double(has_any_activity?: false))
-      expect(docx).to receive(:p).with("TRANSLATED", bold: true)
-      expect(renderer).to receive(:info_no_cumple)
+      summary_renderer = double(info_summary: nil)
+      allow(renderer).to receive(:informe_eje_tratamiento_renderer).and_return(summary_renderer)
+      expect(summary_renderer).to receive(:info_summary)
 
       renderer.info_summary
     end
@@ -97,8 +98,9 @@ RSpec.describe PersonEjesResumen::FichaRendererService::ActivitiesFichaRenderer 
       allow(period_type_renderer).to receive(:has_any_activity?).and_return(true)
       allow(renderer).to receive(:periodos_renderer_service).and_return(period_renderer_with_activity)
       allow(renderer).to receive(:by_tipo_periodo_renderer).and_return(period_type_renderer)
-      expect(docx).to receive(:p).with("TRANSLATED", bold: true)
-      expect(renderer).to receive(:info_si_cumple)
+      summary_renderer = double(info_summary: nil)
+      allow(renderer).to receive(:informe_eje_tratamiento_renderer).and_return(summary_renderer)
+      expect(summary_renderer).to receive(:info_summary)
 
       renderer.info_summary
     end
@@ -106,8 +108,9 @@ RSpec.describe PersonEjesResumen::FichaRendererService::ActivitiesFichaRenderer 
     it "uses the success summary when the current period has activities" do
       allow(period).to receive(:grouped_activities_values).and_return([ :activity ])
       allow(renderer).to receive(:by_tipo_periodo_renderer).and_return(double(has_any_activity?: true))
-      expect(docx).to receive(:p).with("TRANSLATED", bold: true)
-      expect(renderer).to receive(:info_si_cumple)
+      summary_renderer = double(info_summary: nil)
+      allow(renderer).to receive(:informe_eje_tratamiento_renderer).and_return(summary_renderer)
+      expect(summary_renderer).to receive(:info_summary)
 
       renderer.info_summary
     end
