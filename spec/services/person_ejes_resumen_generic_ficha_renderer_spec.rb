@@ -72,6 +72,18 @@ RSpec.describe PersonEjesResumen::FichaRendererService::GenericFichaRenderer do
     expect(rows).not_to include([ "FECHA DE TRASLADO PABELLÓN B:", "05/04/2022" ])
   end
 
+  describe "summary renderer delegation" do
+    it "builds and memoizes the document summary renderer" do
+      summary_renderer = double("summary renderer")
+      expect(PersonEjesResumen::FichaRendererService::SummaryRenderer).to receive(:new)
+        .with(docx: docx, person_ejes_resumen: summary, informes_translator_service: translator)
+        .once.and_return(summary_renderer)
+
+      expect(renderer.send(:summary_renderer)).to equal(summary_renderer)
+      expect(renderer.send(:summary_renderer)).to equal(summary_renderer)
+    end
+  end
+
   describe "period-type renderer delegation" do
     it "builds and memoizes a semester renderer" do
       allow(summary).to receive(:tipo_porcentual?).and_return(false)
