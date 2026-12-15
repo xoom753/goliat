@@ -1,23 +1,25 @@
 .has-text-centered
     h2 Registros
 
-table.table.is-fullwidth.is-hoverable
-    thead
-        tr
-            th Visit id
-            th User id
-            th Name
-            th Properties
-            th Time
-
-    tbody
-        - @events.each do |event|
+.table-container
+    table.table.is-fullwidth.is-hoverable
+        thead
             tr
-                td = event.visit_id
-                td = event.user_id
-                td = event.name
-                td = event.properties
-                td = event.time
+                th Visit id
+                th User id
+                th Name
+                th Time
+                th Properties
+
+        tbody
+            - @events.each do |event|
+                tr
+                    td = event.visit_id
+                    td = event.user_id
+                    td.is-family-monospace
+                        = event.name
+                    td = event.time
+                    td = event.properties
 
 .has-text-centered
     = paginate @events
