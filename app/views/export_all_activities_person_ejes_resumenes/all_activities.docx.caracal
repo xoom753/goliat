@@ -7,15 +7,11 @@
 @informe_renderer_service.title
 @informe_renderer_service.intro
 
-docx.h1 @informe_renderer_service.kind.titleize
+@informe_renderer_service.info_table
+@informe_renderer_service.info_summary
 
-activities_strs = @informe_renderer_service.activities_strs
-
-docx.ol do
-    activities_strs.each do |activity_str|
-        li activity_str
-    end
-end
+@informe_renderer_service.info_actividades_permanentes_list
+@informe_renderer_service.info_actividades_temporales_list
 
 @informe_renderer_service.info_outro
 @informe_renderer_service.signature

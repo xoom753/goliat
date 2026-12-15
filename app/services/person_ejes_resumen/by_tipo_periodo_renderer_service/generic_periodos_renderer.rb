@@ -5,14 +5,14 @@ class PersonEjesResumen::ByTipoPeriodoRendererService::GenericPeriodosRenderer
     delegate :several_delitos?,
              to: :@person_ejes_resumen
 
-    delegate :stringify,
-             to: :@informes_translator_service
-
     delegate :get_temporal_activities,
              to: :@current_periodo
 
     delegate :date_to_str,
              to: PersonEjesResumen
+
+    delegate :info_actividades_temporales_list,
+             to: :info_activities_renderer
 
     # @param docx [Object] document being rendered
     # @param periodos [Array] periods included in the report
@@ -49,31 +49,14 @@ class PersonEjesResumen::ByTipoPeriodoRendererService::GenericPeriodosRenderer
         rows + (@person_ejes_resumen.delitos_array.length * 2)
     end
 
-    # Renders the temporal activity list or its empty-state message.
-    # @return [void]
-    def info_actividades_temporales_list
-        @docx.p stringify("common.act_temporal").upcase, bold: true
+    private
 
-        activities = get_temporal_activities
-
-        if activities.empty?
-            no_registra_actividades_temporales
-        else
-            @docx.ol do
-                activities.each do |activity|
-                    li "#{activity.render_string}."
-                end
-            end
-        end
-        @docx.p
-    end
-
-    protected
-
-    def no_registra_actividades_temporales
-        no_registra_temporal = stringify("common.no_registra_temporal", downcase: true, kind_f: true)
-        @docx.ol do
-            li no_registra_temporal
-        end
+    def info_activities_renderer
+        @info_activities_renderer ||= ::PersonEjesResumen::DocxRendererService::InfoActivitiesRenderer.new(
+            docx: @docx,
+            temporal_activities: get_temporal_activities,
+            permanente_activities: get_permanente_activities,
+            informes_translator_service: @informes_translator_service
+        )
     end
 end

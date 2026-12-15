@@ -26,7 +26,7 @@ class PersonEjesResumen::ActivityToHumanRendererService::InformesTranslator
     private
 
     def apply_kind_f?
-        @kind == :deportivo || @kind == :educativo
+        @kind.to_s == "deportivo" || @kind.to_s == "educativo"
     end
 
     def get_kind_str(kind_f:)

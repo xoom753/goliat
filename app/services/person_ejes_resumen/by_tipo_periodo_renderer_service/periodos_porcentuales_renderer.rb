@@ -72,4 +72,8 @@ class PersonEjesResumen::ByTipoPeriodoRendererService::PeriodosPorcentualesRende
             grouped_activities.grouped_activities_values
         end.flatten
     end
+
+    def get_permanente_activities
+        # no permanentes para porcentuales
+    end
 end

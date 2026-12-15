@@ -16,7 +16,7 @@ class ExportAllActivitiesPersonEjesResumenesController < ApplicationController
     end
 
     def all_certificates
-        @activities = @informe_renderer_service.summarised_activities
+        @activities = @informe_renderer_service.get_temporal_activities
         render "export_person_ejes_resumenes/certificados"
         filename = "Certificados-Todas-Actividades-#{params[:kind]}-#{@person_ejes_resumen.nombres}.docx"
         headers["Content-Disposition"] = "attachment; filename=\"#{filename}\""
