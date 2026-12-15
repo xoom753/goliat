@@ -50,8 +50,6 @@ shared:
         - update
         - update_name
         - destroy
-        - archive
-        - unarchive
     courses:
       actions:
         - update
