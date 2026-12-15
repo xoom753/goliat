@@ -74,15 +74,14 @@ docker build -t xoom7533/goliat-base:0.0.1 . -f goliat-base.Dockerfile
 docker tag xoom7533/goliat-base:0.0.1 xoom7533/goliat-base:latest
 docker image push xoom7533/goliat-base:0.0.1
 docker image push xoom7533/goliat-base:latest
-
-
 ```
 
 ### prod
 
 ```
-docker tag xoom7533/goliat-prod:0.0.5 xoom7533/goliat-prod:latest
-docker image push xoom7533/goliat-prod:0.0.5
+docker compose -f docker-compose.yml up --build
+docker tag xoom7533/goliat-prod:0.0.6 xoom7533/goliat-prod:latest
+docker image push xoom7533/goliat-prod:0.0.6
 docker image push xoom7533/goliat-prod:latest
 ```
 

@@ -63,7 +63,7 @@ class PersonEjesResumen::DocxRendererService::InformeEjeTratamientoRenderer
 
     def info_table
         @docx.table(common_table_rows) do
-            column_widths [1200, 2400]
+            column_widths [ 1200, 2400 ]
             cell_style cols[0], bold: true
             cell_style cells, margins: { top: 10, bottom: 5, left: 0, right: 5 }
         end
