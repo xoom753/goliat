@@ -15,7 +15,11 @@
             - @events.each do |event|
                 tr
                     td = event.visit_id
-                    td = event.user_id
+                    td
+                        - if event.user.present?
+                            => event.user.username
+                            ' -
+                        = event.user_id
                     td.is-family-monospace
                         = event.name
                     td = event.time
