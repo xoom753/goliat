@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_201301) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_131754) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -97,6 +97,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_201301) do
   create_table "extra_activities", force: :cascade do |t|
     t.text "nombre"
     t.timestamptz "created_at"
+    t.boolean "archivado", default: false
+    t.index ["archivado"], name: "index_extra_activities_on_archivado"
   end
 
   create_table "extra_activity_authorizations", force: :cascade do |t|

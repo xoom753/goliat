@@ -1,8 +1,21 @@
 class ExtraActivitiesController < ApplicationController
     before_action :authenticate_user!
+    before_action :find_extra_activity, only: [
+        :edit,
+        :update,
+        :update_name,
+        :archive,
+        :unarchive
+    ]
 
     def index
         @extra_activities = ExtraActivity.all
+        if params[:status] == "archivo"
+            @extra_activities = @extra_activities.where(archivado: true)
+        else
+            @extra_activities = @extra_activities.where(archivado: false)
+        end
+        @extra_activities = @extra_activities.page(params[:page])
     end
 
     def create
@@ -14,14 +27,12 @@ class ExtraActivitiesController < ApplicationController
     end
 
     def edit
-        @extra_activity = ExtraActivity.find params[:id]
         @person_activities = @extra_activity.person_activities.sorted
     end
 
     # adding a participant
     def update
         @person = Person.find(params.require(:person_id))
-        @extra_activity = ExtraActivity.find(params[:id])
         if @person.present?
             PersonActivity.create!(
                 person: @person,
@@ -38,9 +49,18 @@ class ExtraActivitiesController < ApplicationController
     end
 
     def update_name
-        @extra_activity = ExtraActivity.find params[:id]
         @extra_activity.update!(nombre: params.require(:nombre))
         redirect_to action: :edit
+    end
+
+    def archive
+        @extra_activity.update!(archivado: true)
+        redirect_to action: :index
+    end
+
+    def unarchive
+        @extra_activity.update!(archivado: false)
+        redirect_to action: :index
     end
 
     # removing a participant
@@ -50,5 +70,11 @@ class ExtraActivitiesController < ApplicationController
         )
         person_activity.destroy
         redirect_to action: :edit
+    end
+
+    private
+
+    def find_extra_activity
+        @extra_activity = ExtraActivity.find params[:id]
     end
 end

@@ -84,6 +84,8 @@ Rails.application.routes.draw do
   resources :extra_activities, only: [ :index, :create, :edit, :update, :destroy ] do
     member do
       put :update_name
+      put :archive
+      put :unarchive
     end
   end
   resources :export_extra_activities, only: [] do

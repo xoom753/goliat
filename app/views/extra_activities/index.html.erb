@@ -8,6 +8,17 @@
         <%= button_to "Nueva actividad extra", extra_activities_path, method: :post, class: "button is-link is-medium" %>
     </section>
 
+    <nav class="tabs is-boxed">
+        <ul class="ml-0">
+            <li class="<%= "is-active" if params[:status].blank? %>">
+                <%= link_to "Activos", extra_activities_path %>
+            </li>
+            <li class="<%= "is-active" if params[:status] == "archivo" %>">
+                <%= link_to "Archivo", extra_activities_path(status: "archivo") %>
+            </li>
+        </ul>
+    </nav>
+
     <% if @extra_activities.any? %>
         <div class="extra-activity-list">
             <% @extra_activities.each do |activity| %>
@@ -30,11 +41,19 @@
                                 <%= link_to "CSV", export_export_extra_activity_path(activity, format: :csv), class: "button is-light" %>
                                 <%= link_to "Excel", export_export_extra_activity_path(activity, format: :xls), class: "button is-light" %>
                                 <%= link_to "Autorización DOCX", autorizacion_export_extra_activity_path(activity), class: "button is-light" %>
+                                <% if activity.archivado? %>
+                                    <%= link_to "Activar",                                 unarchive_extra_activity_path(activity), class: "button is-light is-primary", data: { turbo_method: :put } %>
+                                <% else %>
+                                    <%= link_to "Archivar",                                 archive_extra_activity_path(activity), class: "button is-light is-warning", data: { turbo_method: :put } %>
+                                <% end %>
                             </div>
                         </div>
                     </div>
                 </article>
             <% end %>
+        </div>
+        <div class="has-text-centered">
+            <%= paginate @extra_activities %>
         </div>
     <% else %>
         <div class="box has-text-centered dashboard-empty-state">

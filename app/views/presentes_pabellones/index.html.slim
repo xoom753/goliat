@@ -14,7 +14,7 @@ main.present-people-page
       = link_to "Limpiar filtro ×", presentes_pabellones_path, class: "button is-light"
 
   nav.tabs.is-boxed.present-people-tabs aria-label="Filtrar por pabellón"
-    ul
+    ul.ml-0
       li class=("is-active" if params[:pabellon].blank?)
         = link_to "Todos", presentes_pabellones_path
       - @pabellones_list.each do |pabellon|
