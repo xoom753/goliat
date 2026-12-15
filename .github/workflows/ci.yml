@@ -19,7 +19,6 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-          bundler-without: assets
 
       - name: Scan for common Rails security vulnerabilities using static analysis
         run: bin/brakeman --no-pager
@@ -29,6 +28,8 @@ jobs:
 
   scan_js:
     runs-on: ubuntu-26.04
+    env:
+      BUNDLE_WITHOUT: assets # Applies to setup-ruby AND any later bundle commands
 
     steps:
       - name: Checkout code
@@ -38,7 +39,6 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-          bundler-without: assets
 
       - name: Scan for security vulnerabilities in JavaScript dependencies
         run: bin/importmap audit
@@ -47,6 +47,8 @@ jobs:
     runs-on: ubuntu-26.04
     env:
       RUBOCOP_CACHE_ROOT: tmp/rubocop
+      BUNDLE_WITHOUT: assets # Applies to setup-ruby AND any later bundle commands
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -55,7 +57,6 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-          bundler-without: assets
 
       - name: Prepare RuboCop cache
         uses: actions/cache@v6
@@ -77,6 +78,8 @@ jobs:
       POSTGRES_HOST: localhost
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
+      BUNDLE_WITHOUT: assets # Applies to setup-ruby AND any later bundle commands
+
     services:
       postgres:
         image: postgres:16
@@ -102,7 +105,6 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-          bundler-without: assets
 
       - name: Run RSpec tests
         run: bin/rails db:test:prepare && bundle exec rspec
