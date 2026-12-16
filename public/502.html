@@ -5,8 +5,25 @@
     </head>
     <body>
         <div style="text-align: center; margin-top: 20em; font-family: monospace;">
-            <h1>esperando..</h1>
+            <h1 id="title">esperando</h1>
+            <p id="subtitle"><p>
             <p>(502)</p>
         </div>
+    <script type="text/javascript">
+        setTimeout(function(){
+            window.location = window.location.origin;
+        }, 10000);
+        (function(){
+            var title = document.getElementById('title');
+            var its = 0;
+            setInterval(function(){
+                its = its + 1;
+                title.innerText = title.innerText + '.';
+                if (its >= 3) {
+                    document.getElementById('subtitle').innerText = '(ya estamos de la ceja al ojo)';
+                }
+            }, 2000);
+        })();
+    </script>
     </body>
 </html>

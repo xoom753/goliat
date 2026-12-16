@@ -1,6 +1,10 @@
 .has-text-centered
     h2 Registros de Visitas
 
+.has-text-right.is-size-7
+    => pluralize @visits.total_count, "registro"
+    | en total
+
 table.table.is-fullwidth.is-hoverable
     thead
         tr
