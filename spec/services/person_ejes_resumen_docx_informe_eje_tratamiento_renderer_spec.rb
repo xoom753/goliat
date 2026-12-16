@@ -14,25 +14,25 @@ RSpec.describe PersonEjesResumen::DocxRendererService::InformeEjeTratamientoRend
   end
 
   it "renders an info table and applies document table styles" do
-    info_table = double(common_table_rows: [["Name", "Casey"]])
+    info_table = double(common_table_rows: [ [ "Name", "Casey" ] ])
     allow(PersonEjesResumen::DocxRendererService::InfoTableRenderer).to receive(:new)
       .with(person_ejes_resumen: report).and_return(info_table)
     allow(renderer).to receive(:column_widths)
     cell_style_calls = []
     allow(renderer).to receive(:cell_style) { |*args| cell_style_calls << args }
-    allow(renderer).to receive(:cols).and_return([:first_col])
+    allow(renderer).to receive(:cols).and_return([ :first_col ])
     allow(renderer).to receive(:cells).and_return(:all_cells)
     allow(docx).to receive(:p)
     allow(docx).to receive(:table) do |rows, &style_block|
-      expect(rows).to eq([["Name", "Casey"]])
+      expect(rows).to eq([ [ "Name", "Casey" ] ])
       renderer.instance_exec(&style_block)
     end
 
-    expect(renderer).to receive(:column_widths).with([1200, 2400])
+    expect(renderer).to receive(:column_widths).with([ 1200, 2400 ])
 
     renderer.info_table
-    expect(cell_style_calls).to include([:first_col, { bold: true }])
-    expect(cell_style_calls).to include([:all_cells, { margins: { top: 10, bottom: 5, left: 0, right: 5 } }])
+    expect(cell_style_calls).to include([ :first_col, { bold: true } ])
+    expect(cell_style_calls).to include([ :all_cells, { margins: { top: 10, bottom: 5, left: 0, right: 5 } } ])
     expect(docx).to have_received(:p)
   end
 

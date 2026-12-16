@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe "Uncovered controller endpoints", type: :request do
   describe "GET /databases" do
     it "lists available dump files and database context" do
-      allow(Dir).to receive(:[]).with("tmp/dbs/*").and_return(["tmp/dbs/old.dump"])
+      allow(Dir).to receive(:[]).with("tmp/dbs/*").and_return([ "tmp/dbs/old.dump" ])
 
       get databases_path
 
