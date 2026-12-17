@@ -15,7 +15,7 @@
   </section>
 
   <nav class="tabs is-boxed courses-month-tabs" aria-label="Filtrar por eje">
-    <ul>
+    <ul class="ml-0">
       <li class="<%= "is-active" if params[:activity_group_id].blank? %>">
         <%= link_to "Todos", courses_by_month_path(filter_params) %>
       </li>

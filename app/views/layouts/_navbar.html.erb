@@ -60,7 +60,7 @@
                     </a>
 
                     <div class="navbar-dropdown is-right">
-                        <%= link_to "Hola, #{current_user.username}", root_path, class: "navbar-item" %>
+                        <%= link_to "Hola #{current_user.username}", root_path, class: "navbar-item" %>
                         <%= link_to "Usuarios", users_path, class: "navbar-item" %>
                         <%= link_to "Registros", user_logs_path, class: "navbar-item" %>
                         <%= link_to "Visitas", user_visit_logs_path, class: "navbar-item" %>
