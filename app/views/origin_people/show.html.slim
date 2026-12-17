@@ -68,9 +68,44 @@ main.origin-people-page.origin-person-detail
     .box.origin-detail-empty.mb-5
       p.title.is-5 Información demográfica -
 
+  section.card.origin-detail-card.mb-5
+    header.origin-detail-card__header
+      h2.title.is-4.mb-0 Resumen procesos
+    .card-content
+      - @origin_person_legal_processes.each_with_index do |process, index|
+        .origin-detail-facts
+          .origin-detail-fact
+            span Proceso #{index + 1}
+            strong = process.proceso_num
+          .origin-detail-fact
+            span Fecha de detención
+            strong = process.fecha_detencion.presence || "-"
+          .origin-detail-fact
+            span Infracción
+            strong = process.infraccion.presence || "-"
+          .origin-detail-fact
+            span Fecha sentencia
+            strong = process.fecha_sentencia.presence || "-"
+          - penalty = process.origin_person_legal_penalty
+          - en_proceso = process.estado == "en_proceso"
+          - if penalty.present?
+            .origin-detail-fact
+              span Pena impuesta
+              - if en_proceso
+                strong En proceso
+              - else
+                strong #{process.anios_sentencia || 0} años · #{process.meses_sentencia || 0} meses · #{process.dias_sentencia || 0} días
+          .origin-detail-fact
+            span Fecha de salida
+            strong = process.fecha_salida.presence || "-"
+          .origin-detail-fact
+            span Motivo de salida
+            strong = process.motivo_salida.presence || "-"
+        hr
+
   section.origin-detail-processes
     .origin-detail-section-heading
-      h2.title.is-3 Procesos legales
+      h2.title.is-3 Detalle Procesos legales
       span.tag.is-medium.is-light = @origin_person_legal_processes.size
 
     - if @origin_person_legal_processes.any?

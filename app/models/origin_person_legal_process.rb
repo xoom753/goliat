@@ -11,6 +11,10 @@ class OriginPersonLegalProcess < ApplicationRecord
     con_sentencia: 1
   }
 
+  scope :oldest_first, ->{
+    order(fecha_detencion: :desc)
+  }
+
   private
 
   def set_estado!

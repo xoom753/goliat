@@ -47,6 +47,6 @@ class OriginPeopleController < ApplicationController
     def show
         @origin_person = OriginPerson.find(params[:id])
         @origin_person_demographic = @origin_person.origin_person_demographic
-        @origin_person_legal_processes = @origin_person.origin_person_legal_processes
+        @origin_person_legal_processes = @origin_person.origin_person_legal_processes.oldest_first
     end
 end
