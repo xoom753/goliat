@@ -11,7 +11,7 @@ class OriginPersonLegalProcess < ApplicationRecord
     con_sentencia: 1
   }
 
-  scope :oldest_first, ->{
+  scope :oldest_first, -> {
     order(fecha_detencion: :desc)
   }
 
