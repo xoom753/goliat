@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { post } from "@rails/request.js"
 
 export default class extends Controller {
   connect() {
@@ -82,8 +83,7 @@ function uploadFile(file, originFullPath) {
   formData.append('last_modified_at', file.lastModified);
   formData.append('origin_filepath', originFullPath);
 
-  fetch(url, {
-    method: 'POST',
+  post(url, {
     body: formData
   })
   .then(() => {

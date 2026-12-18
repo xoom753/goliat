@@ -1,4 +1,6 @@
 class ApiController < ApplicationController
+    before_action :authenticate_user!
+
     def people
         results = Person.where(
             "nombres ILIKE :query OR dni LIKE :query",
