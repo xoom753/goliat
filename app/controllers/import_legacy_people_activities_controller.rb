@@ -16,26 +16,21 @@ class ImportLegacyPeopleActivitiesController < ApplicationController
             :activity_detail_str
         ])
         activities = []
-        parameters[:people].split("\n").each_with_index do |person, index|
+        nombres_strs = parameters[:people].split("\n").uniq
+        nombres_strs.each_with_index do |person, index|
+            next if person.blank?
             nombres_str = person.strip.titleize.split(" ").join(" ")
-            ##
-            #  TODO check if there's duplicate nombres
-            ##
-            if nombres_str.blank?
-            # skip empty rows
-            else
-                activities << LegacyPersonActivity.new(
-                    row_number: index + 1,
-                    duracion: parameters[:duracion],
-                    end_date: parameters[:end_date],
-                    start_date: parameters[:start_date],
-                    activity_dates: parameters[:activity_dates],
-                    nombres_str: nombres_str,
-                    activity_detail_str: parameters[:activity_detail_str],
-                    legacy_activity_id: parameters[:legacy_activity_id],
-                    legacy_activity_group_id: parameters[:legacy_activity_group_id],
-                )
-            end
+            activities << LegacyPersonActivity.new(
+                row_number: index + 1,
+                duracion: parameters[:duracion],
+                end_date: parameters[:end_date],
+                start_date: parameters[:start_date],
+                activity_dates: parameters[:activity_dates],
+                nombres_str: nombres_str,
+                activity_detail_str: parameters[:activity_detail_str],
+                legacy_activity_id: parameters[:legacy_activity_id],
+                legacy_activity_group_id: parameters[:legacy_activity_group_id],
+            )
         end
         LegacyPersonActivity.transaction do
             activities.each &:save!
