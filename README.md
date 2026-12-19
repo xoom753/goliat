@@ -106,6 +106,9 @@ docker compose -f docker-compose.yml up --build
 docker tag xoom7533/goliat-prod:0.0.15 xoom7533/goliat-prod:latest
 docker image push xoom7533/goliat-prod:0.0.15
 docker image push xoom7533/goliat-prod:latest
+
+# for local:
+docker compose --env-file local.env -f docker-compose.yml up -d --build
 ```
 
 ## docker containers for dev env
