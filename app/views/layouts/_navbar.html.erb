@@ -10,6 +10,9 @@
 
     <div class="navbar-menu" data-main-navbar-target="menu">
         <div class="navbar-start">
+            <%= link_to content_for(:title), "#", class: "navbar-item has-text-weight-bold" %>
+        </div>
+        <div class="navbar-end">
             <% if user_signed_in? %>
                 <div class="navbar-item has-dropdown is-hoverable">
                     <a class="navbar-link">
@@ -50,10 +53,7 @@
 
                 <%= link_to "Información jurídica", origin_people_path, class: "navbar-item" %>
                 <%= link_to "DB", databases_path, class: "navbar-item" %>
-            <% end %>
-        </div>
-        <div class="navbar-end">
-            <% if user_signed_in? %>
+
                 <div class="navbar-item has-dropdown is-hoverable">
                     <a class="navbar-link">
                         <%= current_user.username %>
