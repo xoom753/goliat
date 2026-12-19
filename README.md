@@ -1,5 +1,7 @@
 # goliat
 
+This project is licensed under the [MIT License](LICENSE).
+
 ## boot the app
 ```
 RAILS_ENV=production bin/rails assets:precompile
