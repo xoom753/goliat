@@ -1,4 +1,6 @@
 <%
+    content_for :title, "PPL Presentes"
+
     clear_search_path = if action_name == "people_presente"
         people_presente_dashboard_path
     else
