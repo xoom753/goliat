@@ -1168,10 +1168,8 @@ body {
     font-size: 1.3rem;
 }
 
-.extra-activity-name-form .input,
-.extra-activity-person-select select {
-    min-height: 3rem;
-    font-size: 1rem;
+.extra-activity-name-form .input{
+    height: 100%;
 }
 
 .extra-activity-person-select select {
