@@ -36,4 +36,15 @@ RSpec.describe "Person pavilion updates", type: :request do
       expect(response).to redirect_to(new_person_pabellon_update_path(notice: "Imported 2 updates!"))
     end
   end
+
+  describe "POST /person_pabellon_updates/process_updates" do
+    it "enqueues processing and returns to the updates page" do
+      expect(UpdatePeoplePabellonesJob).to receive(:perform_later)
+
+      post process_updates_person_pabellon_updates_path
+
+      expect(response).to redirect_to(person_pabellon_updates_path)
+      expect(flash[:notice]).to eq("Las actualizaciones se están procesando en segundo plano.")
+    end
+  end
 end
