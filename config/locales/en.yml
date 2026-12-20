@@ -31,6 +31,7 @@ en:
   simple_form:
     hints:
       person_ejes_resumen:
+        ubicacion_traslado: "Ej: <code>CPL \"Cañar\"</code> cuando la PPL ha sido trasladada"
         ubicacion: "Ej: <code>Pabellón \"San José\"</code>"
         delitos: "Escribe un delito por línea. Ejemplo:\n<pre><code>Robo\nHurto</code></pre>"
         sentencias: "Escribe una sentencia por línea. Ejemplo:\n<pre><code>Sentencia A\nSentencia B</code></pre>"
