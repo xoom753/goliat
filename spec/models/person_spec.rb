@@ -1,6 +1,14 @@
 require "rails_helper"
 
 RSpec.describe Person, type: :model do
+  it "normalizes DNI whitespace while preserving missing DNI values" do
+    person = described_class.new(nombres: "Casey Example", dni: nil)
+    expect(person.dni).to be_nil
+
+    person.dni = "  123  "
+    expect(person.dni).to eq("123")
+  end
+
   it "has many person activities" do
     expect(described_class.reflect_on_association(:person_activities).macro).to eq(:has_many)
   end

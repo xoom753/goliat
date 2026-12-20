@@ -33,7 +33,7 @@ RSpec.describe "Import people activities", type: :request do
       expect(PersonActivity.pluck(:coursable_type, :coursable_id).uniq).to eq([ [ "Activity", activity.id ] ])
     end
 
-    it "records an import error for an unknown DNI and reports the input row count" do
+    it "records an import error for an unknown DNI and reports no successful imports" do
       activity
 
       expect do
@@ -46,7 +46,7 @@ RSpec.describe "Import people activities", type: :request do
       end.to change(ImportError, :count).by(1)
 
       expect(response).to redirect_to(action: :new)
-      expect(flash[:notice]).to eq("1 imported!")
+      expect(flash[:notice]).to eq("0 imported!")
       details = ImportError.last.details_object
       expect(details).to include(
         nombres: "Unknown Person",
@@ -70,6 +70,51 @@ RSpec.describe "Import people activities", type: :request do
            }
 
       expect(PersonActivity.last.cargo).to eq("estudiante")
+    end
+
+    it "ignores blank lines and does not create duplicate exact imports" do
+      person
+      activity
+      rows = "Jane Doe\t111\tInstructor\n\nJane Doe\t111\tInstructor"
+
+      expect do
+        post import_people_activities_path,
+             params: { activity_id: activity.id, date: date, people_activities: rows }
+      end.to change(PersonActivity, :count).by(1)
+
+      expect(response).to redirect_to(action: :new)
+      expect(flash[:notice]).to eq("1 imported!")
+    end
+
+    it "normalizes whitespace and recognizes Cuenta propia" do
+      person
+      activity
+
+      post import_people_activities_path,
+           params: {
+             activity_id: activity.id,
+             date: date,
+             people_activities: "  Jane Doe  \t 111 \t Cuenta propia "
+           }
+
+      expect(PersonActivity.last.cargo).to eq("cuentapropia")
+      expect(flash[:notice]).to eq("1 imported!")
+    end
+
+    it "matches people whose DNI was imported with surrounding whitespace" do
+      person = create_test_person(nombres: "Jane Doe", dni: " 111 ")
+      activity
+
+      post import_people_activities_path,
+           params: {
+             activity_id: activity.id,
+             date: date,
+             people_activities: "Jane Doe\t111\tInstructor"
+           }
+
+      expect(person.reload.dni).to eq("111")
+      expect(PersonActivity.last.person).to eq(person)
+      expect(flash[:notice]).to eq("1 imported!")
     end
   end
 end
