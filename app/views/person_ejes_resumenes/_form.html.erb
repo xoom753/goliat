@@ -68,10 +68,10 @@
         <h3 class="title is-6">Datos legales</h3>
         <%= f.input :delitos,
                     input_html: { class: "textarea" },
-                    hint: "Escribe un delito por línea." %>
+                    hint: "Escribe un delito por línea. Ejemplo: Robo." %>
         <%= f.input :sentencias,
                     input_html: { class: "textarea" },
-                    hint: "Escribe una sentencia por línea." %>
+                    hint: "Escribe una sentencia por línea. Ejemplo: Sentencia A." %>
         <%= f.input :acumulacion_penas,
                     input_html: { class: "textarea" },
                     label: "Acumulación de penas" %>
@@ -80,11 +80,11 @@
         <%= f.input :semestres_porcentuales,
                     input_html: { class: "textarea" },
                     label: "Porcentaje objetivo por semestre (formato semestral)",
-                    hint: "Escribe un porcentaje por línea, en el mismo orden que los semestres." %>
+                    hint: "Escribe un porcentaje por línea, en el mismo orden que los semestres. Ejemplo: 20% y, en la siguiente línea, 40%." %>
         <%= f.input :periodos_detalle,
                     input_html: { class: "textarea" },
                     label: "Fechas y porcentajes de los períodos",
-                    hint: "En formato porcentual, escribe inicio y fin por línea, separados por tabulación. En formato semestral, escribe inicio, fin, días y porcentaje por línea; separa cada semestre con una línea en blanco." %>
+                    hint: "En formato porcentual, escribe inicio y fin por línea, separados por tabulación. Ejemplo: 01/01/24 [tab] 30/06/24. En formato semestral, escribe inicio, fin, días y porcentaje por línea, separados por tabulación. Ejemplo: 01/01/24 [tab] 30/06/24 [tab] 180 [tab] 20%. Separa cada semestre con una línea en blanco." %>
         <%= f.input :primer_semestre_index,
                     label: "Número del semestre inicial (formato semestral, opcional)" %>
         <%= f.input :primer_semestre_porcentaje,
