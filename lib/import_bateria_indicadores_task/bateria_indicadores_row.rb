@@ -104,10 +104,11 @@ class ImportBateriaIndicadoresTask::BateriaIndicadoresRow
             hash[:segundo_nombre_ppl].to_s.strip
         ].reject(&:blank?).join(" ")
 
-        OriginPerson.where(
-            fullname: @fullname,
-            dni: hash[:numero_de_documento_de_identidad]
-        ).first_or_initialize
+        dni = hash[:numero_de_documento_de_identidad]
+        origin_person = OriginPerson.find_by(dni: dni) if dni.present?
+        return origin_person if origin_person.present?
+
+        OriginPerson.where(fullname: @fullname, dni: dni).first_or_initialize
     end
 
     def get_attrs_values_for(namespace)
