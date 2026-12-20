@@ -103,8 +103,8 @@ docker image push xoom7533/goliat-base:latest
 
 ```
 docker compose -f docker-compose.yml up --build
-docker tag xoom7533/goliat-prod:0.0.17 xoom7533/goliat-prod:latest
-docker image push xoom7533/goliat-prod:0.0.17
+docker tag xoom7533/goliat-prod:0.0.18 xoom7533/goliat-prod:latest
+docker image push xoom7533/goliat-prod:0.0.18
 docker image push xoom7533/goliat-prod:latest
 
 # for local:
