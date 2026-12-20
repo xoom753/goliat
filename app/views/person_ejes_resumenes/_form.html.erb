@@ -1,105 +1,130 @@
 <%= simple_form_for @person_ejes_resumen, html: { class: "report-form" } do |f| %>
     <section class="box report-form-section">
         <p class="heading">Perfil</p>
-        <h2 class="title is-5">Datos de la persona</h2>
-    <%= f.label :tipo_porcentual %>
-    <%= f.input :tipo_porcentual, as: :select, label: false %>
-    <%= f.input :nombres %>
-    <%= f.input :dni %>
-    <%= f.input :ubicacion, label: "Ubicación" %>
+        <h2 class="title is-5">Datos de identidad y cálculo</h2>
+        <p class="mb-4">Estos datos identifican a la persona y definen cómo se organizan los períodos.</p>
+        <%= f.label :tipo_porcentual, "Cómo se calcularán los períodos", class: "label" %>
+        <%= f.input :tipo_porcentual, as: :select, label: false %>
+        <%= f.input :nombres, label: "Nombres y apellidos" %>
+        <%= f.input :dni, label: "DNI" %>
+        <%= f.input :ubicacion, label: "Ubicación actual" %>
     </section>
 
     <section class="box report-form-section">
         <p class="heading">Información jurídica</p>
-        <h2 class="title is-5">Fechas y proceso</h2>
-    <%
-        tipo_ingresos_egresos = f.object.fechas_ingresos_y_egresos.present? ? "several" : "single"
-    %>
+        <h2 class="title is-5">Fechas de detención y traslados</h2>
+        <p class="mb-4">Elige una fecha única o registra cada ingreso y egreso por separado.</p>
+        <%
+            tipo_ingresos_egresos = f.object.fechas_ingresos_y_egresos.present? ? "several" : "single"
+        %>
 
-    <div data-controller="form-single-or-several-options">
-        <label class="label">Uno o varios ingresos</label>
-        <div class="control">
-            <label class="radio">
-                <input type="radio"
-                       name="tipo_ingresos_egresos"
-                       value="single"
-                       data-form-single-or-several-options-target="radio"
-                       data-action="change->form-single-or-several-options#changed"
-                       <%= "checked" if tipo_ingresos_egresos == "single" %> />
-                Fecha pérdida libertad y traslado
-            </label>
-        </div>
-        <div class="control mb-2">
-            <label class="radio">
-                <input type="radio"
-                       name="tipo_ingresos_egresos"
-                       value="several"
-                       data-form-single-or-several-options-target="radio"
-                       data-action="change->form-single-or-several-options#changed"
-                       <%= "checked" if tipo_ingresos_egresos == "several" %> />
-                Varios ingresos y egresos
-            </label>
-        </div>
+        <div data-controller="form-single-or-several-options">
+            <div role="group" aria-labelledby="ingresos-egresos-label">
+                <p class="label" id="ingresos-egresos-label">¿Cómo quieres registrar los ingresos?</p>
+                <div class="control">
+                    <label class="radio">
+                        <input type="radio"
+                               name="tipo_ingresos_egresos"
+                               value="single"
+                               data-form-single-or-several-options-target="radio"
+                               data-action="change->form-single-or-several-options#changed"
+                               <%= "checked" if tipo_ingresos_egresos == "single" %> />
+                        Una fecha de pérdida de libertad
+                    </label>
+                </div>
+                <div class="control mb-2">
+                    <label class="radio">
+                        <input type="radio"
+                               name="tipo_ingresos_egresos"
+                               value="several"
+                               data-form-single-or-several-options-target="radio"
+                               data-action="change->form-single-or-several-options#changed"
+                               <%= "checked" if tipo_ingresos_egresos == "several" %> />
+                        Varios ingresos y egresos
+                    </label>
+                </div>
+            </div>
 
-        <div data-form-single-or-several-options-target="singleOptions">
-            <%= f.input :fecha_perdida_libertad, as: :date, html5: true, label: "Fecha pérdida libertad" %>
-            <%= f.input :fecha_traslado, as: :date, html5: true %>
-            <%= f.input :ubicacion_traslado, label: "Ubicación traslado" %>
-        </div>
+            <div data-form-single-or-several-options-target="singleOptions">
+                <%= f.input :fecha_perdida_libertad, as: :date, html5: true, label: "Fecha de pérdida de libertad" %>
+                <%= f.input :fecha_traslado, as: :date, html5: true, label: "Fecha de traslado" %>
+                <%= f.input :ubicacion_traslado, label: "Ubicación al momento del traslado" %>
+            </div>
 
-        <div data-form-single-or-several-options-target="severalOptions">
-            <%= f.input :fechas_ingresos_y_egresos, input_html: { class: "textarea" }, label: "Fechas ingresos y egresos" %>
+            <div data-form-single-or-several-options-target="severalOptions">
+                <%= f.input :fechas_ingresos_y_egresos,
+                            input_html: { class: "textarea" },
+                            label: "Ingresos y egresos (uno por línea)",
+                            hint: "Escribe cada movimiento como etiqueta: fecha. Ejemplo: Ingreso: 02/01/2020." %>
+            </div>
         </div>
-    </div>
     </section>
 
     <section class="box report-form-section">
         <p class="heading">Evaluación</p>
         <h2 class="title is-5">Delitos, sentencias y períodos</h2>
-    <%= f.input :delitos, input_html: { class: "textarea" } %>
-    <%= f.input :sentencias, input_html: { class: "textarea" } %>
-    <%= f.input :acumulacion_penas, input_html: { class: "textarea" }, label: "Acumulación de penas" %>
-    <%= f.input :semestres_porcentuales, input_html: { class: "textarea" } %>
-    <%= f.input :periodos_detalle, input_html: { class: "textarea" } %>
+        <p class="mb-4">Completa primero los datos legales y después el detalle que corresponda al cálculo elegido.</p>
 
-    <%= f.input :primer_semestre_index, label: "Índice para primer semestre (sobreescribir)" %>
-    <%= f.input :primer_semestre_porcentaje, label: "Porcentaje de primer semestre (sobreescribir)" %>
+        <h3 class="title is-6">Datos legales</h3>
+        <%= f.input :delitos,
+                    input_html: { class: "textarea" },
+                    hint: "Escribe un delito por línea." %>
+        <%= f.input :sentencias,
+                    input_html: { class: "textarea" },
+                    hint: "Escribe una sentencia por línea." %>
+        <%= f.input :acumulacion_penas,
+                    input_html: { class: "textarea" },
+                    label: "Acumulación de penas" %>
+
+        <h3 class="title is-6 mt-5">Detalle de períodos</h3>
+        <%= f.input :semestres_porcentuales,
+                    input_html: { class: "textarea" },
+                    label: "Porcentaje objetivo por semestre (formato semestral)",
+                    hint: "Escribe un porcentaje por línea, en el mismo orden que los semestres." %>
+        <%= f.input :periodos_detalle,
+                    input_html: { class: "textarea" },
+                    label: "Fechas y porcentajes de los períodos",
+                    hint: "En formato porcentual, escribe inicio y fin por línea, separados por tabulación. En formato semestral, escribe inicio, fin, días y porcentaje por línea; separa cada semestre con una línea en blanco." %>
+        <%= f.input :primer_semestre_index,
+                    label: "Número del semestre inicial (formato semestral, opcional)" %>
+        <%= f.input :primer_semestre_porcentaje,
+                    label: "Porcentaje inicial (formato semestral, opcional)" %>
     </section>
 
     <section class="box report-form-section">
         <p class="heading">Vinculación</p>
         <h2 class="title is-5">Personas asociadas</h2>
+        <p class="mb-4">Vincula las personas presentes o históricas relacionadas con esta ficha.</p>
 
-    <div class="mb-2">
-        <%= f.label :people_ids, "PPLs presentes asociados", class: "label" %>
-        <div class="">
-            <select multiple data-controller="select-assign-people-ids" name="person_ejes_resumen[people_ids][]">
-                <% if f.object.people_ids.present? %>
-                    <% f.object.people.each do |person| %>
-                        <option selected value="<%= person.id %>">
-                            <%= person.nombres %>
-                        </option>
+        <div class="mb-2">
+            <%= f.label :people_ids, "Personas presentes (PPL)", class: "label" %>
+            <div>
+                <select multiple data-controller="select-assign-people-ids" name="person_ejes_resumen[people_ids][]">
+                    <% if f.object.people_ids.present? %>
+                        <% f.object.people.each do |person| %>
+                            <option selected value="<%= person.id %>">
+                                <%= person.nombres %>
+                            </option>
+                        <% end %>
                     <% end %>
-                <% end %>
-            </select>
+                </select>
+            </div>
         </div>
-    </div>
 
-    <div class="mb-2">
-        <%= f.label :legacy_people_ids, "PPLs históricos asociados", class: "label" %>
-        <div class="">
-            <select multiple data-controller="select-assign-legacy-people-ids" name="person_ejes_resumen[legacy_people_ids][]">
-                <% if f.object.legacy_people_ids.present? %>
-                    <% f.object.legacy_people.each do |legacy_person| %>
-                        <option selected value="<%= legacy_person.id %>">
-                            <%= legacy_person.nombres %>  - (uuid <%= legacy_person.id %>)
-                        </option>
+        <div class="mb-2">
+            <%= f.label :legacy_people_ids, "Personas históricas asociadas (PPL)", class: "label" %>
+            <div>
+                <select multiple data-controller="select-assign-legacy-people-ids" name="person_ejes_resumen[legacy_people_ids][]">
+                    <% if f.object.legacy_people_ids.present? %>
+                        <% f.object.legacy_people.each do |legacy_person| %>
+                            <option selected value="<%= legacy_person.id %>">
+                                <%= legacy_person.nombres %> - (uuid <%= legacy_person.id %>)
+                            </option>
+                        <% end %>
                     <% end %>
-                <% end %>
-            </select>
+                </select>
+            </div>
         </div>
-    </div>
-
     </section>
     <div class="report-form-submit">
         <%= f.submit "Guardar ficha", class: "button is-link is-medium" %>
