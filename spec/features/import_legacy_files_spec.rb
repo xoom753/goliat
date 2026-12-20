@@ -43,6 +43,19 @@ RSpec.describe "Import legacy files", type: :feature do
     expect(page).to have_link("Por importar")
   end
 
+  it "filters files with attachments and allows removing them regardless of status" do
+    attached_file = create_import_file(filename: "failed.xlsx", year: 2024, status: :errored)
+    attached_file.file.attach(io: StringIO.new("spreadsheet"), filename: "failed.xlsx")
+    create_import_file(filename: "no_attachment.xlsx", year: 2024, status: :imported)
+
+    visit import_legacy_files_path(status: "con_archivo")
+
+    expect(page).to have_content("failed.xlsx")
+    expect(page).not_to have_content("no_attachment.xlsx")
+    expect(page).to have_link("Remove file", href: remove_file_import_legacy_files_path(id: attached_file.id))
+    expect(page).to have_link("Con archivo")
+  end
+
   it "shows the parser form and configured options for an assigned course parser" do
     parser = LegacyCourseFileParser.create!(parser_name: "Course parser", skip_rows: 1, nombres_col: 0, file_format: "xlsx")
     import_file = create_import_file(filename: "courses.xlsx", year: 2024, parser: parser)
