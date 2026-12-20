@@ -12,11 +12,11 @@ RSpec.describe ImportListadoPabellonesTask do
 
   def stub_rows_on(target_sheet, *data_rows)
     allow(target_sheet).to receive(:each) do |&block|
-      (Array.new(5) { |index| [ "header #{index}" ] } + data_rows.map { |value| [ value ] }).each(&block)
+      data_rows.map { |value| [ value ] }.each(&block)
     end
   end
 
-  it "skips five header rows and imports people under mapped pavilion and cell labels" do
+  it "imports people under mapped pavilion and cell labels" do
     stub_rows(
       "PABELLON_A",
       "CELDA_A_001",
@@ -73,27 +73,45 @@ RSpec.describe ImportListadoPabellonesTask do
     expect(PersonPabellonUpdate.count).to eq(0)
   end
 
-  it "imports rows from every sheet except TOTAL and Cambio, ignoring case" do
+  it "ignores sheets listed in the configured ignore_sheets option, regardless of case" do
     included_sheet = double
     second_included_sheet = double
-    total_sheet = double
-    cambio_sheet = double
-    sheet_names = [ "Listado", "Anexo", "total", "CAMBIO" ]
+    ignored_sheets = Rails.application.config_for(:pabellones_list)[:ignore_sheets]
+    excluded_sheet_names = ignored_sheets.map(&:swapcase)
+    excluded_sheets = excluded_sheet_names.map { double }
+    sheet_names = [ "Listado", "Anexo", *excluded_sheet_names ]
     sheets_by_name = {
       "Listado" => included_sheet,
-      "Anexo" => second_included_sheet,
-      "total" => total_sheet,
-      "CAMBIO" => cambio_sheet
+      "Anexo" => second_included_sheet
     }
+    sheets_by_name.merge!(excluded_sheet_names.zip(excluded_sheets).to_h)
     workbook = double(sheets: sheet_names)
     allow(workbook).to receive(:sheet) { |name| sheets_by_name.fetch(name) }
     stub_rows_on(included_sheet, "PABELLON_A", "CELDA_A_001", "CASEY EXAMPLE")
     stub_rows_on(second_included_sheet, "PABELLON_B", "CELDA_B_002", "JAMIE EXAMPLE")
-    stub_rows_on(total_sheet, "PABELLON_A", "CELDA_A_003", "TOTAL SHEET PERSON")
-    stub_rows_on(cambio_sheet, "PABELLON_B", "CELDA_B_004", "CAMBIO SHEET PERSON")
+    excluded_sheets.each_with_index do |sheet, index|
+      stub_rows_on(sheet, "PABELLON_A", "CELDA_A_00#{index + 3}", "IGNORED SHEET PERSON")
+    end
 
     expect { described_class.new(workbook).import! }.to output(/A.*001.*B.*002/m).to_stdout
 
     expect(PersonPabellonUpdate.order(:id).map(&:nombres)).to eq([ "CASEY EXAMPLE", "JAMIE EXAMPLE" ])
+  end
+
+  it "ignores person rows that appear before any pavilion or celda" do
+    stub_rows(
+      "ORPHAN PERSON",
+      "PABELLON_A",
+      "CELDA_A_001",
+      "CASEY EXAMPLE"
+    )
+
+    expect { task.import! }.to output(/ignoring: ORPHAN PERSON.*A\n    001/m).to_stdout
+    expect(PersonPabellonUpdate.count).to eq(1)
+    expect(PersonPabellonUpdate.last).to have_attributes(
+      nombres: "CASEY EXAMPLE",
+      celda: "001",
+      pabellon: "A"
+    )
   end
 end

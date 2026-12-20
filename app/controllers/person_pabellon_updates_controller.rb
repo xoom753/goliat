@@ -27,4 +27,10 @@ class PersonPabellonUpdatesController < ApplicationController
 
         redirect_to person_pabellon_updates_path, notice: "Las actualizaciones se están procesando en segundo plano."
     end
+
+    def process_undefined
+        UpdatePeopleUndefinedJob.perform_later
+
+        redirect_to person_pabellon_updates_path, notice: "Se están procesando en segundo plano."
+    end
 end

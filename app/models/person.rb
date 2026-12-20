@@ -5,7 +5,9 @@ class Person < ApplicationRecord
         indefinido: 2,
         regimen_semiabierto: 3,
         traslado_hacia_otro_cpl: 4,
-        fallecimiento_por_violencia_intracarcelaria: 5
+        fallecimiento_por_violencia_intracarcelaria: 5,
+        fallecimiento_por_muerte_natural: 6,
+        prelibertad: 7
     }
     has_one :person_studentable
     has_many :person_activities

@@ -17,15 +17,11 @@ class ImportListadoPabellonesTask
     private
 
     def import_sheet!(sheet)
-        skip_headers = 0
-        current_row_n = 0
         current_pabellon = nil
         current_celda = nil
         sheet.each do |row|
             val = row[0]
-            if current_row_n < skip_headers
-            # skip header
-            elsif row_is_pabellon?(val)
+            if row_is_pabellon?(val)
                 current_pabellon = get_pabellon(val)
                 puts current_pabellon.titleize
             elsif row_is_celda?(val)
@@ -34,18 +30,17 @@ class ImportListadoPabellonesTask
             elsif val.present? && val != "Total general"
                 persist!(val:, current_celda:, current_pabellon:)
             end
-            current_row_n += 1
         end
     end
 
     def excluded_sheet?(sheet_name)
-        pabellones_list_config[:ignore_sheets].any? do |sheet_name|
-            sheet_name.casecmp?(sheet_name)
+        pabellones_list_config[:ignore_sheets].any? do |ignored_sheet_name|
+            ignored_sheet_name.casecmp?(sheet_name)
         end
     end
 
     def persist!(val:, current_celda:, current_pabellon:)
-        if current_pabellon.nil?
+        if current_pabellon.blank? || current_celda.blank?
             puts "ignoring: #{val}"
         else
             PersonPabellonUpdate.create!(

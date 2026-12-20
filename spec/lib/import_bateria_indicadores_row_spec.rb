@@ -97,4 +97,71 @@ RSpec.describe ImportBateriaIndicadoresTask::BateriaIndicadoresRow do
     expect(person.origin_person_legal_processes.first.infraccion).to eq("Hurto")
     expect(person.origin_person_legal_penalties.count).to eq(1)
   end
+
+  it "matches by DNI and updates the person's name" do
+    set_valid_person_fields
+    expect(import_row.import!).to be(true)
+    set_cell("PRIMER NOMBRE PPL", "ELENA")
+
+    expect(import_row.import!).to be(true)
+
+    person = OriginPerson.find_by!(dni: "1234567890")
+    expect(OriginPerson.count).to eq(1)
+    expect(person.fullname).to eq("PEREZ LOPEZ ELENA MARIA")
+  end
+
+  it "does not match by fullname when the DNI differs" do
+    OriginPerson.create!(
+      fullname: "PEREZ LOPEZ ANA MARIA",
+      father_lastname: "PEREZ",
+      mother_lastname: "LOPEZ",
+      first_name: "ANA",
+      middle_name: "MARIA",
+      dni: "0987654321"
+    )
+    set_valid_person_fields
+
+    expect(import_row.import!).to be(true)
+
+    expect(OriginPerson.count).to eq(2)
+    expect(OriginPerson.find_by!(dni: "0987654321").fullname).to eq("PEREZ LOPEZ ANA MARIA")
+    expect(OriginPerson.find_by!(dni: "1234567890").fullname).to eq("PEREZ LOPEZ ANA MARIA")
+  end
+
+  it "does not match by fullname when the row has no DNI" do
+    OriginPerson.create!(
+      fullname: "PEREZ LOPEZ ANA MARIA",
+      father_lastname: "PEREZ",
+      mother_lastname: "LOPEZ",
+      first_name: "ANA",
+      middle_name: "MARIA",
+      dni: "1234567890"
+    )
+    set_valid_person_fields
+    set_cell("NUMERO DE DOCUMENTO DE IDENTIDAD", nil)
+
+    expect(import_row.import!).to be(true)
+
+    expect(OriginPerson.count).to eq(2)
+    expect(OriginPerson.find_by!(dni: "1234567890").fullname).to eq("PEREZ LOPEZ ANA MARIA")
+    expect(OriginPerson.where(dni: nil).sole.fullname).to eq("PEREZ LOPEZ ANA MARIA")
+  end
+
+  it "matches by fullname when both the row and existing person have no DNI" do
+    existing_person = OriginPerson.create!(
+      fullname: "PEREZ LOPEZ ANA MARIA",
+      father_lastname: "PEREZ",
+      mother_lastname: "LOPEZ",
+      first_name: "ANA",
+      middle_name: "MARIA",
+      dni: nil
+    )
+    set_valid_person_fields
+    set_cell("NUMERO DE DOCUMENTO DE IDENTIDAD", nil)
+
+    expect(import_row.import!).to be(true)
+
+    expect(OriginPerson.count).to eq(1)
+    expect(OriginPerson.sole.id).to eq(existing_person.id)
+  end
 end
