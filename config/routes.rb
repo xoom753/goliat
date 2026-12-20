@@ -106,6 +106,7 @@ Rails.application.routes.draw do
   resources :person_pabellon_updates, only: [ :index, :new, :create, :update ] do
     collection do
       post :process_updates
+      post :process_undefined
     end
   end
   resource :dashboard, only: [] do

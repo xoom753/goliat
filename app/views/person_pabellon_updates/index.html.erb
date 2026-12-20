@@ -6,6 +6,7 @@
 
 <div class="has-text-right">
     <%= link_to "Nuevas actualizaciones", new_person_pabellon_update_path, class: "button is-ghost", disabled: true %>
+    <%= link_to "Procesar indefinidos", process_undefined_person_pabellon_updates_path, class: "button is-ghost", data: { turbo_method: :post } %>
     <%= link_to "Procesar actualizaciones", process_updates_person_pabellon_updates_path, class: "button is-ghost", data: { turbo_method: :post } %>
 </div>
 
