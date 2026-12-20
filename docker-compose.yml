@@ -5,7 +5,7 @@ services:
     # build:
     #   context: .
     #   dockerfile: Dockerfile
-    image: xoom7533/goliat-prod:0.0.15
+    image: xoom7533/goliat-prod:0.0.16
     restart: always
     volumes:
       # - .:/app
@@ -34,11 +34,10 @@ services:
       start_period: 30s
 
   worker:
-    image: xoom7533/goliat-prod:0.0.15
+    image: xoom7533/goliat-prod:0.0.16
     restart: always
     volumes:
       - rails_storage:/rails/storage
-      - /home/goliat/config:/home/rails/goliat_config
     depends_on:
       webprod:
         condition: service_healthy
