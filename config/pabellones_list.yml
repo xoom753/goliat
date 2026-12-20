@@ -22,3 +22,6 @@ shared:
     "San José": "SAN_JOSE"
   specific_celdas:
     CELDA_HABIT_001: "Habitación Tercera Edad"
+  ignore_sheets:
+    - TOTAL
+    - Cambio
