@@ -97,4 +97,21 @@ RSpec.describe ImportListadoPabellonesTask do
 
     expect(PersonPabellonUpdate.order(:id).map(&:nombres)).to eq([ "CASEY EXAMPLE", "JAMIE EXAMPLE" ])
   end
+
+  it "ignores person rows that appear before any pavilion or celda" do
+    stub_rows(
+      "ORPHAN PERSON",
+      "PABELLON_A",
+      "CELDA_A_001",
+      "CASEY EXAMPLE"
+    )
+
+    expect { task.import! }.to output(/ignoring: ORPHAN PERSON.*A\n    001/m).to_stdout
+    expect(PersonPabellonUpdate.count).to eq(1)
+    expect(PersonPabellonUpdate.last).to have_attributes(
+      nombres: "CASEY EXAMPLE",
+      celda: "001",
+      pabellon: "A"
+    )
+  end
 end
