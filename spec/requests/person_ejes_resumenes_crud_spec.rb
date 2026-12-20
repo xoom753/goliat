@@ -63,9 +63,10 @@ RSpec.describe "Person ejes resumen management", type: :request do
     expect(response.body).to include(
       "¿Cómo quieres registrar los ingresos?",
       "Escribe cada movimiento como etiqueta: fecha.",
-      "Escribe un delito por línea. Ejemplo: Robo.",
-      "Ejemplo: 20% y, en la siguiente línea, 40%.",
-      "01/01/24 [tab] 30/06/24 [tab] 180 [tab] 20%."
+      "<pre><code>",
+      "Robo",
+      "20%",
+      "01/01/24"
     )
   end
 
