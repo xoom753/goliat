@@ -1,17 +1,27 @@
 class ImportListadoPabellonesTask
     def initialize(xlsx)
-        @sheet = xlsx.sheet(0)
-        @pabellones_list = Rails.application.config_for(:pabellones_list)[:pabellones_list].stringify_keys
-        @prefixes = Rails.application.config_for(:pabellones_list)[:prefixes].stringify_keys
-        @specific_celdas = Rails.application.config_for(:pabellones_list)[:specific_celdas].stringify_keys
+        @xlsx = xlsx
+        @pabellones_list = pabellones_list_config[:pabellones_list].stringify_keys
+        @prefixes = pabellones_list_config[:prefixes].stringify_keys
+        @specific_celdas = pabellones_list_config[:specific_celdas].stringify_keys
     end
 
     def import!
-        skip_headers = 5
+        @xlsx.sheets.each do |sheet_name|
+            next if excluded_sheet?(sheet_name)
+
+            import_sheet!(@xlsx.sheet(sheet_name))
+        end
+    end
+
+    private
+
+    def import_sheet!(sheet)
+        skip_headers = 0
         current_row_n = 0
         current_pabellon = nil
         current_celda = nil
-        @sheet.each do |row|
+        sheet.each do |row|
             val = row[0]
             if current_row_n < skip_headers
             # skip header
@@ -28,14 +38,22 @@ class ImportListadoPabellonesTask
         end
     end
 
-    private
+    def excluded_sheet?(sheet_name)
+        pabellones_list_config[:ignore_sheets].any? do |sheet_name|
+            sheet_name.casecmp?(sheet_name)
+        end
+    end
 
     def persist!(val:, current_celda:, current_pabellon:)
-        PersonPabellonUpdate.create!(
-            nombres_str: val,
-            celda: current_celda.titleize,
-            pabellon: current_pabellon.titleize
-        )
+        if current_pabellon.nil?
+            puts "ignoring: #{val}"
+        else
+            PersonPabellonUpdate.create!(
+                nombres_str: val,
+                celda: current_celda.titleize,
+                pabellon: current_pabellon.titleize
+            )
+        end
     end
 
     def row_is_pabellon?(val)
@@ -65,5 +83,9 @@ class ImportListadoPabellonesTask
         else
             val.sub("PABELLON_", "")
         end
+    end
+
+    def pabellones_list_config
+        Rails.application.config_for(:pabellones_list)
     end
 end

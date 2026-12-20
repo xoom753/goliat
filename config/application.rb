@@ -22,6 +22,8 @@ module Goliat
     # in config/environments, which are processed later.
     #
     config.time_zone = "Quito"
+    config.mission_control.jobs.base_controller_class = "MissionControlJobsAuthenticationController"
+    config.mission_control.jobs.http_basic_auth_enabled = false
     # config.eager_load_paths << Rails.root.join("extras")
     config.i18n.available_locales = [ :en, :es ]
   end

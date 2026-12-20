@@ -29,9 +29,14 @@ class PresentesPabellonesController < ApplicationController
     end
 
     def create
-        listado_params = params.expect(presentes_pabellones: :listado)
-        xlsx = Roo::Spreadsheet.open(listado_params[:listado].path, extension: :xlsx)
-        ImportListadoPabellonesTask.new(xlsx).import!
-        redirect_to person_pabellon_updates_path, notice: "Importado"
+        uploaded_file = params.expect(presentes_pabellones: :listado)[:listado]
+        uploaded_file.tempfile.rewind
+        blob = ActiveStorage::Blob.create_and_upload!(
+            io: uploaded_file.tempfile,
+            filename: uploaded_file.original_filename,
+            content_type: uploaded_file.content_type
+        )
+        ImportListadoPabellonesJob.perform_later(blob)
+        redirect_to person_pabellon_updates_path, notice: "Archivo recibido; se procesará en segundo plano."
     end
 end

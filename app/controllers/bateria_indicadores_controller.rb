@@ -5,13 +5,14 @@ class BateriaIndicadoresController < ApplicationController
     end
 
     def create
-        bateria_params = params.expect(bateria_indicadores: :bateria)
-        xlsx = Roo::Spreadsheet.open(
-            bateria_params[:bateria].path,
-            extension: :xlsx
+        uploaded_file = params.expect(bateria_indicadores: :bateria)[:bateria]
+        uploaded_file.tempfile.rewind
+        blob = ActiveStorage::Blob.create_and_upload!(
+            io: uploaded_file.tempfile,
+            filename: uploaded_file.original_filename,
+            content_type: uploaded_file.content_type
         )
-        import_task = ImportBateriaIndicadoresTask.new(xlsx)
-        import_task.import!
-        redirect_to origin_people_path, notice: "#{import_task.import_count} registros procesados"
+        ImportBateriaIndicadoresJob.perform_later(blob)
+        redirect_to origin_people_path, notice: "Batería recibida; se procesará en segundo plano."
     end
 end

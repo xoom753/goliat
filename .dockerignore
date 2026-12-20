@@ -54,3 +54,4 @@ coverage
 .yardoc
 doc
 .DS_Store
+local.env

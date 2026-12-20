@@ -23,8 +23,8 @@ class PersonPabellonUpdatesController < ApplicationController
     end
 
     def process_updates
-        updated_count = UpdatePeoplePabellonesTask.new.call
+        UpdatePeoplePabellonesJob.perform_later
 
-        redirect_to person_pabellon_updates_path, notice: "#{updated_count} registros actualizados"
+        redirect_to person_pabellon_updates_path, notice: "Las actualizaciones se están procesando en segundo plano."
     end
 end

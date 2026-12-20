@@ -31,24 +31,25 @@ en:
   simple_form:
     hints:
       person_ejes_resumen:
-        ubicacion: "Ej: Pabellón \"San José\""
-        delitos: "<pre>Ej:\ndelito 1\ndelito 2</pre>"
-        sentencias: "<pre>Ej:\nsentencia 1\nsentencia 2</pre>"
-        semestres_porcentuales: "<pre>Ej:\n20%\n40%\n60%</pre>"
-        primer_semestre_index: "<pre>Ej:\nPrimer semestre: dejar vacío;\nPara tercer semestre: 3</pre>"
-        primer_semestre_porcentaje: "<pre>Ej:\nPara comenzar en 23,33%\n</pre>"
-        periodos_detalle: "<pre>Ej:\n02/06/22	29/11/22	180	7,39%\n\
+        ubicacion_traslado: "Ej: <code>CPL \"Cañar\"</code> cuando la PPL ha sido trasladada"
+        ubicacion: "Ej: <code>Pabellón \"San José\"</code>"
+        delitos: "Escribe un delito por línea. Ejemplo:\n<pre><code>Robo\nHurto</code></pre>"
+        sentencias: "Escribe una sentencia por línea. Ejemplo:\n<pre><code>Sentencia A\nSentencia B</code></pre>"
+        semestres_porcentuales: "Escribe un porcentaje por línea, en el mismo orden que los semestres. Ejemplo:\n<pre><code>20%\n40%\n60%</code></pre>"
+        primer_semestre_index: "Si comienza en el primer semestre, deja el campo vacío. Si comienza en el tercer semestre, escribe <code>3</code>."
+        primer_semestre_porcentaje: "Para comenzar en 23,33%, escribe <code>23,33%</code>."
+        periodos_detalle: "Formato porcentual: escribe fecha de inicio y fin por línea, separados por tabulación. Formato semestral: escribe inicio, fin, días y porcentaje por línea; separa cada semestre con una línea en blanco.\nEjemplos:\nPorcentual:\n<pre><code>01/01/24	30/06/24\n01/07/24	31/12/24</code></pre>\nSemestral:\n<pre><code>02/06/22	29/11/22	180	7,39%\n\
 30/11/22	29/05/23	180	14,77%\n\
 30/05/23	02/10/23	125	20,00%\n\
 \n\
 03/10/23	31/03/24	180	27,29%\n\
 01/04/24	28/09/24	180	34,67%\n\
-29/09/24	31/01/25	123,6	40,00%</pre>"
-        fechas_ingresos_y_egresos: "<pre>Ej:\n\
+29/09/24	31/01/25	123,6	40,00%</code></pre>"
+        fechas_ingresos_y_egresos: "Escribe cada movimiento como etiqueta: fecha. Ejemplo:\n<pre><code>\
 Fecha de primer ingreso CPLL1: 21/10/2010\n\
 Fecha de traslado CPLL1: 12/07/2018\n\
 Fecha de egreso por beneficio CPLL1: 07/02/2022\
-</pre>"
+</code></pre>"
   person:
     pabellones:
       San Jose: "San José"

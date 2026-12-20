@@ -9,8 +9,11 @@ class ImportLegacyFilesController < ApplicationController
         if params[:year].present?
             scope = scope.where(year: params[:year])
         end
-        if params[:status] == "por_importar"
+        case params[:status]
+        when "por_importar"
             scope = scope.por_importar
+        when "con_archivo"
+            scope = scope.con_archivo
         end
         @legacy_import_files =
             scope.page(params[:page])

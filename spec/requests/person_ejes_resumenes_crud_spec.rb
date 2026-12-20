@@ -56,6 +56,20 @@ RSpec.describe "Person ejes resumen management", type: :request do
     expect(response.body).to include("CASEY EXAMPLE", "1234567890", "A-1")
   end
 
+  it "explains how to enter legal and period data" do
+    get new_person_ejes_resumen_path
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(
+      "¿Cómo quieres registrar los ingresos?",
+      "Escribe cada movimiento como etiqueta: fecha.",
+      "<pre><code>",
+      "Robo",
+      "20%",
+      "01/01/24"
+    )
+  end
+
   it "renders the edit form for an existing summary" do
     summary = PersonEjesResumen.create!(attributes)
 
