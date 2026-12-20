@@ -67,6 +67,25 @@ pg_restore --dbname="postgres://postgres:password@db/goliat_production" backup.d
 docker compose -f docker-compose.yml up -d --build
 ```
 
+## run background jobs
+
+Production jobs use Rails Active Job with Solid Queue, backed by the `goliat_prod_queue` PostgreSQL database. Docker Compose runs the worker separately from the web server using the same production image. The worker starts after the web service is healthy; the web entrypoint prepares the databases before it becomes healthy.
+
+Start or update the app and worker together:
+
+```
+docker compose up -d
+```
+
+By default, each worker container runs one Solid Queue process. Set `JOB_CONCURRENCY` in the environment to increase the process count, or run more worker containers:
+
+```
+JOB_CONCURRENCY=2 docker compose up -d
+docker compose up -d --scale worker=2
+```
+
+Concurrency applies per worker container. Scale gradually and keep database capacity in mind. Check worker output with `docker compose logs -f worker`. Jobs should tolerate retries and avoid duplicating side effects when retried.
+
 ## build docker images
 
 ### base

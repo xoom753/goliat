@@ -33,6 +33,23 @@ services:
       retries: 5
       start_period: 30s
 
+  worker:
+    image: xoom7533/goliat-prod:0.0.15
+    restart: always
+    volumes:
+      - rails_storage:/rails/storage
+      - /home/goliat/config:/home/rails/goliat_config
+    depends_on:
+      webprod:
+        condition: service_healthy
+    working_dir: /rails
+    command: ["./bin/jobs"]
+    environment:
+      RAILS_ENV: production
+      RAILS_LOG_TO_STDOUT: "true"
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      JOB_CONCURRENCY: ${JOB_CONCURRENCY:-1}
+
   db:
     image: postgres:14
     restart: always
