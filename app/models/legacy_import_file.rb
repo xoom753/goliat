@@ -16,6 +16,9 @@ class LegacyImportFile < ApplicationRecord
   scope :por_importar, -> {
     where(status: :uploaded)
   }
+  scope :con_archivo, -> {
+    joins(:file_attachment).includes(file_attachment: :blob)
+  }
   scope :sorted_by_date, -> {
     order(
       year: :desc,

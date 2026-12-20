@@ -29,6 +29,13 @@
                         class: "is-active"
             %>
         </li>
+        <li class="<%= "is-active" if params[:status] == "con_archivo" %>">
+            <%=
+                link_to "Con archivo",
+                        import_legacy_files_path(filter_params.merge(status: "con_archivo")),
+                        class: "is-active"
+            %>
+        </li>
     </ul>
 </div>
 
@@ -149,7 +156,7 @@
                         <% end %>
                     </div>
                     <div>
-                        <% if legacy_import_file.status == "imported" %>
+                        <% if legacy_import_file.file.attached? %>
                             <%=
                                 link_to "Remove file",
                                         remove_file_import_legacy_files_path(id: legacy_import_file.id),

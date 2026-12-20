@@ -22,7 +22,7 @@ RSpec.describe "Basic controller endpoints", type: :request do
   end
 
   describe "POST /bateria_indicadores" do
-    it "opens the uploaded workbook, imports it, and redirects to legal information" do
+    it "stores the uploaded workbook and enqueues it for background processing" do
       Tempfile.create([ "bateria", ".xlsx" ]) do |file|
         file.write("spreadsheet contents")
         file.flush
@@ -31,16 +31,19 @@ RSpec.describe "Basic controller endpoints", type: :request do
           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
           original_filename: "bateria.xlsx"
         )
-        workbook = double("workbook")
-        importer = instance_double(ImportBateriaIndicadoresTask, import!: nil, import_count: 2)
+        blob = instance_double(ActiveStorage::Blob)
 
-        expect(Roo::Spreadsheet).to receive(:open).with(a_string_matching(/\.xlsx\z/), extension: :xlsx).and_return(workbook)
-        expect(ImportBateriaIndicadoresTask).to receive(:new).with(workbook).and_return(importer)
+        expect(ActiveStorage::Blob).to receive(:create_and_upload!).with(hash_including(
+          io: an_instance_of(Tempfile),
+          filename: "bateria.xlsx",
+          content_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        )).and_return(blob)
+        expect(ImportBateriaIndicadoresJob).to receive(:perform_later).with(blob)
 
         post bateria_indicadores_path, params: { bateria_indicadores: { bateria: upload } }
 
         expect(response).to redirect_to(origin_people_path)
-        expect(flash[:notice]).to eq("2 registros procesados")
+        expect(flash[:notice]).to eq("Batería recibida; se procesará en segundo plano.")
       end
     end
   end

@@ -15,6 +15,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "dashboards#hello"
+  mount MissionControl::Jobs::Engine, at: "/jobs"
   resource :import_legacy_files, only: [ :show, :create ] do
     member do
       get :parse
