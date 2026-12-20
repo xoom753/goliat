@@ -71,6 +71,8 @@ docker compose -f docker-compose.yml up -d --build
 
 Production jobs use Rails Active Job with Solid Queue, backed by the `goliat_prod_queue` PostgreSQL database. Docker Compose runs the worker separately from the web server using the same production image. The worker starts after the web service is healthy; the web entrypoint prepares the databases before it becomes healthy.
 
+Mission Control Jobs is available at `/jobs` for viewing queues, workers, and failed jobs, and retrying or discarding failures. Access requires a signed-in user.
+
 Start or update the app and worker together:
 
 ```
