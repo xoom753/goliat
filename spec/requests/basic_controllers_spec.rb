@@ -1,6 +1,12 @@
 require "rails_helper"
 
 RSpec.describe "Basic controller endpoints", type: :request do
+  it "redirects an unauthenticated user to sign in", unauthenticated: true do
+    get import_errors_path
+
+    expect(response).to redirect_to(new_user_session_path)
+  end
+
   describe "GET /import_errors" do
     it "renders the import errors page" do
       get import_errors_path

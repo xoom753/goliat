@@ -18,8 +18,8 @@ RSpec.describe Person, type: :model do
 
   describe ".from_pabellones" do
     it "returns people whose pavilion contains the requested string" do
-      matching = described_class.create!(nombres: "Matching", pabellon: "CELDA_A_12")
-      described_class.create!(nombres: "Other", pabellon: "CELDA_B_3")
+      matching = create_test_person(nombres: "Matching", pabellon: "CELDA_A_12")
+      create_test_person(nombres: "Other", pabellon: "CELDA_B_3")
 
       expect(described_class.from_pabellones("CELDA_A")).to contain_exactly(matching)
     end

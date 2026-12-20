@@ -16,12 +16,13 @@ class ImportLegacyPeopleActivitiesController < ApplicationController
             :activity_detail_str
         ])
         activities = []
-        nombres_strs = parameters[:people].split("\n").uniq
-        nombres_strs.each_with_index do |person, index|
+        nombres_strs = parameters[:people].split("\n").each_with_index.filter_map do |person, index|
             next if person.blank?
-            nombres_str = person.strip.titleize.split(" ").join(" ")
+            [ person.strip.titleize.split(" ").join(" "), index + 1 ]
+        end.uniq { |nombres_str, _row_number| nombres_str }
+        nombres_strs.each do |nombres_str, row_number|
             activities << LegacyPersonActivity.new(
-                row_number: index + 1,
+                row_number: row_number,
                 duracion: parameters[:duracion],
                 end_date: parameters[:end_date],
                 start_date: parameters[:start_date],

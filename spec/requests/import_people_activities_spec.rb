@@ -3,9 +3,9 @@ require "json"
 
 RSpec.describe "Import people activities", type: :request do
   describe "POST /import_people_activities" do
-    let(:person) { Person.create!(nombres: "Jane Doe", dni: "111") }
-    let(:activity_group) { ActivityGroup.create!(nombre: "Cultural") }
-    let(:activity) { Activity.create!(nombre: "Tejido", activity_group: activity_group) }
+    let(:person) { create_test_person(nombres: "Jane Doe", dni: "111") }
+    let(:activity_group) { create_test_activity_group(name: "Cultural") }
+    let(:activity) { create_test_activity(name: "Tejido", activity_group: activity_group) }
     let(:date) { { month: "3", year: "2024" } }
 
     it "imports matching people and maps cargo labels to enums" do
