@@ -54,6 +54,7 @@ gem "lograge"
 gem "spreadsheet"
 gem "docx"
 gem "ahoy_matey"
+gem "ostruct"
 
 group :assets do
   gem "jsminc"
