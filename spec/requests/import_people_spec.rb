@@ -16,5 +16,18 @@ RSpec.describe "Import people", type: :request do
         [ "B-2", "Alex Rivera", "222" ]
       ])
     end
+
+    it "trims blank lines and DNI whitespace" do
+      expect do
+        post import_people_path, params: {
+          people: "\n A-1 \t Jane Doe \t 111 \n"
+        }
+      end.to change(Person, :count).by(1)
+
+      expect(Person.last.dni).to eq("111")
+      expect(Person.last.pabellon).to eq("A-1")
+      expect(Person.last.nombres).to eq("Jane Doe")
+      expect(flash[:notice]).to eq("Imported 1 person!")
+    end
   end
 end

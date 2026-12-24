@@ -35,4 +35,14 @@ RSpec.describe PersonActivity, type: :model do
       "cuentapropia" => 5
     )
   end
+
+  it "rejects duplicate identity rows" do
+    person = create_test_person
+    coursable = ExtraActivity.create!(nombre: "Course")
+    described_class.create!(person: person, coursable: coursable, mes: 3, anio: 2024, cargo: :estudiante)
+    duplicate = described_class.new(person: person, coursable: coursable, mes: 3, anio: 2024, cargo: :estudiante)
+
+    expect(duplicate).not_to be_valid
+    expect(duplicate.errors[:person_id]).to be_present
+  end
 end

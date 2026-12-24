@@ -2,6 +2,11 @@ class PersonActivity < ApplicationRecord
   belongs_to :person
   belongs_to :coursable, polymorphic: true
 
+  validates :person_id,
+            uniqueness: {
+              scope: [ :coursable_type, :coursable_id, :mes, :anio, :cargo ]
+            }
+
   scope :oldest_first, -> { order(anio: :asc, mes: :asc) }
   scope :sorted, -> {
     includes(:person).order(

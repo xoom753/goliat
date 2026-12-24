@@ -338,6 +338,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_120000) do
     t.index ["anio", "mes"], name: "index_person_activities_on_anio_and_mes"
     t.index ["coursable_id"], name: "idx_16546_index_person_activities_on_coursable_id"
     t.index ["coursable_type", "coursable_id"], name: "idx_16546_index_person_activities_on_coursable_type_and_coursab"
+    t.index ["person_id", "coursable_type", "coursable_id", "mes", "anio", "cargo"], name: "index_person_activities_on_unique_import_identity", unique: true
     t.index ["person_id"], name: "idx_16546_index_person_activities_on_person_id"
   end
 

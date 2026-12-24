@@ -28,20 +28,20 @@ class LegacyFileParseService
         end
         activities
     rescue Roo::HeaderRowNotFoundError => e
-        puts "\n\n=== ERR:\n\n"
-        puts e.inspect
+        Rails.logger.warn("Legacy spreadsheet headers not found: #{e.class}: #{e.message}")
         []
     end
 
     # Saves parsed records and updates the import file's status and record count.
     # @return [void]
     def import_records!
-        records.each do |record|
+        parsed_records = records
+        parsed_records.each do |record|
             record.save!
         end
         @legacy_import_file.update!(
             status: :imported,
-            records_count: records.count,
+            records_count: parsed_records.count,
             records_list: nil # records.map(&:id).join(",")
         )
     end

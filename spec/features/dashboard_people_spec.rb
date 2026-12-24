@@ -1,8 +1,8 @@
 require "rails_helper"
 
 RSpec.describe "Dashboard people", type: :feature do
-  let!(:cultural_group) { ActivityGroup.create!(nombre: "Eje Cultural") }
-  let!(:sports_group) { ActivityGroup.create!(nombre: "Sports") }
+  let!(:cultural_group) { create_test_activity_group(name: "Eje Cultural") }
+  let!(:sports_group) { create_test_activity_group(name: "Sports") }
   let!(:painting) { Activity.create!(nombre: "Painting", activity_group: cultural_group) }
   let!(:music) { Activity.create!(nombre: "Music", activity_group: cultural_group) }
   let!(:football) { Activity.create!(nombre: "Football", activity_group: sports_group) }
