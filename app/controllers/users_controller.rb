@@ -1,5 +1,6 @@
 class UsersController < ApplicationController
   before_action :authenticate_user!
+  before_action :require_superadmin
   before_action :set_user, only: [ :edit, :update, :destroy ]
 
   def index
@@ -52,10 +53,10 @@ class UsersController < ApplicationController
   end
 
   def create_user_params
-    params.require(:user).permit(:username, :password, :password_confirmation)
+    params.require(:user).permit(:username, :password, :password_confirmation, :superadmin)
   end
 
   def update_user_params
-    params.require(:user).permit(:password, :password_confirmation)
+    params.require(:user).permit(:password, :password_confirmation, :superadmin)
   end
 end

@@ -14,6 +14,31 @@ RSpec.describe "User management", type: :request do
     expect(response.body).to include("manager", "staff", edit_user_path(target))
   end
 
+  it "shows the superadmin tag for superadmin users" do
+    target = User.create!(username: "boss", password: "boss-password", superadmin: true)
+
+    get users_path
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Superadmin")
+
+    get edit_user_path(target)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("checked")
+  end
+
+  it "renders the superadmin option on the new and edit forms" do
+    target = User.create!(username: "staff", password: "staff-password")
+
+    get new_user_path
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Superadmin")
+
+    get edit_user_path(target)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Superadmin")
+  end
+
   it "creates a user with a username and password" do
     expect do
       post users_path, params: { user: { username: "new-staff", password: "initial-password" } }
@@ -24,6 +49,25 @@ RSpec.describe "User management", type: :request do
     expect(response).to redirect_to(users_path)
   end
 
+  it "creates a superadmin when superadmin is submitted" do
+    expect do
+      post users_path, params: { user: { username: "boss", password: "boss-password", password_confirmation: "boss-password", superadmin: "1" } }
+    end.to change(User, :count).by(1)
+
+    created = User.find_by!(username: "boss")
+    expect(created.superadmin).to be(true)
+    expect(created.superadmin?).to be(true)
+  end
+
+  it "defaults new users to not being superadmin" do
+    expect do
+      post users_path, params: { user: { username: "plain-staff", password: "initial-password", password_confirmation: "initial-password" } }
+    end.to change(User, :count).by(1)
+
+    created = User.find_by!(username: "plain-staff")
+    expect(created.superadmin).to be(false)
+  end
+
   it "updates only the password and ignores a submitted username" do
     target = User.create!(username: "staff", password: "old-password")
 
@@ -32,6 +76,14 @@ RSpec.describe "User management", type: :request do
     expect(target.reload.username).to eq("staff")
     expect(target.valid_password?("new-password")).to be(true)
     expect(response).to redirect_to(users_path)
+  end
+
+  it "updates the superadmin flag" do
+    target = User.create!(username: "staff", password: "old-password")
+
+    patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", superadmin: "1" } }
+
+    expect(target.reload.superadmin).to be(true)
   end
 
   it "does not delete the currently signed-in user" do

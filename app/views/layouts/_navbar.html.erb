@@ -52,7 +52,9 @@
                 </div>
 
                 <%= link_to "Información jurídica", origin_people_path, class: "navbar-item" %>
-                <%= link_to "DB", databases_path, class: "navbar-item" %>
+                <% if current_user.superadmin? %>
+                    <%= link_to "DB", databases_path, class: "navbar-item" %>
+                <% end %>
 
                 <div class="navbar-item has-dropdown is-hoverable">
                     <a class="navbar-link">
@@ -61,10 +63,12 @@
 
                     <div class="navbar-dropdown is-right">
                         <%= link_to "Hola #{current_user.username}", root_path, class: "navbar-item" %>
-                        <%= link_to "Usuarios", users_path, class: "navbar-item" %>
-                        <%= link_to "Registros", user_logs_path, class: "navbar-item" %>
-                        <%= link_to "Visitas", user_visit_logs_path, class: "navbar-item" %>
-                        <%= link_to "Jobs", mission_control_jobs_path, class: "navbar-item" %>
+                        <% if current_user.superadmin? %>
+                            <%= link_to "Usuarios", users_path, class: "navbar-item" %>
+                            <%= link_to "Registros", user_logs_path, class: "navbar-item" %>
+                            <%= link_to "Visitas", user_visit_logs_path, class: "navbar-item" %>
+                            <%= link_to "Jobs", mission_control_jobs_path, class: "navbar-item" %>
+                        <% end %>
                         <%= link_to "Salir", destroy_user_session_path, class: "navbar-item", data: { turbo_method: :delete } %>
                     </div>
                 </div>

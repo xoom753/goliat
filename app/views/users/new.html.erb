@@ -29,6 +29,10 @@
         <%= form.label :password_confirmation, "Confirmar contraseña", class: "label" %>
         <div class="control"><%= form.password_field :password_confirmation, class: "input", autocomplete: "new-password", required: true %></div>
       </div>
+      <div class="field">
+        <%= form.label :superadmin, "Superadmin (opcional)", class: "label" %>
+        <div class="control"><%= form.check_box :superadmin, class: "checkbox" %></div>
+      </div>
       <div class="user-management-form-actions">
         <%= form.submit "Crear usuario", class: "button is-link is-medium" %>
       </div>

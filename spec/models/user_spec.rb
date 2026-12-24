@@ -25,4 +25,19 @@ RSpec.describe User, type: :model do
       expect(user.valid_password?("incorrect-password")).to be(false)
     end
   end
+
+  describe "superadmin" do
+    it "defaults to false" do
+      user = described_class.new(username: "operator", password: "secure-password")
+
+      expect(user.superadmin).to be(false)
+    end
+
+    it "can be set to true" do
+      user = described_class.create!(username: "operator", password: "secure-password", superadmin: true)
+
+      expect(user.reload.superadmin).to be(true)
+      expect(user.superadmin?).to be(true)
+    end
+  end
 end

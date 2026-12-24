@@ -27,4 +27,10 @@ class ApplicationController < ActionController::Base
   def permitted_clients
     @@permitted_clients ||= Rails.application.config_for(:clients)[:permitted_clients]
   end
+
+  def require_superadmin
+      unless current_user&.superadmin?
+          redirect_to root_path, alert: "Solo los superadmins pueden acceder a esta sección."
+      end
+  end
 end
