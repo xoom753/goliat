@@ -1,8 +1,19 @@
 require "rails_helper"
 
 RSpec.describe "Databases", type: :request do
+  it "blocks database access for regular users" do
+    regular_user = User.create!(username: "regular-db-user", password: "regular-password")
+    sign_out :user
+    sign_in regular_user, scope: :user
+
+    get databases_path
+
+    expect(response).to redirect_to(root_path)
+    expect(flash[:alert]).to include("administradores")
+  end
+
   describe "POST /databases" do
-    it "passes database and output path as separate pg_dump arguments" do
+    it "passes database and output path as separate pg_dump arguments", :superadmin do
       malicious_database_name = "db; touch /tmp/should-not-run"
       allow_any_instance_of(DatabasesController).to receive(:current_db).and_return(malicious_database_name)
 

@@ -38,6 +38,7 @@ RSpec.describe User, type: :model do
 
       expect(user.reload.superadmin).to be(true)
       expect(user.superadmin?).to be(true)
+      expect(user.admin?).to be(true)
     end
   end
 end

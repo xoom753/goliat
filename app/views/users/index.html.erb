@@ -15,7 +15,7 @@
       <article class="card user-management-card mb-3">
         <div class="card-content user-management-card__content">
           <div>
-            <h2 class="title is-5 mb-1"><%= user.username %><% if user.superadmin? %> <span class="tag is-warning is-light">Superadmin</span><% end %></h2>
+            <h2 class="title is-5 mb-1"><%= user.username %><% if user.admin? %> <span class="tag is-warning is-light">Administrador</span><% end %></h2>
             <p class="user-management-card__meta">
               <span>ID <%= user.id %></span>
               <% if user == current_user %><span class="tag is-info is-light">Tu usuario</span><% end %>

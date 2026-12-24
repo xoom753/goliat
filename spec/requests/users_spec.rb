@@ -13,7 +13,40 @@ RSpec.describe "User management", type: :request do
     get users_path
 
     expect(response).to redirect_to(root_path)
-    expect(flash[:alert]).to include("superadmins")
+    expect(flash[:alert]).to include("administradores")
+  end
+
+  it "blocks non-admins from creating, updating, or deleting users" do
+    sign_out admin_user
+    regular_user = User.create!(username: "regular-manager", password: "regular-password")
+    target = User.create!(username: "staff", password: "staff-password")
+    sign_in regular_user, scope: :user
+
+    expect do
+      post users_path, params: { user: { username: "created-by-regular", password: "initial-password" } }
+    end.not_to change(User, :count)
+    expect(response).to redirect_to(root_path)
+
+    patch user_path(target), params: { user: { password: "changed-by-regular" } }
+    expect(response).to redirect_to(root_path)
+    expect(target.reload.valid_password?("staff-password")).to be(true)
+
+    expect do
+      delete user_path(target)
+    end.not_to change(User, :count)
+    expect(response).to redirect_to(root_path)
+  end
+
+  it "blocks activity and visit logs for non-superadmins" do
+    sign_out admin_user
+    regular_user = User.create!(username: "regular-auditor", password: "regular-password", superadmin: false)
+    sign_in regular_user, scope: :user
+
+    get user_logs_path
+    expect(response).to redirect_to(root_path)
+
+    get user_visit_logs_path
+    expect(response).to redirect_to(root_path)
   end
 
   it "lists users" do
@@ -31,7 +64,7 @@ RSpec.describe "User management", type: :request do
     get users_path
 
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Superadmin")
+    expect(response.body).to include("Administrador")
 
     get edit_user_path(target)
     expect(response).to have_http_status(:ok)
@@ -43,11 +76,11 @@ RSpec.describe "User management", type: :request do
 
     get new_user_path
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Superadmin")
+    expect(response.body).to include("Administrador")
 
     get edit_user_path(target)
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Superadmin")
+    expect(response.body).to include("Administrador")
   end
 
   it "creates a user with a username and password" do
@@ -95,6 +128,14 @@ RSpec.describe "User management", type: :request do
     patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", superadmin: "1" } }
 
     expect(target.reload.superadmin).to be(true)
+  end
+
+  it "removes the superadmin flag" do
+    target = User.create!(username: "boss", password: "old-password", superadmin: true)
+
+    patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", superadmin: "0" } }
+
+    expect(target.reload.superadmin).to be(false)
   end
 
   it "does not delete the currently signed-in user" do
