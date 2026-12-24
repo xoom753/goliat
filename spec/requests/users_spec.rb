@@ -1,9 +1,20 @@
 require "rails_helper"
 
 RSpec.describe "User management", type: :request do
-  let(:admin_user) { User.create!(username: "manager", password: "manager-password") }
+  let(:admin_user) { User.create!(username: "manager", password: "manager-password", superadmin: true) }
 
-  before { sign_in admin_user }
+  before { sign_in admin_user, scope: :user }
+
+  it "blocks user management for non-superadmins" do
+    sign_out admin_user
+    regular_user = User.create!(username: "regular-user", password: "regular-password", superadmin: false)
+    sign_in regular_user, scope: :user
+
+    get users_path
+
+    expect(response).to redirect_to(root_path)
+    expect(flash[:alert]).to include("superadmins")
+  end
 
   it "lists users" do
     target = User.create!(username: "staff", password: "staff-password")
