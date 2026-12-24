@@ -20,7 +20,7 @@ RSpec.describe "Mission Control Jobs", type: :request do
     expect(flash[:alert]).to include("administradores")
   end
 
-  it "allows superadmins to access the job dashboard", :superadmin do
+  it "allows admins to access the job dashboard", :admin do
     get "/jobs"
 
     expect(response).to have_http_status(:ok)

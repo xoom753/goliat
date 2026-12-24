@@ -1,7 +1,7 @@
 require "rails_helper"
 
 RSpec.describe "Uncovered controller endpoints", type: :request do
-  describe "GET /databases", :superadmin do
+  describe "GET /databases", :admin do
     it "lists available dump files and database context" do
       allow(Dir).to receive(:[]).with("tmp/dbs/*").and_return([ "tmp/dbs/old.dump" ])
 
@@ -12,7 +12,7 @@ RSpec.describe "Uncovered controller endpoints", type: :request do
     end
   end
 
-  describe "POST /databases", :superadmin do
+  describe "POST /databases", :admin do
     it "sends a successful dump file as an inline download" do
       allow_any_instance_of(DatabasesController).to receive(:current_db).and_return("coverage_test")
       allow_any_instance_of(DatabasesController).to receive(:system) do |_controller, *arguments|
@@ -30,7 +30,7 @@ RSpec.describe "Uncovered controller endpoints", type: :request do
     end
   end
 
-  describe "POST /databases/clear_dumps", :superadmin do
+  describe "POST /databases/clear_dumps", :admin do
     it "deletes existing dump files and redirects to the listing" do
       dump_directory = Rails.root.join("tmp/dbs")
       FileUtils.mkdir_p(dump_directory)
@@ -46,7 +46,7 @@ RSpec.describe "Uncovered controller endpoints", type: :request do
     end
   end
 
-  describe "user activity logs", :superadmin do
+  describe "user activity logs", :admin do
     it "renders event logs with user associations" do
       user = User.create!(username: "activity-log-user", password: "test-password")
       visit = Ahoy::Visit.create!(visit_token: SecureRandom.uuid, user: user)

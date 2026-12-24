@@ -13,7 +13,7 @@ RSpec.describe "Databases", type: :request do
   end
 
   describe "POST /databases" do
-    it "passes database and output path as separate pg_dump arguments", :superadmin do
+    it "passes database and output path as separate pg_dump arguments", :admin do
       malicious_database_name = "db; touch /tmp/should-not-run"
       allow_any_instance_of(DatabasesController).to receive(:current_db).and_return(malicious_database_name)
 

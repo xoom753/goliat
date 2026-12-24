@@ -388,7 +388,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_120000) do
     t.datetime "last_sign_in_at"
     t.string "current_sign_in_ip"
     t.string "last_sign_in_ip"
-    t.boolean "superadmin", default: false, null: false
+    t.boolean "admin", default: false, null: false
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 

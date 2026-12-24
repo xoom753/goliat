@@ -1,7 +1,7 @@
 require "rails_helper"
 
 RSpec.describe "Admin navigation", type: :feature do
-  it "hides superadmin links from regular users" do
+  it "hides admin links from regular users" do
     visit root_path
 
     expect(page).not_to have_link("Usuarios")
@@ -11,7 +11,7 @@ RSpec.describe "Admin navigation", type: :feature do
     expect(page).not_to have_link("DB")
   end
 
-  it "shows superadmin links to superadmins", :superadmin do
+  it "shows admin links to admins", :admin do
     visit root_path
 
     expect(page).to have_link("Usuarios")

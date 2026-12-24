@@ -4,10 +4,6 @@ class User < ApplicationRecord
 
   validates :username, presence: true, uniqueness: { case_sensitive: false }
 
-  def admin?
-    superadmin?
-  end
-
   protected
 
   def email_required?

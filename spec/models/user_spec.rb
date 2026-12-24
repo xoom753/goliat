@@ -26,18 +26,18 @@ RSpec.describe User, type: :model do
     end
   end
 
-  describe "superadmin" do
+  describe "admin" do
     it "defaults to false" do
       user = described_class.new(username: "operator", password: "secure-password")
 
-      expect(user.superadmin).to be(false)
+      expect(user.admin).to be(false)
     end
 
     it "can be set to true" do
-      user = described_class.create!(username: "operator", password: "secure-password", superadmin: true)
+      user = described_class.create!(username: "operator", password: "secure-password", admin: true)
 
-      expect(user.reload.superadmin).to be(true)
-      expect(user.superadmin?).to be(true)
+      expect(user.reload.admin).to be(true)
+      expect(user.admin?).to be(true)
       expect(user.admin?).to be(true)
     end
   end

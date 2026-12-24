@@ -53,10 +53,10 @@ class UsersController < ApplicationController
   end
 
   def create_user_params
-    params.require(:user).permit(:username, :password, :password_confirmation, :superadmin)
+    params.require(:user).permit(:username, :password, :password_confirmation, :admin)
   end
 
   def update_user_params
-    params.require(:user).permit(:password, :password_confirmation, :superadmin)
+    params.require(:user).permit(:password, :password_confirmation, :admin)
   end
 end

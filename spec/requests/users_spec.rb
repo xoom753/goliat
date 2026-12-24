@@ -1,13 +1,13 @@
 require "rails_helper"
 
 RSpec.describe "User management", type: :request do
-  let(:admin_user) { User.create!(username: "manager", password: "manager-password", superadmin: true) }
+  let(:admin_user) { User.create!(username: "manager", password: "manager-password", admin: true) }
 
   before { sign_in admin_user, scope: :user }
 
-  it "blocks user management for non-superadmins" do
+  it "blocks user management for non-admins" do
     sign_out admin_user
-    regular_user = User.create!(username: "regular-user", password: "regular-password", superadmin: false)
+    regular_user = User.create!(username: "regular-user", password: "regular-password", admin: false)
     sign_in regular_user, scope: :user
 
     get users_path
@@ -37,9 +37,9 @@ RSpec.describe "User management", type: :request do
     expect(response).to redirect_to(root_path)
   end
 
-  it "blocks activity and visit logs for non-superadmins" do
+  it "blocks activity and visit logs for non-admins" do
     sign_out admin_user
-    regular_user = User.create!(username: "regular-auditor", password: "regular-password", superadmin: false)
+    regular_user = User.create!(username: "regular-auditor", password: "regular-password", admin: false)
     sign_in regular_user, scope: :user
 
     get user_logs_path
@@ -58,8 +58,8 @@ RSpec.describe "User management", type: :request do
     expect(response.body).to include("manager", "staff", edit_user_path(target))
   end
 
-  it "shows the superadmin tag for superadmin users" do
-    target = User.create!(username: "boss", password: "boss-password", superadmin: true)
+  it "shows the admin tag for admin users" do
+    target = User.create!(username: "boss", password: "boss-password", admin: true)
 
     get users_path
 
@@ -71,7 +71,7 @@ RSpec.describe "User management", type: :request do
     expect(response.body).to include("checked")
   end
 
-  it "renders the superadmin option on the new and edit forms" do
+  it "renders the admin option on the new and edit forms" do
     target = User.create!(username: "staff", password: "staff-password")
 
     get new_user_path
@@ -93,23 +93,23 @@ RSpec.describe "User management", type: :request do
     expect(response).to redirect_to(users_path)
   end
 
-  it "creates a superadmin when superadmin is submitted" do
+  it "creates a admin when admin is submitted" do
     expect do
-      post users_path, params: { user: { username: "boss", password: "boss-password", password_confirmation: "boss-password", superadmin: "1" } }
+      post users_path, params: { user: { username: "boss", password: "boss-password", password_confirmation: "boss-password", admin: "1" } }
     end.to change(User, :count).by(1)
 
     created = User.find_by!(username: "boss")
-    expect(created.superadmin).to be(true)
-    expect(created.superadmin?).to be(true)
+    expect(created.admin).to be(true)
+    expect(created.admin?).to be(true)
   end
 
-  it "defaults new users to not being superadmin" do
+  it "defaults new users to not being admin" do
     expect do
       post users_path, params: { user: { username: "plain-staff", password: "initial-password", password_confirmation: "initial-password" } }
     end.to change(User, :count).by(1)
 
     created = User.find_by!(username: "plain-staff")
-    expect(created.superadmin).to be(false)
+    expect(created.admin).to be(false)
   end
 
   it "updates only the password and ignores a submitted username" do
@@ -122,20 +122,20 @@ RSpec.describe "User management", type: :request do
     expect(response).to redirect_to(users_path)
   end
 
-  it "updates the superadmin flag" do
+  it "updates the admin flag" do
     target = User.create!(username: "staff", password: "old-password")
 
-    patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", superadmin: "1" } }
+    patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", admin: "1" } }
 
-    expect(target.reload.superadmin).to be(true)
+    expect(target.reload.admin).to be(true)
   end
 
-  it "removes the superadmin flag" do
-    target = User.create!(username: "boss", password: "old-password", superadmin: true)
+  it "removes the admin flag" do
+    target = User.create!(username: "boss", password: "old-password", admin: true)
 
-    patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", superadmin: "0" } }
+    patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", admin: "0" } }
 
-    expect(target.reload.superadmin).to be(false)
+    expect(target.reload.admin).to be(false)
   end
 
   it "does not delete the currently signed-in user" do
