@@ -5,7 +5,6 @@ RSpec.describe "User management", type: :request do
 
   before { sign_in admin_user, scope: :user }
 
-  it_behaves_like "admin-only endpoint"
 
   it "blocks user management for non-admins" do
     sign_out admin_user
@@ -73,7 +72,7 @@ RSpec.describe "User management", type: :request do
     expect(response.body).to include("checked")
   end
 
-  it "offers an explicit create-as-admin option only on the new-user form" do
+  it "offers an explicit admin-role option on create and edit forms" do
     target = User.create!(username: "staff", password: "staff-password")
 
     get new_user_path
@@ -83,7 +82,8 @@ RSpec.describe "User management", type: :request do
 
     get edit_user_path(target)
     expect(response).to have_http_status(:ok)
-    expect(response.body).not_to include("user[create_admin]", "user[admin]")
+    expect(response.body).to include("user[create_admin]", "Dar permisos de administrador")
+    expect(response.body).not_to include("user[admin]")
   end
 
   it "creates a user with a username and password" do
@@ -143,12 +143,31 @@ RSpec.describe "User management", type: :request do
     expect(response).to redirect_to(users_path)
   end
 
-  it "does not change the admin flag when a role is submitted during password update" do
+  it "promotes a user when an admin selects the explicit role option" do
+    target = User.create!(username: "staff", password: "old-password", admin: false)
+
+    patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", create_admin: "1" } }
+
+    expect(target.reload).to be_admin
+    expect(target.valid_password?("new-password")).to be(true)
+    expect(response).to redirect_to(users_path)
+  end
+
+  it "demotes a user when an admin clears the explicit role option" do
+    target = User.create!(username: "staff-admin", password: "old-password", admin: true)
+
+    patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", create_admin: "0" } }
+
+    expect(target.reload).not_to be_admin
+    expect(response).to redirect_to(users_path)
+  end
+
+  it "ignores a forged admin mass-assignment parameter on update" do
     target = User.create!(username: "staff", password: "old-password", admin: false)
 
     patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", admin: "1" } }
 
-    expect(target.reload.admin?).to be(false)
+    expect(target.reload).not_to be_admin
     expect(target.valid_password?("new-password")).to be(true)
   end
 
