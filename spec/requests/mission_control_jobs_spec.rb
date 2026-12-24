@@ -8,4 +8,21 @@ RSpec.describe "Mission Control Jobs", type: :request do
 
     expect(response).to redirect_to(new_user_session_path)
   end
+
+  it "blocks regular users from the job dashboard" do
+    regular_user = User.create!(username: "regular-job-user", password: "regular-password")
+    sign_out :user
+    sign_in regular_user, scope: :user
+
+    get "/jobs"
+
+    expect(response).to redirect_to(root_path)
+    expect(flash[:alert]).to include("administradores")
+  end
+
+  it "allows admins to access the job dashboard", :admin do
+    get "/jobs"
+
+    expect(response).to have_http_status(:ok)
+  end
 end

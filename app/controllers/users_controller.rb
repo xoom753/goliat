@@ -1,5 +1,6 @@
 class UsersController < ApplicationController
   before_action :authenticate_user!
+  before_action :require_admin
   before_action :set_user, only: [ :edit, :update, :destroy ]
 
   def index
@@ -12,6 +13,8 @@ class UsersController < ApplicationController
 
   def create
     @user = User.new(create_user_params)
+    @user.admin = false
+    @user.admin = true if create_admin? && current_user.admin?
     if @user.save
       redirect_to users_path, notice: "Usuario creado."
     else
@@ -29,8 +32,10 @@ class UsersController < ApplicationController
       return render :edit, status: :unprocessable_content
     end
 
+    @user.admin = create_admin? && current_user.admin? if params[:user]&.key?(:create_admin)
+
     if @user.update(update_user_params)
-      redirect_to users_path, notice: "Contraseña actualizada."
+      redirect_to users_path, notice: "Usuario actualizado."
     else
       render :edit, status: :unprocessable_content
     end
@@ -53,6 +58,10 @@ class UsersController < ApplicationController
 
   def create_user_params
     params.require(:user).permit(:username, :password, :password_confirmation)
+  end
+
+  def create_admin?
+    ActiveModel::Type::Boolean.new.cast(params[:user][:create_admin])
   end
 
   def update_user_params

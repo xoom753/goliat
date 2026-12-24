@@ -40,8 +40,9 @@
                                 <span>DNI <strong><%= person_ejes_resumen.dni.presence || "No registrado" %></strong></span>
                                 <span class="tag is-medium is-light"><%= person_ejes_resumen.tipo_porcentual? ? "Porcentual" : "Semestral" %></span>
                                 <% if person_ejes_resumen.last_generated_at.present? %>
-                                    <span>Generado <%= l(person_ejes_resumen.last_generated_at, format: :short) %></span>
+                                    <span>Generado por última vez <%= l(person_ejes_resumen.last_generated_at, format: :short) %></span>·
                                 <% end %>
+                                    <span>Creado <%= l(person_ejes_resumen.created_at, format: :short) %></span>
                             </div>
                         </div>
                         <%= link_to "Editar ficha", edit_person_ejes_resumen_path(person_ejes_resumen), class: "button is-link is-light" %>
