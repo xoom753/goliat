@@ -29,9 +29,12 @@
         <%= form.label :password_confirmation, "Confirmar contraseña", class: "label" %>
         <div class="control"><%= form.password_field :password_confirmation, class: "input", autocomplete: "new-password", required: true %></div>
       </div>
-      <div class="field">
-        <%= form.label :admin, "Administrador (opcional)", class: "label" %>
-        <div class="control"><%= form.check_box :admin, class: "checkbox" %></div>
+      <div class="field user-management-create-admin-field">
+        <label class="checkbox">
+          <%= check_box_tag "user[create_admin]", "1", false %>
+          Crear esta cuenta como administradora
+        </label>
+        <p class="help">Solo se asignará el privilegio si tu propia cuenta es administradora.</p>
       </div>
       <div class="user-management-form-actions">
         <%= form.submit "Crear usuario", class: "button is-link is-medium" %>

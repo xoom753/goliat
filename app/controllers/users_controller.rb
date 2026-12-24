@@ -13,6 +13,7 @@ class UsersController < ApplicationController
 
   def create
     @user = User.new(create_user_params)
+    @user.admin = create_admin? && current_user.admin?
     if @user.save
       redirect_to users_path, notice: "Usuario creado."
     else
@@ -53,10 +54,14 @@ class UsersController < ApplicationController
   end
 
   def create_user_params
-    params.require(:user).permit(:username, :password, :password_confirmation, :admin)
+    params.require(:user).permit(:username, :password, :password_confirmation)
+  end
+
+  def create_admin?
+    ActiveModel::Type::Boolean.new.cast(params[:user][:create_admin])
   end
 
   def update_user_params
-    params.require(:user).permit(:password, :password_confirmation, :admin)
+    params.require(:user).permit(:password, :password_confirmation)
   end
 end

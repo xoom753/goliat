@@ -5,6 +5,8 @@ RSpec.describe "User management", type: :request do
 
   before { sign_in admin_user, scope: :user }
 
+  it_behaves_like "admin-only endpoint"
+
   it "blocks user management for non-admins" do
     sign_out admin_user
     regular_user = User.create!(username: "regular-user", password: "regular-password", admin: false)
@@ -71,16 +73,17 @@ RSpec.describe "User management", type: :request do
     expect(response.body).to include("checked")
   end
 
-  it "renders the admin option on the new and edit forms" do
+  it "offers an explicit create-as-admin option only on the new-user form" do
     target = User.create!(username: "staff", password: "staff-password")
 
     get new_user_path
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Administrador")
+    expect(response.body).to include("user[create_admin]", "Crear esta cuenta como administradora")
+    expect(response.body).not_to include("user[admin]")
 
     get edit_user_path(target)
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Administrador")
+    expect(response.body).not_to include("user[create_admin]", "user[admin]")
   end
 
   it "creates a user with a username and password" do
@@ -93,14 +96,32 @@ RSpec.describe "User management", type: :request do
     expect(response).to redirect_to(users_path)
   end
 
-  it "creates a admin when admin is submitted" do
-    expect do
-      post users_path, params: { user: { username: "boss", password: "boss-password", password_confirmation: "boss-password", admin: "1" } }
-    end.to change(User, :count).by(1)
+  it "creates an administrator when the explicit create-as-admin option is selected" do
+    post users_path, params: {
+      user: {
+        username: "created-admin",
+        password: "admin-password",
+        password_confirmation: "admin-password",
+        create_admin: "1"
+      }
+    }
 
-    created = User.find_by!(username: "boss")
-    expect(created.admin).to be(true)
-    expect(created.admin?).to be(true)
+    created = User.find_by!(username: "created-admin")
+    expect(created).to be_admin
+    expect(response).to redirect_to(users_path)
+  end
+
+  it "ignores a forged admin mass-assignment parameter" do
+    post users_path, params: {
+      user: {
+        username: "forged-admin",
+        password: "admin-password",
+        password_confirmation: "admin-password",
+        admin: "1"
+      }
+    }
+
+    expect(User.find_by!(username: "forged-admin")).not_to be_admin
   end
 
   it "defaults new users to not being admin" do
@@ -122,20 +143,13 @@ RSpec.describe "User management", type: :request do
     expect(response).to redirect_to(users_path)
   end
 
-  it "updates the admin flag" do
-    target = User.create!(username: "staff", password: "old-password")
+  it "does not change the admin flag when a role is submitted during password update" do
+    target = User.create!(username: "staff", password: "old-password", admin: false)
 
     patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", admin: "1" } }
 
-    expect(target.reload.admin).to be(true)
-  end
-
-  it "removes the admin flag" do
-    target = User.create!(username: "boss", password: "old-password", admin: true)
-
-    patch user_path(target), params: { user: { password: "new-password", password_confirmation: "new-password", admin: "0" } }
-
-    expect(target.reload.admin).to be(false)
+    expect(target.reload.admin?).to be(false)
+    expect(target.valid_password?("new-password")).to be(true)
   end
 
   it "does not delete the currently signed-in user" do
