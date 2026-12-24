@@ -37,3 +37,4 @@ coverage
 .yardoc
 doc
 local.env
+spec_results.json
