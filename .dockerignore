@@ -55,3 +55,4 @@ coverage
 doc
 .DS_Store
 local.env
+spec_results.json

@@ -25,8 +25,16 @@
         <%= form.label :password_confirmation, "Nueva contraseña", class: "label" %>
         <div class="control"><%= form.password_field :password_confirmation, class: "input", autocomplete: "new-password", required: true %></div>
       </div>
+      <div class="field user-management-create-admin-field">
+        <%= hidden_field_tag "user[create_admin]", "0" %>
+        <label class="checkbox">
+          <%= check_box_tag "user[create_admin]", "1", @user.admin?, id: "user_create_admin" %>
+          Dar permisos de administrador
+        </label>
+        <p class="help">Puedes cambiar el rol de este usuario. No se actualizará por un campo de rol enviado directamente.</p>
+      </div>
       <div class="user-management-form-actions">
-        <%= form.submit "Actualizar contraseña", class: "button is-link is-medium" %>
+        <%= form.submit "Actualizar usuario", class: "button is-link is-medium" %>
       </div>
     <% end %>
   </section>

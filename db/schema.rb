@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_131754) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -338,6 +338,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_131754) do
     t.index ["anio", "mes"], name: "index_person_activities_on_anio_and_mes"
     t.index ["coursable_id"], name: "idx_16546_index_person_activities_on_coursable_id"
     t.index ["coursable_type", "coursable_id"], name: "idx_16546_index_person_activities_on_coursable_type_and_coursab"
+    t.index ["person_id", "coursable_type", "coursable_id", "mes", "anio", "cargo"], name: "index_person_activities_on_unique_import_identity", unique: true
     t.index ["person_id"], name: "idx_16546_index_person_activities_on_person_id"
   end
 
@@ -388,6 +389,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_131754) do
     t.datetime "last_sign_in_at"
     t.string "current_sign_in_ip"
     t.string "last_sign_in_ip"
+    t.boolean "admin", default: false, null: false
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 

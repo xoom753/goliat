@@ -1,4 +1,6 @@
 class Person < ApplicationRecord
+    normalizes :dni, with: ->(dni) { dni.to_s.strip.presence }
+
     enum :estado, {
         presente: 0,
         libre: 1,

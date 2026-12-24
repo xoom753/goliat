@@ -1,6 +1,14 @@
 require "rails_helper"
 
 RSpec.describe Person, type: :model do
+  it "normalizes DNI whitespace while preserving missing DNI values" do
+    person = described_class.new(nombres: "Casey Example", dni: nil)
+    expect(person.dni).to be_nil
+
+    person.dni = "  123  "
+    expect(person.dni).to eq("123")
+  end
+
   it "has many person activities" do
     expect(described_class.reflect_on_association(:person_activities).macro).to eq(:has_many)
   end
@@ -18,8 +26,8 @@ RSpec.describe Person, type: :model do
 
   describe ".from_pabellones" do
     it "returns people whose pavilion contains the requested string" do
-      matching = described_class.create!(nombres: "Matching", pabellon: "CELDA_A_12")
-      described_class.create!(nombres: "Other", pabellon: "CELDA_B_3")
+      matching = create_test_person(nombres: "Matching", pabellon: "CELDA_A_12")
+      create_test_person(nombres: "Other", pabellon: "CELDA_B_3")
 
       expect(described_class.from_pabellones("CELDA_A")).to contain_exactly(matching)
     end

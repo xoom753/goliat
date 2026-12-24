@@ -86,5 +86,21 @@ RSpec.describe "Import legacy people activities", type: :request do
       ))
       expect(flash[:notice]).to eq("0 imported")
     end
+
+    it "imports each distinct name once and preserves a later row number" do
+      person_names = "  jane DOE smith  \n jane doe smith \n  alex RIVERA  "
+
+      expect do
+        post import_legacy_people_activities_path,
+             params: { legacy_person_activities: import_attributes.merge(people: person_names) }
+      end.to change(LegacyPersonActivity, :count).by(2)
+
+      expect(LegacyPersonActivity.order(:row_number).map(&:row_number)).to eq([ 1, 3 ])
+      expect(LegacyPersonActivity.order(:row_number).map { |record| record.legacy_person.nombres }).to eq([
+        "Jane Doe Smith",
+        "Alex Rivera"
+      ])
+      expect(flash[:notice]).to eq("2 imported")
+    end
   end
 end

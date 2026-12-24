@@ -15,7 +15,7 @@ RSpec.describe "Person ejes resumen management", type: :request do
   end
 
   it "lists summaries" do
-    PersonEjesResumen.create!(attributes)
+    create_test_summary(**attributes)
 
     get person_ejes_resumenes_path
 
