@@ -25,7 +25,15 @@ class ApplicationController < ActionController::Base
   end
 
   def permitted_clients
-    @@permitted_clients ||= Rails.application.config_for(:clients)[:permitted_clients]
+    @@permitted_clients ||= permitted_clients_for_host[:permitted_clients]
+  end
+
+  def permitted_clients_for_host
+    if ENV["GOLIAT_HOST"].present?
+      Rails.application.config_for(:clients)[ENV["GOLIAT_HOST"].to_sym]
+    else
+      Rails.application.config_for(:clients)[:host1]
+    end
   end
 
   def require_admin

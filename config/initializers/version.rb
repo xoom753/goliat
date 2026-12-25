@@ -1,2 +1,2 @@
-GOLIAT_VERSION = [ "0", "0", "33a" ]
-GOLIAT_BUILD = [ "0.0.33a-2-gbc9de41" ]
+GOLIAT_VERSION = [ "0", "0", "34a" ]
+GOLIAT_BUILD = [ "0.0.34a-1-gcc8a5ac" ]
