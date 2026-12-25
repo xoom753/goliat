@@ -5,7 +5,7 @@ services:
     # build:
     #   context: .
     #   dockerfile: Dockerfile
-    image: xoom7533/goliat-prod:0.0.20
+    image: xoom7533/goliat-prod:0.0.21
     restart: always
     volumes:
       # - .:/app
@@ -34,7 +34,7 @@ services:
       start_period: 30s
 
   worker:
-    image: xoom7533/goliat-prod:0.0.20
+    image: xoom7533/goliat-prod:0.0.21
     restart: always
     volumes:
       - rails_storage:/rails/storage
