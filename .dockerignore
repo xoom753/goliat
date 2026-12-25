@@ -30,6 +30,9 @@
 /tmp/storage/*
 !/tmp/storage/.keep
 
+# tmp dbs
+!/tmp/dbs/.keep
+
 # Ignore assets.
 /node_modules/
 /app/assets/builds/*
