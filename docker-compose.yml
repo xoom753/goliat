@@ -26,6 +26,7 @@ services:
       HTTP_PORT: 9001
       LOG_REQUESTS: 0
       RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      GOLIAT_HOST: ${GOLIAT_HOST}
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:9001/up || exit 1"]
       interval: 30s
