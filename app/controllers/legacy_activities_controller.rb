@@ -11,6 +11,12 @@ class LegacyActivitiesController < ApplicationController
             )
         end
 
+        if params[:status].present? && params[:status] == "temporal"
+            @legacy_activities = @legacy_activities.by_permanente(false)
+        elsif params[:status].present? && params[:status] == "permanente"
+            @legacy_activities = @legacy_activities.by_permanente(true)
+        end
+
         @legacy_activities = @legacy_activities.ordered.page(params[:page]).per(50)
     end
 

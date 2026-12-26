@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_153816) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -125,7 +125,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_120000) do
   create_table "legacy_activities", force: :cascade do |t|
     t.text "nombre"
     t.timestamptz "created_at"
-    t.boolean "permanente"
+    t.boolean "permanente", default: false
     t.index ["nombre"], name: "idx_16468_index_legacy_activities_on_nombre"
   end
 

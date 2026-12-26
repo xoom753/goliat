@@ -37,5 +37,30 @@ RSpec.describe PersonEjesResumen::ActivityToHumanRendererService::ActivityMonths
 
       expect(renderer.meses_y_anios_str).to eq("enero, febrero y marzo de 2024")
     end
+
+    describe "when a month appears more than once" do
+      it {
+        renderer = described_class.new(by_months: {
+          Date.new(2024, 1, 31) => :jan,
+          Date.new(2024, 2, 12) => :feb,
+          Date.new(2024, 2, 15) => :feb,
+          Date.new(2024, 2, 22) => :feb
+        })
+
+        expect(renderer.meses_y_anios_str).to eq("enero y febrero de 2024")
+      }
+
+      it {
+        renderer = described_class.new(by_months: {
+          Date.new(2024, 1, 31) => :jan,
+          Date.new(2024, 2, 12) => :feb,
+          Date.new(2024, 2, 15) => :feb,
+          Date.new(2024, 2, 22) => :feb,
+          Date.new(2024, 3, 22) => :feb,
+        })
+
+        expect(renderer.meses_y_anios_str).to eq("enero, febrero y marzo de 2024")
+      }
+    end
   end
 end

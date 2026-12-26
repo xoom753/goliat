@@ -38,6 +38,20 @@
         <% end %>
     </div>
 
+    <nav class="tabs is-boxed">
+        <ul class="ml-0">
+            <li class="<%= "is-active" if params[:status].blank? %>">
+                <%= link_to "Todos", legacy_activities_path %>
+            </li>
+            <li class="<%= "is-active" if params[:status] == "temporal" %>">
+                <%= link_to "Temporal", legacy_activities_path(status: "temporal") %>
+            </li>
+            <li class="<%= "is-active" if params[:status] == "permanente" %>">
+                <%= link_to "Permanente", legacy_activities_path(status: "permanente") %>
+            </li>
+        </ul>
+    </nav>
+
     <% if @legacy_activities.any? %>
         <div class="table-container legacy-activity-catalog-container">
             <table class="table is-fullwidth is-hoverable legacy-activity-catalog">
