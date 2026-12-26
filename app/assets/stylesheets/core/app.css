@@ -169,7 +169,6 @@ body {
     justify-content: space-between;
     gap: 0.5rem;
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--bulma-border-weak);
 }
 
 .dashboard-axis__activities,

@@ -20,13 +20,15 @@
     </header>
 
     <div class="card-content">
-        <div class="dashboard-person-card__links mb-4">
-            Buscar información jurídica:
-            <%= link_to "Procesos por nombre", origin_people_path(s: person.nombres), class: "button is-text" %>
-            <% if person.dni.present? %>
-                <%= link_to "Procesos por DNI", origin_people_path(s: person.dni), class: "button is-text" %>
-            <% end %>
-        </div>
+        <% if params[:view] == "detailed" %>
+            <div class="dashboard-person-card__links mb-4">
+                Buscar información jurídica:
+                <%= link_to "Procesos por nombre", origin_people_path(s: person.nombres), class: "button is-text" %>
+                <% if person.dni.present? %>
+                    <%= link_to "Procesos por DNI", origin_people_path(s: person.dni), class: "button is-text" %>
+                <% end %>
+            </div>
+        <% end %>
 
         <div class="dashboard-axis-grid">
             <% @activity_groups.each do |activity_group| %>
@@ -43,40 +45,42 @@
                         </span>
                     </div>
 
-                    <% if activities.any? %>
-                        <% records_by_activity = participant_activities.group_by(&:coursable_id) %>
-                        <% activities_with_records, activities_without_records = activities.partition { |activity| records_by_activity[activity.id].present? } %>
-                        <ul class="dashboard-axis__activities">
-                            <% activities_with_records.each do |activity| %>
-                                <% person_records = records_by_activity.fetch(activity.id) %>
-                                <li class="dashboard-axis__activity has-activity">
-                                    <div class="dashboard-axis__activity-name">
-                                        <span class="dashboard-activity-indicator" aria-hidden="true"></span>
-                                        <span><%= activity.nombre %></span>
-                                    </div>
-                                    <ul class="dashboard-axis__records">
-                                        <% person_records.sort_by { |record| [record.anio || 0, record.mes || 0] }.each do |record| %>
-                                            <li><%= Date::MONTHNAMES[record.mes] || "Mes desconocido" %> <%= record.anio %><span class="dashboard-record-role">· <%= record.cargo %></span></li>
-                                        <% end %>
-                                    </ul>
-                                </li>
-                            <% end %>
+                    <% if params[:view] == "detailed" %>
+                        <% if activities.any? %>
+                            <% records_by_activity = participant_activities.group_by(&:coursable_id) %>
+                            <% activities_with_records, activities_without_records = activities.partition { |activity| records_by_activity[activity.id].present? } %>
+                            <ul class="dashboard-axis__activities">
+                                <% activities_with_records.each do |activity| %>
+                                    <% person_records = records_by_activity.fetch(activity.id) %>
+                                    <li class="dashboard-axis__activity has-activity">
+                                        <div class="dashboard-axis__activity-name">
+                                            <span class="dashboard-activity-indicator" aria-hidden="true"></span>
+                                            <span><%= activity.nombre %></span>
+                                        </div>
+                                        <ul class="dashboard-axis__records">
+                                            <% person_records.sort_by { |record| [record.anio || 0, record.mes || 0] }.each do |record| %>
+                                                <li><%= Date::MONTHNAMES[record.mes] || "Mes desconocido" %> <%= record.anio %><span class="dashboard-record-role">· <%= record.cargo %></span></li>
+                                            <% end %>
+                                        </ul>
+                                    </li>
+                                <% end %>
 
-                            <% if activities_without_records.any? %>
-                                <li class="dashboard-axis__inactive-group">
-                                    <h4 class="dashboard-axis__inactive-heading">
-                                        Sin actividades <span class="tag is-light"><%= activities_without_records.length %></span>
-                                    </h4>
-                                    <ul class="dashboard-axis__inactive-list">
-                                        <% activities_without_records.each do |activity| %>
-                                            <li><span class="dashboard-activity-indicator" aria-hidden="true"></span><%= activity.nombre %></li>
-                                        <% end %>
-                                    </ul>
-                                </li>
-                            <% end %>
-                        </ul>
-                    <% else %>
-                        <p class="dashboard-axis__empty-message">No hay actividades configuradas.</p>
+                                <% if activities_without_records.any? %>
+                                    <li class="dashboard-axis__inactive-group">
+                                        <h4 class="dashboard-axis__inactive-heading">
+                                            Sin actividades <span class="tag is-light"><%= activities_without_records.length %></span>
+                                        </h4>
+                                        <ul class="dashboard-axis__inactive-list">
+                                            <% activities_without_records.each do |activity| %>
+                                                <li><span class="dashboard-activity-indicator" aria-hidden="true"></span><%= activity.nombre %></li>
+                                            <% end %>
+                                        </ul>
+                                    </li>
+                                <% end %>
+                            </ul>
+                        <% else %>
+                            <p class="dashboard-axis__empty-message">No hay actividades configuradas.</p>
+                        <% end %>
                     <% end %>
                 </section>
             <% end %>

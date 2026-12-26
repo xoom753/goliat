@@ -71,6 +71,11 @@
     <% end %>
 
     <div class="dashboard-toolbar__meta mt-4">
+        <div class="buttons has-addons mb-0">
+            <%= link_to "Lista compacta", request.query_parameters.merge(view: nil), class: "button #{params[:view].blank? ? "is-light" : "is-text"}" %>
+            <%= link_to "Lista detallada", request.query_parameters.merge(view: "detailed"), class: "button #{params[:view] == "detailed" ? "is-light" : "is-text"}" %>
+        </div>
+        ·
         <div class="dashboard-status-legend" aria-label="Leyenda de actividad">
             <span><i class="dashboard-status-dot is-active"></i>Con actividad</span>
             <span><i class="dashboard-status-dot is-inactive"></i>Sin actividad</span>

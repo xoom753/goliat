@@ -24,6 +24,11 @@
             </div>
         <% end %>
         <div class="dashboard-toolbar__meta mt-4">
+            <div class="buttons has-addons mb-0">
+                <%= link_to "Lista compacta", request.query_parameters.merge(view: nil), class: "button #{params[:view].blank? ? "is-light" : "is-text"}" %>
+                <%= link_to "Lista detallada", request.query_parameters.merge(view: "detailed"), class: "button #{params[:view] == "detailed" ? "is-light" : "is-text"}" %>
+            </div>
+            ·
             <p class="has-text-grey"><strong><%= @legacy_people.total_count %></strong> <%= "registro".pluralize(@legacy_people.total_count) %></p>
         </div>
     </section>

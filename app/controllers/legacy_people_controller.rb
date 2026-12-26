@@ -17,7 +17,7 @@ class LegacyPeopleController < ApplicationController
         @paginate_activitites = true
         @legacy_people =
             @legacy_people.page(params[:page])
-                        .per(8)
+                        .per(10)
         # ui tweak for search input
         if params[:legacy_people_ids].present?
             @search_query = @legacy_people.first.try :nombres
