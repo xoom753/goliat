@@ -49,6 +49,11 @@
                     </header>
 
                     <div class="card-content">
+                        <h3>
+                            Informes periodos
+                            <%= person_ejes_resumen.tipo_porcentual? ? "porcentuales" : "semestrales" %>
+                        </h3>
+
                         <div class="report-export-grid">
                             <section class="report-export-group">
                                 <h3>Cultural, Deportivo y Laboral</h3>
@@ -74,8 +79,14 @@
                                     <%= link_to "Social DOCX", social_export_person_ejes_resumen_path(person_ejes_resumen, format: :docx), class: "button is-light" %>
                                 </div>
                             </section>
+                        </div>
+
+                        <hr />
+
+                        <h3>Lista de actividades</h3>
+                        <p>(sin periodos)</p>
+                        <div class="report-export-grid">
                             <section class="report-export-group">
-                                <h3>Todas las actividades</h3>
                                 <div class="report-export-links">
                                     <%= link_to "Cultural DOCX", all_activities_export_all_activities_person_ejes_resumen_path(person_ejes_resumen, kind: :cultural, format: :docx), class: "button is-light" %>
                                     <%= link_to "Deportivo DOCX", all_activities_export_all_activities_person_ejes_resumen_path(person_ejes_resumen, kind: :deportivo, format: :docx), class: "button is-light" %>
