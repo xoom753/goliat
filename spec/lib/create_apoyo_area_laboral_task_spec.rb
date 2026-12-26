@@ -24,11 +24,11 @@ RSpec.describe CreateApoyoAreaLaboralTask do
         Date.new(2025, 8, 31),
         Date.new(2025, 9, 30)
       ])
-      expect(activities.map(&:activity_dates)).to eq(["July 2025", "August 2025", "September 2025"])
+      expect(activities.map(&:activity_dates)).to eq([ "July 2025", "August 2025", "September 2025" ])
       expect(activities).to all(have_attributes(duracion: "160 horas"))
-      expect(activities.map { |activity| activity.legacy_activity_group.nombre }.uniq).to eq(["Laboral"])
-      expect(activities.map { |activity| activity.legacy_activity.nombre }.uniq).to eq(["Apoyo al Eje Laboral"])
-      expect(activities.map { |activity| activity.legacy_person.nombres }.uniq).to eq(["Casey Example"])
+      expect(activities.map { |activity| activity.legacy_activity_group.nombre }.uniq).to eq([ "Laboral" ])
+      expect(activities.map { |activity| activity.legacy_activity.nombre }.uniq).to eq([ "Apoyo al Eje Laboral" ])
+      expect(activities.map { |activity| activity.legacy_person.nombres }.uniq).to eq([ "Casey Example" ])
     end
 
     it "creates no activities when the starting month is after today" do

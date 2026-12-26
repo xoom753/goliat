@@ -2,7 +2,7 @@ class CreateApoyoAreaLaboralTask
     def initialize(since:, person_name:)
         @since = since
         @person_name = person_name
-        @suspended_activities = Date.new(2025,1,1)..Date.new(2025,6,30)
+        @suspended_activities = Date.new(2025, 1, 1)..Date.new(2025, 6, 30)
     end
 
     def run!

@@ -94,7 +94,7 @@ RSpec.describe PersonEjesResumen::ActivityToHumanRendererService::ActivityMonths
           Date.new(2024, 2, 12) => :feb,
           Date.new(2024, 2, 15) => :feb,
           Date.new(2024, 2, 22) => :feb,
-          Date.new(2024, 3, 22) => :feb,
+          Date.new(2024, 3, 22) => :feb
         })
 
         expect(renderer.meses_y_anios_str).to eq("enero, febrero y marzo de 2024")
