@@ -20,7 +20,7 @@ tr
         = person_activity.person.dni
 
     td
-        span.tag.is-light.is-medium
+        span.tag.is-light.is-medium class="#{person_activity.cargo != "estudiante" ? "has-background-danger-95" : ""}"
             = t("person_activity.cargos.#{person_activity.cargo}")
 
     td
