@@ -31,6 +31,12 @@ class PersonEjesResumen::ActivityToHumanRendererService::ActivityMonthsAndYearsR
 
     def several_months_str(upcase:)
         meses_y_anios = get_meses_y_anios.uniq
+        if meses_y_anios.one?
+            mes = meses_y_anios.first[:mes]
+            mes = mes.upcase if upcase
+            return "#{mes} de #{meses_y_anios.first[:anio]}"
+        end
+
         last_month = meses_y_anios.last
         first_part_months = meses_y_anios[0...-1]
         first_part_str = first_part_months.map do |mes_y_anio|
