@@ -29,7 +29,7 @@ RSpec.describe "Lista PPL (histórica)", type: :feature do
       person = create_legacy_person(name: "Jane Example", dni: "111")
       add_activity(person)
 
-      visit legacy_people_path
+      visit legacy_people_path(view: "detailed")
 
       expect(page).to have_content("Archivo")
       expect(page).to have_content("Jane Example")
@@ -39,7 +39,24 @@ RSpec.describe "Lista PPL (histórica)", type: :feature do
       expect(page).to have_content("Attendance")
       expect(page).to have_content("2024 Mar 31")
       expect(page).to have_content("12 Horas")
-      expect(page).to have_link("Nueva Ficha Ejes", href: new_person_ejes_resumen_path(legacy_person_id: person.id))
+      expect(page).not_to have_link("Nueva Ficha Ejes")
+    end
+
+    it "shows summary-only cards in compact mode and details in detailed mode" do
+      person = create_legacy_person(name: "Jane Example", dni: "111")
+      add_activity(person)
+
+      visit legacy_people_path
+
+      expect(page).to have_content("Jane Example")
+      expect(page).to have_link("Lista detallada", href: legacy_people_path(view: "detailed"))
+      expect(page).not_to have_content("Weaving")
+
+      click_link "Lista detallada"
+
+      expect(page).to have_content("Weaving")
+      expect(page).to have_content("Attendance")
+      expect(page).to have_link("Lista compacta", href: legacy_people_path)
     end
 
     it "filters people by a partial name query" do
@@ -84,6 +101,7 @@ RSpec.describe "Lista PPL (histórica)", type: :feature do
 
       expect(page).to have_content("Jane Example")
       expect(page).to have_content("Weaving")
+      expect(page).to have_link("Nueva Ficha Ejes", href: new_person_ejes_resumen_path(legacy_person_id: selected.id))
       expect(page).not_to have_content("Alex Rivera")
     end
   end

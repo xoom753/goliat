@@ -12,7 +12,7 @@ RSpec.describe "Dashboard people", type: :feature do
       person = Person.create!(nombres: "Jane Example", dni: "1234567890", pabellon: "A-1")
       PersonActivity.create!(person: person, coursable: painting, mes: 3, anio: 2024, cargo: :instructor)
 
-      visit people_dashboard_path
+      visit people_dashboard_path(view: "detailed")
 
       expect(page).to have_content("Jane Example")
       expect(page).to have_content("1234567890")
@@ -30,6 +30,24 @@ RSpec.describe "Dashboard people", type: :feature do
       # expect(page).to have_content("Football")
       expect(page).to_not have_content("Football")
       expect(page).to have_content("Sin actividades")
+    end
+
+    it "shows only summary information in compact mode and activities in detailed mode" do
+      person = Person.create!(nombres: "Taylor Example", dni: "1234567890", pabellon: "A-1")
+      PersonActivity.create!(person: person, coursable: painting, mes: 3, anio: 2024, cargo: :instructor)
+
+      visit people_dashboard_path
+
+      expect(page).to have_content("Taylor Example")
+      expect(page).to have_link("Lista detallada", href: people_dashboard_path(view: "detailed"))
+      expect(page).not_to have_content("Painting")
+
+      click_link "Lista detallada"
+
+      expect(page).to have_content("Painting")
+      expect(page).to have_content("March 2024")
+      expect(page).to have_link("Procesos por nombre", href: origin_people_path(s: "Taylor Example"))
+      expect(page).to have_link("Lista compacta", href: people_dashboard_path)
     end
 
     describe "for now only showing Cultural, Deportivo & Laboral" do
